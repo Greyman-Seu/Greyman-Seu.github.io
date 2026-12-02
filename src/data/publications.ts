@@ -4,6 +4,33 @@ import type PublicationSection from '@/components/academic/PublicationSection.as
 
 export const publications: ComponentProps<typeof PublicationSection>['publications'] = [
   {
+    slug: 'paper-focus4dex',
+    title:
+      'Focus4Dex: Action-Guided Visual Information Selection and Utilization for Dexterous Manipulation',
+    authors: [
+      { name: 'Wensi Huang' },
+      { name: 'Yangkun Zhu', isMe: true, note: '第二作者' },
+      { name: 'Tutian Tang' },
+      { name: 'Wanli Xing' },
+      { name: 'Xingyu Ji' },
+      { name: 'Yang Li' },
+      { name: 'Feng Zhao', role: 'corresponding' },
+      { name: 'Kaifeng Zhang', role: 'corresponding' },
+      { name: 'Qiaojun Yu', role: 'corresponding' },
+      { name: 'Weinan Zhang' }
+    ],
+    venue: 'ArXiv Preprint',
+    year: '2026',
+    type: 'preprint',
+    abstract:
+      '利用动作敏感性定位精细操作中的关键视觉区域，并以局部高分辨率特征引导动作生成。四项真机任务的平均成功率为 50.5%，较最强基线提高 12.5 个百分点。',
+    links: [
+      { type: 'arxiv', href: 'https://arxiv.org/abs/2611.38172' },
+      { type: 'website', href: 'https://0309hws.github.io/Focus4Dex.github.io/' }
+    ],
+    status: 'preprint'
+  },
+  {
     slug: 'paper-flowvla',
     title: 'FlowVLA: Learning Flow-Aware Physical Completion for Quantitative Robotic Pouring',
     authors: [

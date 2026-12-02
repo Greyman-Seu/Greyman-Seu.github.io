@@ -11,6 +11,7 @@ interface Props {
     authors: Array<{
       name: string
       isMe?: boolean
+      note?: string
       isEqual?: boolean
       isCoreContributor?: boolean
       role?: 'corresponding' | 'project-leader'
@@ -114,6 +115,7 @@ const symbolMutedClass = "text-muted-foreground/80 dark:text-slate-400/80";
                 author.name
               )
             )}
+            {author.note && <span class='text-xs'>（{author.note}）</span>}
             {author.isEqual && <sup class={cn(symbolBaseClass, 'ml-px')}>*</sup>}
             {author.isCoreContributor && <sup class={cn(symbolBaseClass, 'ml-px')}>§</sup>}
             {author.role === 'corresponding' && <sup class={cn(symbolBaseClass, 'ml-px')}>†</sup>}
