@@ -4,20 +4,72 @@
   "title": "RUA 横向解读：模型学到了哪一层控制？",
   "type": "synthesis",
   "kind": "overview",
-  "domain": "",
-  "domains": [],
-  "tags": [],
+  "domain": "physical-embodied-intelligence",
+  "domains": [
+    "Physical/Embodied Intelligence"
+  ],
+  "tags": [
+    "robot-foundation-model",
+    "tool-use"
+  ],
   "summary": "沿动作接口、训练信号和评测协议解释不同 RUA 结果之间可以比较的部分。",
   "judgment": "最能定位能力来源的是固定其他因素的对照：固定权重换工具、固定工具训练学生、固定任务换初态或本体。",
   "created": "2026-12-02",
   "updated": "2026-12-02",
-  "sourceSlugs": [],
-  "topicSlugs": [],
-  "sourceTitles": [],
-  "topicTitles": [],
+  "sourceSlugs": [
+    "2611.18562-pear",
+    "2610.01939-pyrua-lean",
+    "cap-x",
+    "embodyagent",
+    "roboharness-rl",
+    "agenticroborl",
+    "zero-real-agent-policy",
+    "captain-post-training-code-as-policy-robot-agents",
+    "2607.13653-real",
+    "guava",
+    "embodied-r1-5",
+    "sensenova-roborsi-27b",
+    "nanoastra",
+    "tinyastral",
+    "2609.10522-show-harness",
+    "robo-harness-k1",
+    "world-action-agent"
+  ],
+  "topicSlugs": [
+    "robot-use-agents"
+  ],
+  "sourceTitles": [
+    "PEAR: Training Reasoning Models in Simulation to Natively Use Real Robots",
+    "PyRUA-Lean：用可执行代码控制反馈开销，再用终局奖励训练 4B 规划器",
+    "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+    "EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL",
+    "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation",
+    "AgenticRoboRL：在机器人执行框架中后训练多轮规划器",
+    "Pretraining Knows What, Simulation Teaches How: Compositional Generalization for Agentic Robotics",
+    "CaPtain：用物理状态信用分配后训练 Code-as-Policy 机器人",
+    "REAL：训练移动操作智能体主动寻找物体、向用户消歧",
+    "Guava：用仿真失败恢复轨迹训练 4B 机器人工具调用模型",
+    "Embodied-R1.5：用同一具身模型规划、定位和纠错",
+    "SenseNova-RoboRSI-27B：机器人何时应当改写 VLA 提出的动作",
+    "nanoAstra：把真实示范切成可执行的语义动作",
+    "TinyAstral：将机器人执行框架的改进蒸馏到小型规划器",
+    "Show-Harness：把机械臂的局部移动定义成视觉语言模型能预测的动作词",
+    "Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation",
+    "World Action Agent：在接触视图中预演并修正机器人动作"
+  ],
+  "topicTitles": [
+    "RUA 专题：让视觉语言模型学会使用机器人"
+  ],
   "relatedPages": [],
-  "claims": [],
-  "openQuestions": [],
+  "claims": [
+    "动作接口决定了模型和外部控制器的分工。",
+    "同为在线 RL，机器人执行结果与视觉题答案提供的监督不同。",
+    "真机成功率需要结合任务范围、样本数和平台适配理解。"
+  ],
+  "openQuestions": [
+    "当感知工具、动作接口和测试预算固定时，改框架与训练模型各能贡献多少？",
+    "在任务、布局、本体同时变化时，哪些纠错策略还能保留？"
+  ],
   "confidence": "",
   "body": "# RUA 横向解读：模型学到了哪一层控制？\n\n## 一、先确定模型替机器人作哪种决定\n\nPEAR 让推理模型逐轮预测末端增量，平台控制器负责落到关节。EmbodyAgent 也只给基础观测和控制，却允许一段 Python 循环批量下发多个动作；每回合模型调用中位数从 36 降到 11，说明观测时机本身也可学习。nanoAstra 把转腕、停顿和夹爪开合变成监督边界，Show-Harness 将动作离散为本体解释器可执行的词。四者都减少任务专用脚本，但模型承担的时间尺度不同。[PEAR](/wiki/source/2611.18562-pear/) · [EmbodyAgent](/wiki/source/embodyagent/) · [nanoAstra](/wiki/source/nanoastra/) · [Show-Harness](/wiki/source/2609.10522-show-harness/)\n\n另一些系统把困难留给显式工具。K1 的感知接口测量距离和候选抓姿，WAA 在几何场景中预演动作，PyRUA-Lean 和 RPent 可调用已有原语，SenseNova 则允许模型拒绝 VLA 的部分轨迹并自行校正。读 4B 或 9B 的结果时，要同时清点部署时需要的感知模型、底层策略、辅助智能体和校准信息。REAL 还允许向用户提问，任务中存在无法仅凭视觉消除的歧义。[K1](/wiki/source/robo-harness-k1/) · [WAA](/wiki/source/world-action-agent/) · [PyRUA-Lean](/wiki/source/2610.01939-pyrua-lean/) · [SenseNova](/wiki/source/sensenova-roborsi-27b/) · [REAL](/wiki/source/2607.13653-real/)\n\n## 二、怎样判断增益来自工具、示范还是在线训练\n\nTinyAstral 给出了可以成对阅读的实验。同一教师在原工具和最终工具上得到 33.4% 与 63.6%；同一最终工具中，4B 学生经监督蒸馏从 41.2% 到 62.8%。两个差值沿不同方向改变系统，不能相加。CaP-X 的分层接口提供了另一种对照：同一操作究竟由一次高层调用完成，还是需要模型自行安排一串低层动作，直接改变了被评估的能力。[TinyAstral](/wiki/source/tinyastral/) · [CaP-X](/wiki/source/cap-x/)\n\n在 AgenticRoboRL 的 RPent 实验里，SFT 已贡献 47.0 个百分点，后续在线训练再提高 5.9 个百分点。EmbodyAgent 的教师蒸馏把 0/100 提到 14/100，在线训练报告的最佳轮为 84/100。两者的差别值得研究，但只有各论文内部的差值共享接口和任务。Guava 的真机 90% 属于蒸馏阶段，两个长程任务的 RL 消融不能解释整个真机成绩。RoboHarness-RL 则提供了在干净场景训练、到随机场景评估的恢复数据。[AgenticRoboRL](/wiki/source/agenticroborl/) · [EmbodyAgent](/wiki/source/embodyagent/) · [Guava](/wiki/source/guava/) · [RoboHarness-RL](/wiki/source/roboharness-rl/)\n\n奖励在哪里计算同样重要。PEAR 对真实仿真执行的终局成败做组内比较。CaPtain 训练专用 critic，以动作前后的仿真状态估计对最终成功的贡献；推理时无需读取这些特权状态。Embodied-R1.5 的 GRPO 则在固定图像或视频题目上按答案打分；它的机器人闭环发生在部署阶段。表里都写 RL，三者训练时能学到的因果反馈不同。[CaPtain](/wiki/source/captain-post-training-code-as-policy-robot-agents/) · [Embodied-R1.5](/wiki/source/embodied-r1-5/)\n\n## 三、真机、泛化与算力该怎样比较\n\nZAP 的 27B 在真实 YAM 上完成 29/30 次，另训的 9B 在单臂 Franka 仿真上取得 53.4%。PEAR 在 YAM 上完成 18/30 次，评测的是两类仿真中练过的任务转移到新硬件。两个分母都是 30，但任务、校准和接口不同。要检验能否泛化，至少需要说明换了哪个对象、初态、目标、场景或本体，以及新平台上适配了哪个部件。[ZAP](/wiki/source/zero-real-agent-policy/) · [PEAR](/wiki/source/2611.18562-pear/)\n\n同叫 RoboDojo 的指标也有差别。SenseNova 的 34.7 是 Agent 赛道指定布局的平均进度；nanoAstra 的 4.75% 是 Open 设置 400 次试验中的完成率，另报进度 5.06。CaPtain 连同一组 LIBERO 初态也区分环境判成与智能体正确停止。对实用系统而言，“拿到了东西”和“知道此时可以停”是可以分别测量的能力。[SenseNova](/wiki/source/sensenova-roborsi-27b/) · [nanoAstra](/wiki/source/nanoastra/) · [CaPtain](/wiki/source/captain-post-training-code-as-policy-robot-agents/)\n\nPEAR 的约五万 H100 等效卡时是训练预算。nanoAstra 的 56 张 H20 训练一轮只给并行度和轮数，单 H20 推理 1.69 秒则描述部署延迟。三者单位不同。要比较从零获得能力的成本，还须计入教师生成、仿真采样及感知模型；要比较一次执行的成本，则需在同一任务报告模型调用、等待时间、物理运动时长和失败重试。\n"
 }

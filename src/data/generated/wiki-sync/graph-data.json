@@ -4046,63 +4046,63 @@
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "2609.10522-show-harness"
+      "to": "2610.01939-pyrua-lean"
     },
     {
       "id": "e248",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "embodied-r1-5"
+      "to": "tinyastral"
     },
     {
       "id": "e249",
       "type": "EXTRACTED",
       "weight": 1.0,
-      "from": "rua-training-and-evaluation",
-      "to": "world-action-agent"
+      "from": "robot-use-agents",
+      "to": "nanoastra"
     },
     {
       "id": "e250",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "robo-harness-k1"
+      "to": "nanoastra"
     },
     {
       "id": "e251",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "agenticroborl"
+      "to": "2609.10522-show-harness"
     },
     {
       "id": "e252",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "guava"
+      "to": "robo-harness-k1"
     },
     {
       "id": "e253",
       "type": "EXTRACTED",
       "weight": 1.0,
-      "from": "rua-training-and-evaluation",
-      "to": "embodyagent"
+      "from": "robot-use-agents",
+      "to": "2611.18562-pear"
     },
     {
       "id": "e254",
       "type": "EXTRACTED",
       "weight": 1.0,
-      "from": "robot-use-agents",
-      "to": "captain-post-training-code-as-policy-robot-agents"
+      "from": "rua-training-and-evaluation",
+      "to": "2611.18562-pear"
     },
     {
       "id": "e255",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "captain-post-training-code-as-policy-robot-agents"
+      "to": "cap-x"
     },
     {
       "id": "e256",
@@ -4115,78 +4115,78 @@
       "id": "e257",
       "type": "EXTRACTED",
       "weight": 1.0,
-      "from": "robot-use-agents",
-      "to": "2611.18562-pear"
+      "from": "rua-training-and-evaluation",
+      "to": "2607.13653-real"
     },
     {
       "id": "e258",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "2611.18562-pear"
+      "to": "embodied-r1-5"
     },
     {
       "id": "e259",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "robot-use-agents",
-      "to": "nanoastra"
+      "to": "captain-post-training-code-as-policy-robot-agents"
     },
     {
       "id": "e260",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "nanoastra"
+      "to": "captain-post-training-code-as-policy-robot-agents"
     },
     {
       "id": "e261",
-      "type": "EXTRACTED",
-      "weight": 1.0,
-      "from": "rua-training-and-evaluation",
-      "to": "tinyastral"
-    },
-    {
-      "id": "e262",
-      "type": "EXTRACTED",
-      "weight": 1.0,
-      "from": "rua-training-and-evaluation",
-      "to": "2610.01939-pyrua-lean"
-    },
-    {
-      "id": "e263",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "robot-use-agents",
       "to": "sensenova-roborsi-27b"
     },
     {
-      "id": "e264",
+      "id": "e262",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
       "to": "sensenova-roborsi-27b"
     },
     {
+      "id": "e263",
+      "type": "EXTRACTED",
+      "weight": 1.0,
+      "from": "rua-training-and-evaluation",
+      "to": "agenticroborl"
+    },
+    {
+      "id": "e264",
+      "type": "EXTRACTED",
+      "weight": 1.0,
+      "from": "rua-training-and-evaluation",
+      "to": "guava"
+    },
+    {
       "id": "e265",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "cap-x"
+      "to": "world-action-agent"
     },
     {
       "id": "e266",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "2607.13653-real"
+      "to": "zero-real-agent-policy"
     },
     {
       "id": "e267",
       "type": "EXTRACTED",
       "weight": 1.0,
       "from": "rua-training-and-evaluation",
-      "to": "zero-real-agent-policy"
+      "to": "embodyagent"
     }
   ],
   "insights": {
