@@ -1,6 +1,22 @@
 [
   {
     "type": "source",
+    "slug": "1905.11979-causal-confusion-in-imitation-learning",
+    "title": "Causal Confusion in Imitation Learning",
+    "summary": "模仿学习可能把历史动作的相关线索误当决策原因：离线预测更准却闭环控制更差。通过图条件策略族和少量定向专家查询或整回合回报，选择更可靠的输入因子；效果受表示解耦与干预可用性限制。",
+    "updated": "2026-10-25",
+    "text": "causal confusion in imitation learning 模仿学习可能把历史动作的相关线索误当决策原因：离线预测更准却闭环控制更差。通过图条件策略族和少量定向专家查询或整回合回报，选择更可靠的输入因子；效果受表示解耦与干预可用性限制。 pim de haan dinesh jayaraman sergey levine imitation-learning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "1912.12294-learning-by-cheating",
+    "title": "Learning by Cheating：从特权教师到纯视觉驾驶策略",
+    "summary": "把专家轨迹编译成可查询的特权驾驶教师，用全命令分支蒸馏和学生在线 rollout 改善视觉策略；关键收益来自监督覆盖，100% 成功率需要结合基准协议解释。",
+    "updated": "2026-11-03",
+    "text": "learning by cheating：从特权教师到纯视觉驾驶策略 把专家轨迹编译成可查询的特权驾驶教师，用全命令分支蒸馏和学生在线 rollout 改善视觉策略；关键收益来自监督覆盖，100% 成功率需要结合基准协议解释。 dian chen brady zhou vladlen koltun philipp krähenbühl imitation-learning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
     "slug": "2409.11047-tacdiffusion-force-domain-diffusion-policy-for-precise-tactile-manipulation",
     "title": "TacDiffusion: Force-domain Diffusion Policy for Precise Tactile Manipulation",
     "summary": "TacDiffusion 不预测位姿动作，而是以 18 维力觉与速度观测生成六维末端 wrench，再经动态系统滤波升频并作为阻抗控制器的前馈力；在五种精密插入几何上揭示了扩散模型精度、推理频率与闭环成功率之间的关键权衡。",
@@ -33,6 +49,14 @@
   },
   {
     "type": "source",
+    "slug": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
+    "title": "ManipForce: Force-Guided Policy Learning with Frequency-Aware Representation for Contact-Rich Manipulation",
+    "summary": "ManipForce 用手持双相机和腕部六维力矩传感器自然采集 30Hz RGB 与 200Hz F/T 示教，并用频率感知嵌入和双向交叉注意力在 Transformer Diffusion Policy 中保留异步力觉时间结构；六个真机接触任务平均成功率从 RGB-only 的 22% 提升到 83%，齿轮装配从 30Hz 到 200Hz 力采样随频率单调提升至 95%。",
+    "updated": "2026-10-17",
+    "text": "manipforce: force-guided policy learning with frequency-aware representation for contact-rich manipulation manipforce 用手持双相机和腕部六维力矩传感器自然采集 30hz rgb 与 200hz f/t 示教，并用频率感知嵌入和双向交叉注意力在 transformer diffusion policy 中保留异步力觉时间结构；六个真机接触任务平均成功率从 rgb-only 的 22% 提升到 83%，齿轮装配从 30hz 到 200hz 力采样随频率单调提升至 95%。 geonhyup lee yeongjin lee kangmin kim seongju lee sangjun noh seunghyeok back kyoobin lee contact-rich-manipulation force-torque physical/embodied intelligence"
+  },
+  {
+    "type": "source",
     "slug": "2602.11075-rise-self-improving-robot-policy-with-compositional-world-model",
     "title": "RISE: Self-Improving Robot Policy with Compositional World Model",
     "summary": "RISE 用动作可控的多视角视频 dynamics model 和进度/TD 混合 value model 组成想象环境，在训练期为 π0.5 生成新状态并给动作块打 advantage，再以分桶 advantage 条件化更新策略；真机上三项接触密集任务成功率提升到 85%、85% 和 95%。",
@@ -46,6 +70,14 @@
     "summary": "ForceFlow 将 VLM 引导的空间定位与力主导的局部交互解耦，并以非对称多模态融合、十步力历史和动作—未来力联合 flow matching 提升接触操作的成功率、力一致性与两类 OOD 泛化。",
     "updated": "2026-09-06",
     "text": "forceflow: learning to feel and act via contact-driven flow matching forceflow 将 vlm 引导的空间定位与力主导的局部交互解耦，并以非对称多模态融合、十步力历史和动作—未来力联合 flow matching 提升接触操作的成功率、力一致性与两类 ood 泛化。 shuoheng zhang yifu yuan hongyao tang yan zheng qiaojun yu pengyi li guowei huang helong huang xingyue quan jianye hao contact-rich-manipulation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2606.02274-dexterity-bev-aligning-3d-world-and-actions-for-generalizable-robot-policies-learning",
+    "title": "Dexterity-BEV: Aligning 3D World and Actions for Generalizable Robot Policies Learning",
+    "summary": "Dex-BEV 用对齐 vertex map、vertex spectrum、合成 BEV 图像和统一 TCP/SE(3) 动作空间，把 2D VLM 的泛化能力接入可跨相机与本体复用的 3D 桌面空间，并用速度归一化处理不同机器人与遥操作者的时间轨迹。",
+    "updated": "2026-10-12",
+    "text": "dexterity-bev: aligning 3d world and actions for generalizable robot policies learning dex-bev 用对齐 vertex map、vertex spectrum、合成 bev 图像和统一 tcp/se(3) 动作空间，把 2d vlm 的泛化能力接入可跨相机与本体复用的 3d 桌面空间，并用速度归一化处理不同机器人与遥操作者的时间轨迹。 huayi zhou wei gao dekun lu ruiji liu zhanqi zhang ziyang zhang jian chen wenlve zhou sheng xu shumin li kangyi guo shichen xu zixin huang yongyi su kui jia bev-alignment physical-embodied-intelligence"
   },
   {
     "type": "source",
@@ -75,9 +107,9 @@
     "type": "source",
     "slug": "2606.29948-heterogeneous-tactile-transformer",
     "title": "Heterogeneous Tactile Transformer",
-    "summary": "HTT 是面向异构触觉传感器的自监督预训练框架：四种传感器共享同一个 Transformer trunk，靠 masked reconstruction + 双向跨模态预测把光学和阵列信号对齐到同一潜空间，并在未见过的新传感器上验证可迁移。",
-    "updated": "2026-06-29",
-    "text": "heterogeneous tactile transformer htt 是面向异构触觉传感器的自监督预训练框架：四种传感器共享同一个 transformer trunk，靠 masked reconstruction + 双向跨模态预测把光学和阵列信号对齐到同一潜空间，并在未见过的新传感器上验证可迁移。 jianxin bi qiang wang jayaram reddy kelvin lin soibkhon khajikhanov ruihan gao harold soh tactile-representation physical/embodied intelligence"
+    "summary": "异构触觉通过专属编码器、共享主干和双向掩码预测共同预训练；真机未见光学传感器迁移有效，但阵列收益和早期滑移识别仍有边界。",
+    "updated": "2026-10-28",
+    "text": "heterogeneous tactile transformer 异构触觉通过专属编码器、共享主干和双向掩码预测共同预训练；真机未见光学传感器迁移有效，但阵列收益和早期滑移识别仍有边界。 jianxin bi qiang wang jayaram reddy kelvin lin soibkhon khajikhanov ruihan gao harold soh tactile-representation physical/embodied intelligence"
   },
   {
     "type": "source",
@@ -86,6 +118,14 @@
     "summary": "MuSe 把“预训练视觉动作策略如何安全吸收新触觉模态”拆成多阶段融合、跨模态未来预测和 experience replay 三件事：先用 token 级早融合和 cross-attention late fusion 把高频 force-torque 接进既有 visuomotor backbone，再联合预测动作、未来视频与未来力信号，让模型不仅学会控制，也学会在原先没有触觉监督的旧任务上补全接触动力学，从而在 forward transfer 与 backward transfer 上同时优于不带 replay、弱融合和 diffusion-policy 基线。",
     "updated": "2026-08-29",
     "text": "multisensory continual learning: adapting pretrained visuomotor policies to force muse 把“预训练视觉动作策略如何安全吸收新触觉模态”拆成多阶段融合、跨模态未来预测和 experience replay 三件事：先用 token 级早融合和 cross-attention late fusion 把高频 force-torque 接进既有 visuomotor backbone，再联合预测动作、未来视频与未来力信号，让模型不仅学会控制，也学会在原先没有触觉监督的旧任务上补全接触动力学，从而在 forward transfer 与 backward transfer 上同时优于不带 replay、弱融合和 diffusion-policy 基线。 jaden clark changhao wang yihuai gao seongheon hong hojung choi mark cutkosky yifan hou shuran song vision-language-action physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2608.19182-adept-accelerating-dexterity-via-pre-training-and-post-training-using-reinforcement-learning",
+    "title": "ADEPT: Accelerating Dexterity via Pre-Training and Post-Training using Reinforcement Learning",
+    "summary": "用通用 object reposing 预训练获得可复用的灵巧操作先验，再通过行为克隆蒸馏、critic warm-up 与保守 PPO 后训练接触密集任务，最后经两阶段视觉/触觉蒸馏零样本迁移到两个高自由度臂手系统。",
+    "updated": "2026-10-11",
+    "text": "adept: accelerating dexterity via pre-training and post-training using reinforcement learning 用通用 object reposing 预训练获得可复用的灵巧操作先验，再通过行为克隆蒸馏、critic warm-up 与保守 ppo 后训练接触密集任务，最后经两阶段视觉/触觉蒸馏零样本迁移到两个高自由度臂手系统。 jayjun lee jessica yin asif rana nicholas blauch sam mady mohak bhardwaj nima fazeli nathan ratliff karl van wyk ankur handa contact-rich-manipulation physical/embodied intelligence"
   },
   {
     "type": "source",
@@ -145,11 +185,35 @@
   },
   {
     "type": "source",
+    "slug": "2609.19104-rmuscle",
+    "title": "rMuscle: Robotic Muscle Memory for Efficient Vision-Language-Action Model Inference",
+    "summary": "输入包括图像、语言指令、当前关节状态及其历史，输出仍是原策略预测的连续动作块。离线按任务收集参考 episode、分析视觉 token 与神经元贡献并生成分组掩码；在线先用指令筛任务包，再以中间视觉特征与关节历史选参考，分别执行视觉 FFN 选择性重算和动作 FFN 锚点增量更新。机器人执行动作时异步重建未来可能访问的参考状态，滑动窗口限制 GPU 常驻集合。",
+    "updated": "2026-10-25",
+    "text": "rmuscle: robotic muscle memory for efficient vision-language-action model inference 输入包括图像、语言指令、当前关节状态及其历史，输出仍是原策略预测的连续动作块。离线按任务收集参考 episode、分析视觉 token 与神经元贡献并生成分组掩码；在线先用指令筛任务包，再以中间视觉特征与关节历史选参考，分别执行视觉 ffn 选择性重算和动作 ffn 锚点增量更新。机器人执行动作时异步重建未来可能访问的参考状态，滑动窗口限制 gpu 常驻集合。 kaijun zhou zhiyang li le chen jinyu gu vision-language-action physical-embodied-intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2609.23863-grounded-action-model",
+    "title": "Grounded Action Model: 3D Grounding as a Foundation for Robotics",
+    "summary": "GAM 用冻结的 promptable 3D grounding 模型 WildDet3D 把语言、点击或框输入统一解析成目标对象的 2D/3D 检测、深度与视觉特征，再由 MM-DiT 动作头融合目标图像 token、点云检测 token、机器人状态和语言嵌入，以 flow matching 输出关节位置动作块。",
+    "updated": "2026-10-13",
+    "text": "grounded action model: 3d grounding as a foundation for robotics gam 用冻结的 promptable 3d grounding 模型 wilddet3d 把语言、点击或框输入统一解析成目标对象的 2d/3d 检测、深度与视觉特征，再由 mm-dit 动作头融合目标图像 token、点云检测 token、机器人状态和语言嵌入，以 flow matching 输出关节位置动作块。 gehao zhang weikai huang shailesh shailesh yiyan peng jiafei duan ranjay krishna 3d-grounding robot-foundation-model physical-embodied-intelligence"
+  },
+  {
+    "type": "source",
     "slug": "2609.29166-harnesspai",
     "title": "HarnessPAI: An Evolving Harness for Physical AI",
     "summary": "HarnessPAI 用可执行、可检查、可演化的程序包组织感知、几何推理、控制 API 与 VLA/WAM 动作原语：单次 rollout 内固定程序开环执行，跨 rollout 用诊断反馈修复代码并把失败沉淀为节点索引技能。它在不重训底座的情况下把 LIBERO-PRO 从 34.9% 提到 96.5%、RoboCasa Atomic-Seen 从 65.0% 提到 92.2%，还可用成功轨迹回流微调 π0.5。",
     "updated": "2026-10-11",
     "text": "harnesspai: an evolving harness for physical ai harnesspai 用可执行、可检查、可演化的程序包组织感知、几何推理、控制 api 与 vla/wam 动作原语：单次 rollout 内固定程序开环执行，跨 rollout 用诊断反馈修复代码并把失败沉淀为节点索引技能。它在不重训底座的情况下把 libero-pro 从 34.9% 提到 96.5%、robocasa atomic-seen 从 65.0% 提到 92.2%，还可用成功轨迹回流微调 π0.5。 xin wang wenhao wu menghao zhang zhi wang kun shao jian luan yang li qing li shangding gu huichi zhou shuqing shi fei ni shuo lu weicheng meng kang li jin wu kang zhao shangmin guo gen li yongqiang tang zhizhong zhang yuan xie heng qu vision-language-action physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2609.31323-blind-grasp-reflex",
+    "title": "See to Reach, Feel to Grasp: Learning A Blind Grasp Reflex for Anthropomorphic Robotic Hands",
+    "summary": "只用关节编码器历史与限速后指令误差，20 自由度灵巧手学习抓取、保持及抓握就绪分数；与独立机械臂控制器组合，仿真 YCB/GraspXL 覆盖率 96%/95%，动态成功率 92%，真机展示抓取 29 种物体。",
+    "updated": "2026-10-25",
+    "text": "see to reach, feel to grasp: learning a blind grasp reflex for anthropomorphic robotic hands 只用关节编码器历史与限速后指令误差，20 自由度灵巧手学习抓取、保持及抓握就绪分数；与独立机械臂控制器组合，仿真 ycb/graspxl 覆盖率 96%/95%，动态成功率 92%，真机展示抓取 29 种物体。 alexander alexiev tzu-yuan lin sang min kim ho jae lee yonghyeon lee sangbae kim contact-rich-manipulation physical/embodied intelligence"
   },
   {
     "type": "source",
@@ -166,6 +230,166 @@
     "summary": "EmbodiRSI 把目标场景重建为可复用仿真练习场，用策略 rollout 失败驱动两类经验获取：从当前失败状态生成纠正轨迹、按弱区定向补采示范；两轮 RSI 后仿真成功率 50.4%→83.5%，400 条自适应仿真轨迹加 10 条实机纠正达到 83.1% 实机成功率。",
     "updated": "2026-10-11",
     "text": "embodirsi: recursive self-improvement for data-efficient robot adaptation embodirsi 把目标场景重建为可复用仿真练习场，用策略 rollout 失败驱动两类经验获取：从当前失败状态生成纠正轨迹、按弱区定向补采示范；两轮 rsi 后仿真成功率 50.4%→83.5%，400 条自适应仿真轨迹加 10 条实机纠正达到 83.1% 实机成功率。 haoran lang haotao lu shiyu sang haoyang luo guo chen qun li jingyi yu ye shi jingya wang robot-foundation-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.10288-touchscale",
+    "title": "TouchScale: 500 Hours of Human Vision and Touch for Visual-Tactile Learning",
+    "summary": "统一可穿戴设备采集 500 小时双手视觉触觉交互；无动作标签人类数据经未来触觉中训练，使同一机器人策略平均成功率由 22.5% 提至 57.5%，并改善跨传感器预测和视觉表示。",
+    "updated": "2026-10-25",
+    "text": "touchscale: 500 hours of human vision and touch for visual-tactile learning 统一可穿戴设备采集 500 小时双手视觉触觉交互；无动作标签人类数据经未来触觉中训练，使同一机器人策略平均成功率由 22.5% 提至 57.5%，并改善跨传感器预测和视觉表示。 dayou li hao wang qianqian yang zihao zhu haoquan fang ziyao zeng yan han zihan wang yan wang baoru huang dilin wang kenji shimada yiyue luo manling li teresa lv mustafa mukadam rakesh ranjan ruohan zhang qi he changliu liu xu chen marco pavone bangya liu jiachen li masayoshi tomizuka zhiwen fan tactile-representation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.10528-long-wam-scaling-the-context-of-world-action-models",
+    "title": "Long-WAM: Scaling the Context of World-Action Models",
+    "summary": "Long-WAM 用动作无关的自回归机器人视频预训练保留历史到未来的因果结构，再进行 causal world-action adaptation；它证明长上下文的收益取决于模型是否学会使用历史，并用流式 VAE、异步执行和硬件量化把未来预测保留在实时控制预算内。",
+    "updated": "2026-10-17",
+    "text": "long-wam: scaling the context of world-action models long-wam 用动作无关的自回归机器人视频预训练保留历史到未来的因果结构，再进行 causal world-action adaptation；它证明长上下文的收益取决于模型是否学会使用历史，并用流式 vae、异步执行和硬件量化把未来预测保留在实时控制预算内。 wei huang bohan zhang chenzhi liu isabella liu shuai yang weian mao luozhou wang yicheng xiao weifeng lin qixin hu bryan chu sifei liu linxi jim fan xiaojuan qi song han yukang chen world-action-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.12099-unitas-a-3d-native-world-action-model-for-embodied-manipulation",
+    "title": "UNITAS: A 3D-Native World Action Model for Embodied Manipulation",
+    "summary": "UNITAS 把观测、机器人/人类动作与环境响应统一到同一度量 3D 帧：action flow 与 scene flow 用点轨迹表示，物理时间 tokenizer 压成一个 token，策略模式直接输出动作，世界模型模式预测动作条件下的场景点演化。",
+    "updated": "2026-10-12",
+    "text": "unitas: a 3d-native world action model for embodied manipulation unitas 把观测、机器人/人类动作与环境响应统一到同一度量 3d 帧：action flow 与 scene flow 用点轨迹表示，物理时间 tokenizer 压成一个 token，策略模式直接输出动作，世界模型模式预测动作条件下的场景点演化。 ruixiang wang yongyi su wenlve zhou bo yue hengyan liu dekun lu yuxin tian yihan fang zerui wu xing hu jietao chen yong guo ziyan he junbin yuan guiliang liu xiaofen xing kui jia 3d-native-world-action-model physical-embodied-intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.18852-forcewam",
+    "title": "ForceWAM：从示范与自由探索解耦学习接触未来和动作响应",
+    "summary": "输入是腕部图像、TCP 六维力/力矩和任务指令。ForceWM 从成功示范联合生成未来视觉隐变量与 16 步 wrench 参考；独立逆动力学模型 IDM 以当前观测、指定未来和因果力反馈预测相对 TCP 位姿与夹爪动作。IDM 用示范及探索窗口的真实后续观测训练，部署才切换为生成未来，并在每个动作时刻重新利用受力反馈去噪。",
+    "updated": "2026-11-01",
+    "text": "forcewam：从示范与自由探索解耦学习接触未来和动作响应 输入是腕部图像、tcp 六维力/力矩和任务指令。forcewm 从成功示范联合生成未来视觉隐变量与 16 步 wrench 参考；独立逆动力学模型 idm 以当前观测、指定未来和因果力反馈预测相对 tcp 位姿与夹爪动作。idm 用示范及探索窗口的真实后续观测训练，部署才切换为生成未来，并在每个动作时刻重新利用受力反馈去噪。 zijun xu wendi chen xinkai wang jiachen zou hongjin chen hairuo liu bokai lin shihao ma ke ma zhiwei zhang zhuohao yan ke wu haoming song xueqi li chuan wen jieru zhao wenchao ding cewu lu lixin yang contact-rich-manipulation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.18873-loopwam-closed-loop-generalist-policy-improvement-from-deployment-rollouts",
+    "title": "LoopWAM: Closed-Loop Generalist Policy Improvement from Deployment Rollouts",
+    "summary": "LoopWAM 把部署回流数据从“过滤后模仿”改为全质量谱直接学习：用 source-dependent noise sampling 在单个双流 WAM 里统一行为模仿与动作条件后果预测，用 quality steering（指令后缀 Quality: q）区分不同质量行为并在部署时锁定专家条件，用 quality-weighted supervision 保留所有轨迹的视频监督但按质量调节动作模仿强度。RoboChallenge Table30-V2 三轮部署重训把成功率从 23.67% 提到 43.33%，RoboTwin 2.0 平均 94.5%，RoboCasa365 总体 49.5%，叠衣服单任务后训练两轮从 13.20% 提到 55.56%。",
+    "updated": "2026-10-22",
+    "text": "loopwam: closed-loop generalist policy improvement from deployment rollouts loopwam 把部署回流数据从“过滤后模仿”改为全质量谱直接学习：用 source-dependent noise sampling 在单个双流 wam 里统一行为模仿与动作条件后果预测，用 quality steering（指令后缀 quality: q）区分不同质量行为并在部署时锁定专家条件，用 quality-weighted supervision 保留所有轨迹的视频监督但按质量调节动作模仿强度。robochallenge table30-v2 三轮部署重训把成功率从 23.67% 提到 43.33%，robotwin 2.0 平均 94.5%，robocasa365 总体 49.5%，叠衣服单任务后训练两轮从 13.20% 提到 55.56%。 wenxuan guo yingping liang zhaoguo wang zhenyu wu chengkun wang xiuwei xu meng zhang bingyao yu ze chen ziyuan li angyuan ma borui zhang jiwen lu erjin zhou robot-foundation-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.19089-dexmimic",
+    "title": "DexMimic：用价值引导重置学习通用灵巧手—物体跟踪",
+    "summary": "通过价值引导同时选择欠学习阶段和可持续跟踪的重置状态，训练共享灵巧手策略；50 条困难双手轨迹成功率 88.40%，真机采用成功仿真轨迹开环回放。",
+    "updated": "2026-10-31",
+    "text": "dexmimic：用价值引导重置学习通用灵巧手—物体跟踪 通过价值引导同时选择欠学习阶段和可持续跟踪的重置状态，训练共享灵巧手策略；50 条困难双手轨迹成功率 88.40%，真机采用成功仿真轨迹开环回放。 zhexi luo zhixuan xu rui yang zeyu xiao yiwen hou lin shao human-to-robot-transfer physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.19155-fact",
+    "title": "FACT：面向人类到机器人灵巧迁移的力—动作—轨迹基础模型",
+    "summary": "FACT 用约 2,000 小时 EgoForce 人类触觉数据和 100 小时机器人数据预训练，以视觉轨迹规划和未来力—动作共同去噪支持接触密集双手操作；七项二元任务平均成功率 41.4%，T-Rex 为 8.6%。",
+    "updated": "2026-10-30",
+    "text": "fact：面向人类到机器人灵巧迁移的力—动作—轨迹基础模型 fact 用约 2,000 小时 egoforce 人类触觉数据和 100 小时机器人数据预训练，以视觉轨迹规划和未来力—动作共同去噪支持接触密集双手操作；七项二元任务平均成功率 41.4%，t-rex 为 8.6%。 zhi cao yining hong jiaolong yang yejin choi li fei-fei jiajun wu huang huang human-to-robot-transfer physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.20429-when-do-discrete-actions-make-good-continuous-controllers",
+    "title": "When Do Discrete Actions Make Good Continuous Controllers?",
+    "summary": "系统交叉比较连续/离散与单步回归/多步流生成，发现均匀分箱可支持精细闭环控制；主要瓶颈是动作 token 的因子分解误差，离散流迭代和 CFG 可改善一致性，量化精度并非所有任务的首要限制。",
+    "updated": "2026-10-25",
+    "text": "when do discrete actions make good continuous controllers? 系统交叉比较连续/离散与单步回归/多步流生成，发现均匀分箱可支持精细闭环控制；主要瓶颈是动作 token 的因子分解误差，离散流迭代和 cfg 可改善一致性，量化精度并非所有任务的首要限制。 zeji yi soham dasgupta xinyang zhang koushil sreenath guannan qu xi chen max simchowitz guanya shi vision-language-action physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.22368-value-as-memory-online-value-guided-post-training-for-general-robot-policies",
+    "title": "Value as Memory: Online Value-Guided Post-training for General Robot Policies",
+    "summary": "VaM 以四阶段离线到在线流程训练价值与动作专家：先用演示做行为克隆和进度初始化，再通过人工接管数据完成离线 RL warmup，随后进入 Online DAgger 与仅依赖稀疏终端奖励的 Learn from Experience。价值学习混合离线及历史 replay 与当前 rollout，动作学习按 1:1:1 混合演示、历史干预和当前优势标注 rollout；部署时把近期价值预测缓存为进度记忆，在线阶段同步更新并发布两个专家。",
+    "updated": "2026-10-22",
+    "text": "value as memory: online value-guided post-training for general robot policies vam 以四阶段离线到在线流程训练价值与动作专家：先用演示做行为克隆和进度初始化，再通过人工接管数据完成离线 rl warmup，随后进入 online dagger 与仅依赖稀疏终端奖励的 learn from experience。价值学习混合离线及历史 replay 与当前 rollout，动作学习按 1:1:1 混合演示、历史干预和当前优势标注 rollout；部署时把近期价值预测缓存为进度记忆，在线阶段同步更新并发布两个专家。 wenye yu yijin chen kaiyi xiong wenbo han wendi chen yang jin han xue jun lv cewu lu chuan wen online-rl physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.23438-no-eyes-no-problem-blind-baoding-ball-manipulation",
+    "title": "No Eyes, No Problem: What Does Touch Contribute to Blind Baoding Ball Manipulation?",
+    "summary": "仅凭本体感觉和 16 路二值触觉，RL 策略在 Shadow Dexterous Hand Lite 上零样本迁移完成持续保定球旋转：单次连续试验 225 个 180° 旋转（112.5 整圈）、约 0.36 rot/s；关键在于硬件对齐的肌腱耦合仿真、SlewDR 动作限速随机化和 STAT 触觉通道损坏随机化，触觉的作用是把本体感觉学到的节律步态修正成完成的旋转并支持恢复。",
+    "updated": "2026-10-22",
+    "text": "no eyes, no problem: what does touch contribute to blind baoding ball manipulation? 仅凭本体感觉和 16 路二值触觉，rl 策略在 shadow dexterous hand lite 上零样本迁移完成持续保定球旋转：单次连续试验 225 个 180° 旋转（112.5 整圈）、约 0.36 rot/s；关键在于硬件对齐的肌腱耦合仿真、slewdr 动作限速随机化和 stat 触觉通道损坏随机化，触觉的作用是把本体感觉学到的节律步态修正成完成的旋转并支持恢复。 ayush deshmukh nalin agarwal elle miller sethu vijayakumar tactile-representation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.23849-blind-precise-assembly",
+    "title": "Blind Precise Assembly: Proprioceptive Sim-to-Real Peg-in-Hole for Diverse Parts",
+    "summary": "仅凭0.6秒关节与动作历史学习局部精密装配；mjfit保留碰撞间隙，训练期接触监督加速PPO，真实插孔零样本173/237成功，但依赖已建触起点。",
+    "updated": "2026-10-25",
+    "text": "blind precise assembly: proprioceptive sim-to-real peg-in-hole for diverse parts 仅凭0.6秒关节与动作历史学习局部精密装配；mjfit保留碰撞间隙，训练期接触监督加速ppo，真实插孔零样本173/237成功，但依赖已建触起点。 antonia bronars younghyo park kushal kedia pulkit agrawal contact-rich-manipulation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.26854-physword",
+    "title": "Physical Words: A Vocabulary for Structuring Latent Reasoning in Robot Manipulation",
+    "summary": "PhysWord 接收语言、多视角 RGB 历史和可选触觉，以 Cosmos 时间感知分支和 Qwen3-VL 推理动作分支共享注意力，先在多个未来时刻生成分模态、分末端的动作词隐状态，再用这些状态条件化流匹配动作去噪。训练同时学习视频预测、动作词分类、未来感官隐状态对齐和动作生成，部署时只使用当前及历史观测。",
+    "updated": "2026-10-25",
+    "text": "physical words: a vocabulary for structuring latent reasoning in robot manipulation physword 接收语言、多视角 rgb 历史和可选触觉，以 cosmos 时间感知分支和 qwen3-vl 推理动作分支共享注意力，先在多个未来时刻生成分模态、分末端的动作词隐状态，再用这些状态条件化流匹配动作去噪。训练同时学习视频预测、动作词分类、未来感官隐状态对齐和动作生成，部署时只使用当前及历史观测。 jiaming liu xinghao zhu yiming zhang shanghang zhang yinxi wang yichu yang zhuoyang liu dantong niu soha pouya juekun li yan chang vision-language-action physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.28594-learning-the-4d-world-through-point-trajectory-forecasting",
+    "title": "Learning the 4D World through Point Trajectory Forecasting",
+    "summary": "输入是同步的多视角 RGB 历史、相机内参与已观测位姿、语言指令，以及历史帧中的点查询；输出是未来视频与固定参考坐标系中的点轨迹。模型在 Cosmos3-Nano 的双塔 MoT 上加入相机射线编码、视角轴位置编码和中间层轨迹细化头，经多视角适配、轨迹头预热、联合训练后生成预测；动作扩展再共同生成机器人动作块。",
+    "updated": "2026-10-25",
+    "text": "learning the 4d world through point trajectory forecasting 输入是同步的多视角 rgb 历史、相机内参与已观测位姿、语言指令，以及历史帧中的点查询；输出是未来视频与固定参考坐标系中的点轨迹。模型在 cosmos3-nano 的双塔 mot 上加入相机射线编码、视角轴位置编码和中间层轨迹细化头，经多视角适配、轨迹头预热、联合训练后生成预测；动作扩展再共同生成机器人动作块。 byungwoo jeon sunghwan hong dohyeon kim jonghoon lee jungwoo park inhee lee doosan baek jinil kim taehyun lim hanbyul joo marc pollefeys saining xie jinwoo shin robot-foundation-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.28814-t-wla",
+    "title": "T-WLA: Bridging Slow Vision and Fast Touch",
+    "summary": "缓存历史视觉记忆与基础动作块，让119.1 Hz触觉编辑器在39.7 Hz视觉更新之间修正未执行动作；手指预测显著改善，真机自身触觉增益为47.25%到50%。",
+    "updated": "2026-10-25",
+    "text": "t-wla: bridging slow vision and fast touch 缓存历史视觉记忆与基础动作块，让119.1 hz触觉编辑器在39.7 hz视觉更新之间修正未执行动作；手指预测显著改善，真机自身触觉增益为47.25%到50%。 kaichen zhou yuzhen chen hannah yao chonghe jiang rao fu xihang yu wei dai bashar kabbarah haoyu chen ishita goluguri zhiyang dou haonan chen fangneng zhan mengyu wang wojciech matusik antonio torralba paul pu liang contact-rich-manipulation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.30136-agentic-world-action-models",
+    "title": "Agentic World Action Models",
+    "summary": "AW-0 将技能程序、未来视频和连续动作纳入三专家联合去噪，以结构化代码指导世界预测与控制。真机八任务平均评分 71.1%，但 RoboTwin 随机化下默认模式仅 20.6%；混合执行提升鲁棒性，也引入技能 API、数据与仲裁依赖。",
+    "updated": "2026-10-25",
+    "text": "agentic world action models aw-0 将技能程序、未来视频和连续动作纳入三专家联合去噪，以结构化代码指导世界预测与控制。真机八任务平均评分 71.1%，但 robotwin 随机化下默认模式仅 20.6%；混合执行提升鲁棒性，也引入技能 api、数据与仲裁依赖。 zhuoyang liu dantong niu botong zhang boning shao jing wang ruijie zheng yuvan sharma runyu lu jiaming liu renrui zhang roei herzig yutong bai ken goldberg danfei xu yuke zhu guanzhi wang linxi jim fan trevor darrell robot-foundation-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.31608-humanoid-mobility-via-attention-based-contacts",
+    "title": "Humanoid Mobility via Attention-based Contacts",
+    "summary": "以九个身体部位的未来接触作为感知与全身控制接口，通过示范预训练、注意力接触规划和成功轨迹自举 RL，实现 G1 机载攀爬与复合地形运动；八个复合课程仿真成功率 92.5%，MGMT 为 58.8%。",
+    "updated": "2026-10-25",
+    "text": "humanoid mobility via attention-based contacts 以九个身体部位的未来接触作为感知与全身控制接口，通过示范预训练、注意力接触规划和成功轨迹自举 rl，实现 g1 机载攀爬与复合地形运动；八个复合课程仿真成功率 92.5%，mgmt 为 58.8%。 junzhe he kehan wen chong zhang clemens schwarke zewei zhang kaixian qu siyuan hu matthias müller vladlen koltun marco hutter human-to-robot-transfer physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2611.17619-touchtwin",
+    "title": "TouchTwin: Scaling Human Touch Data via Real-to-Sim-to-Real",
+    "summary": "TouchTwin 输入 TouchScale 的头部与腕部 RGB-D 记录以及 880 个触觉单元的手套信号，由编码智能体生成可物理测试的 MuJoCo 物体，为每位参与者拟合触觉手模型，再用实测接触约束手指闭合与回放。重建后逐项扰动抓法、运动、力度或物体参数，由仿真输出接触与力标签，经 Wan2.2 生成不同视角和场景的视频，并用于接触预测及手策略实验。",
+    "updated": "2026-11-16",
+    "text": "touchtwin: scaling human touch data via real-to-sim-to-real touchtwin 输入 touchscale 的头部与腕部 rgb-d 记录以及 880 个触觉单元的手套信号，由编码智能体生成可物理测试的 mujoco 物体，为每位参与者拟合触觉手模型，再用实测接触约束手指闭合与回放。重建后逐项扰动抓法、运动、力度或物体参数，由仿真输出接触与力标签，经 wan2.2 生成不同视角和场景的视频，并用于接触预测及手策略实验。 huiwen han nuo chen ziyao zeng dayou li hao wang amir hossein rahmati xiaoning qian bangya liu zhiwen fan human-to-robot-transfer physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2611.18562-pear",
+    "title": "PEAR: Training Reasoning Models in Simulation to Natively Use Real Robots",
+    "summary": "PEAR 让 Qwen3.8-27B 在仿真中从任务成败学习逐轮生成末端位姿增量。LIBERO-only 检查点成功率从 1.6% 升至 74.4%。继续训练两项 RoboDojo 任务后，模型在未训练过的双臂 YAM 上完成 18/30 次试验。",
+    "updated": "2026-11-21",
+    "text": "pear: training reasoning models in simulation to natively use real robots pear 让 qwen3.8-27b 在仿真中从任务成败学习逐轮生成末端位姿增量。libero-only 检查点成功率从 1.6% 升至 74.4%。继续训练两项 robodojo 任务后，模型在未训练过的双臂 yam 上完成 18/30 次试验。 jiaming tang zhuoyang zhang junxian guo fangzhou zhao yilong zhao zekai li xingyang li yuyang zhao song bian zhijian liu song han robot-foundation-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2611.21057-witac",
+    "title": "WiTac: Wrist-Informed Tactile Representations for Contact-Rich Manipulation",
+    "summary": "WiTac 在进入动作策略前，用腕部视觉解释十指触觉历史；冻结预训练接触编码器，经门控交叉注意力接入 VLA。四项真机任务中 GR00T 平均成功率从 37.5% 升至 66.3%，但跨硬件迁移和普遍动作抗噪收益尚未得到验证。",
+    "updated": "2026-11-17",
+    "text": "witac: wrist-informed tactile representations for contact-rich manipulation witac 在进入动作策略前，用腕部视觉解释十指触觉历史；冻结预训练接触编码器，经门控交叉注意力接入 vla。四项真机任务中 gr00t 平均成功率从 37.5% 升至 66.3%，但跨硬件迁移和普遍动作抗噪收益尚未得到验证。 haotian he yiyang chen congsheng xu wenchao yue mingze ye shuai chen yi yang yaping li haonan wang weinan e wenzhao lian zhijie deng tactile-representation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2611.40428-robomatch",
+    "title": "RoboMATCH：机器人何时该再次决策？",
+    "summary": "大模型提出动作与中断条件，本地监视器决定这一批实际走多远。六项 RoboDojo 仿真任务的平均阶段得分从 0.338 升至 0.683，动作批次数减少 24.6%。",
+    "updated": "2026-12-02",
+    "text": "robomatch：机器人何时该再次决策？ 大模型提出动作与中断条件，本地监视器决定这一批实际走多远。六项 robodojo 仿真任务的平均阶段得分从 0.338 升至 0.683，动作批次数减少 24.6%。 zihan yang zhangzheng tu weiye hu baijun chen zanxin chen xiangwei jiang xiaokang yang yao mu vision-language-action physical/embodied intelligence"
   },
   {
     "type": "source",
@@ -214,6 +438,22 @@
     "summary": "VLAct 从预训练表示而非最终动作头出发重新设计 VLA continued pre-training：在 Qwen3-VL-4B 上冻结视觉编码器和下半层 LLM，并混入图像描述数据以保护通用 VLM 先验；让 OFT、PI、GR00T 三类连续动作头并行监督共享 latent，防止 backbone 锁死在单一 decoder 几何；再用部分统一的 20 维跨具身动作布局与周期关节 wrap-aware loss，只共享物理语义一致的动作维度。下游阶段丢弃预训练头并重新初始化任务头，因此性能增益可归因于 backbone 表示。",
     "updated": "2026-08-31",
     "text": "beyond data scaling: representation-centric continued pre-training for vision-language-action models vlact 从预训练表示而非最终动作头出发重新设计 vla continued pre-training：在 qwen3-vl-4b 上冻结视觉编码器和下半层 llm，并混入图像描述数据以保护通用 vlm 先验；让 oft、pi、gr00t 三类连续动作头并行监督共享 latent，防止 backbone 锁死在单一 decoder 几何；再用部分统一的 20 维跨具身动作布局与周期关节 wrap-aware loss，只共享物理语义一致的动作维度。下游阶段丢弃预训练头并重新初始化任务头，因此性能增益可归因于 backbone 表示。 senqiao yang chengyao wang yuxin chen zixuan wang longxiang tang haokun gui jinhui ye changsheng lu xiaoyang wu mingkang zhu pengguang chen shu liu zhuotao tian hengshuang zhao bei yu jiaya jia vision-language-action physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "captain-post-training-code-as-policy-robot-agents",
+    "title": "CaPtain：用物理状态信用分配后训练 Code-as-Policy 机器人",
+    "summary": "固定低层机器人 API，用合成轨迹 SFT 对齐接口，再用仿真特权物理 critic 为多轮代码策略分配信用。LIBERO host 55.4%→73.8%，但停止决策、长程任务与跨本体控制仍有明显边界。",
+    "updated": "2026-11-01",
+    "text": "captain：用物理状态信用分配后训练 code-as-policy 机器人 固定低层机器人 api，用合成轨迹 sft 对齐接口，再用仿真特权物理 critic 为多轮代码策略分配信用。libero host 55.4%→73.8%，但停止决策、长程任务与跨本体控制仍有明显边界。 yijia fan xilin he yilei jiang dongming wu jiaxu wang xiangyu yue online-rl tool-use physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "delta-flow-matching-for-robot-foundation-models",
+    "title": "Delta Flow Matching for Robot Foundation Models",
+    "summary": "Delta-flow 用带噪声的近期动作历史和视觉潜变量替代固定 Gaussian 起点，让 flow matching 只学习过去到未来的小残差；在 VLA 与 WAM 中显著加速训练、支持单步推理并提升 LIBERO-Plus 泛化。",
+    "updated": "2026-10-16",
+    "text": "delta flow matching for robot foundation models delta-flow 用带噪声的近期动作历史和视觉潜变量替代固定 gaussian 起点，让 flow matching 只学习过去到未来的小残差；在 vla 与 wam 中显著加速训练、支持单步推理并提升 libero-plus 泛化。 kuangji zuo tuo an xinying guo gen li mengfei zhao jiaqi bai bofan lyu zhuoyuan yu jinghan yang jiayi li jindou jia jianfei yang robot-foundation-model physical/embodied intelligence"
   },
   {
     "type": "source",
@@ -329,6 +569,14 @@
   },
   {
     "type": "source",
+    "slug": "phoenix-mwa-scaling-robotic-manipulation",
+    "title": "Phoenix（MWA™-Phoenix）: Scaling Robotic Manipulation through Visual and Interaction Representations",
+    "summary": "Phoenix（MWA™-Phoenix）是无界动力开源的端侧 7B 隐空间世界动作模型基座：DINOv3 视觉骨干经 VGGT-Ω 几何与 V-JEPA 时序双教师蒸馏得到 Phoenix Encoder，再由因果语义 VAE（CS-VAE）压成紧凑因果视觉潜空间，与 Wan VAE 外观潜变量拼接后进入 VideoDiT/ActionDiT 的 MoT 联合 flow matching，同步生成未来视觉状态与动作；向上再由 Phoenix-ILA 把运动、触觉形变与力代理联合编码为交互潜变量补齐“最后一厘米”接触操作，由 Phoenix-PhysCanvas 视触觉世界模型仿真器承接 GRPO 强化学习。仅靠 RGB、不用深度真值，在 LIBERO-Plus（94.63%）、LIBERO-Pro（66.48%）、RoboCasa-GR1（82.67%）、RoboTwin 2.0 C2R（72.42%）、Bench2Dex（45.6%）与 RoboDojo 真机榜（26.11%）六项评测取得榜首或最优表现。",
+    "updated": "2026-10-22",
+    "text": "phoenix（mwa™-phoenix）: scaling robotic manipulation through visual and interaction representations phoenix（mwa™-phoenix）是无界动力开源的端侧 7b 隐空间世界动作模型基座：dinov3 视觉骨干经 vggt-ω 几何与 v-jepa 时序双教师蒸馏得到 phoenix encoder，再由因果语义 vae（cs-vae）压成紧凑因果视觉潜空间，与 wan vae 外观潜变量拼接后进入 videodit/actiondit 的 mot 联合 flow matching，同步生成未来视觉状态与动作；向上再由 phoenix-ila 把运动、触觉形变与力代理联合编码为交互潜变量补齐“最后一厘米”接触操作，由 phoenix-physcanvas 视触觉世界模型仿真器承接 grpo 强化学习。仅靠 rgb、不用深度真值，在 libero-plus（94.63%）、libero-pro（66.48%）、robocasa-gr1（82.67%）、robotwin 2.0 c2r（72.42%）、bench2dex（45.6%）与 robodojo 真机榜（26.11%）六项评测取得榜首或最优表现。 anyverse dynamics openphoenix team yupeng zheng zhongpu xia chaoyue li linbo wang xiang li zebin xing qichao zhang haoran li dongbin zhao world-action-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
     "slug": "pi07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities",
     "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
     "summary": "π0.7 的关键价值不只是把模型继续做大，而是把“可控的通才机器人策略”往前推了一步。它试图解决的核心问题是：当训练数据越来越杂时，机器人基础模型怎样既能吃下示范、失败轨迹、人类视频和网页数据，又不在推理时退化成平均化、含糊的动作。作者给出的答案是把“怎么做”也写进 prompt，包括子任务语言、子目标图像、质量/速度/错误等 episode metadata，让模型学会在多模态上下文里被 steer。",
@@ -361,6 +609,14 @@
   },
   {
     "type": "source",
+    "slug": "spatial-forcing-implicit-spatial-representation-alignment-for-vision-language-action-model",
+    "title": "Spatial Forcing: Implicit Spatial Representation Alignment for Vision-language-action Model",
+    "summary": "SF 在动作损失旁增加中间层视觉表示对齐损失：VGGT 处理多视角图像得到像素级空间 latent；VLA 视觉 token 经归一化与两层 MLP 后，与带位置嵌入的 VGGT token 做 cosine 对齐。推理时不调用 VGGT、不加模块，保持原 VLA 前向路径。",
+    "updated": "2026-10-11",
+    "text": "spatial forcing: implicit spatial representation alignment for vision-language-action model sf 在动作损失旁增加中间层视觉表示对齐损失：vggt 处理多视角图像得到像素级空间 latent；vla 视觉 token 经归一化与两层 mlp 后，与带位置嵌入的 vggt token 做 cosine 对齐。推理时不调用 vggt、不加模块，保持原 vla 前向路径。 fuhao li wenxuan song han zhao jingbo wang pengxiang ding donglin wang long zeng haoang li vision-language-action representation alignment physical/embodied intelligence"
+  },
+  {
+    "type": "source",
     "slug": "steam-self-supervised-temporal-ensemble-advantage-modeling-for-real-world-robot-learning",
     "title": "STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning",
     "summary": "STEAM 用专家轨迹内部的时间顺序作为自监督信号，训练 temporal-offset ensemble 来给混合质量机器人数据打 frame-level advantage 分数；它的价值在于从示范、纠正和 rollout 中筛出真正推进任务的片段，用于 CFGRL/VLA 策略改进。",
@@ -374,6 +630,14 @@
     "summary": "以人类视频预训练、触觉同步机器人中训练和异步快慢专家，把高频触觉闭环接入双手灵巧 VLA。",
     "updated": "2026-08-29",
     "text": "t-rex: tactile-reactive dexterous manipulation 以人类视频预训练、触觉同步机器人中训练和异步快慢专家，把高频触觉闭环接入双手灵巧 vla。 dantong niu zhuoyang liu zekai wang boning shao zhao-heng yin anirudh pai yuvan sharma stefano saravalle ruijie zheng jing wang ryan punamiya mengda xu yuqi xie yunfan jiang letian fu konstantinos kallidromitis matteo gioia junyi zhang jiaxin ge haiwen feng fabio galasso wei zhan david m. chan yutong bai roei herzig jiahui lei li fei-fei ken goldberg jitendra malik pieter abbeel yuke zhu danfei xu linxi fan trevor darrell tactile-representation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "tacross-an-efficient-and-low-cost-scalable-human-touch-system-across-heterogeneous-tactile-sensors-for-dexterous-robot-learning",
+    "title": "TACROSS: An Efficient and Low-Cost Scalable Human Touch System Across Heterogeneous Tactile Sensors for Dexterous Robot Learning",
+    "summary": "TACROSS 将低成本人类触觉采集、跨传感器接触语义对齐和 robot-grounded ACT 策略训练合成一条完整管线，核心贡献是同时处理 Sensing Gap 与 Action Gap：人类触觉帮助学表示，机器人执行动作帮助锚定策略。",
+    "updated": "2026-10-12",
+    "text": "tacross: an efficient and low-cost scalable human touch system across heterogeneous tactile sensors for dexterous robot learning tacross 将低成本人类触觉采集、跨传感器接触语义对齐和 robot-grounded act 策略训练合成一条完整管线，核心贡献是同时处理 sensing gap 与 action gap：人类触觉帮助学表示，机器人执行动作帮助锚定策略。 bo chen huanzhang hu junyang ma bo yue fangdi yu haijier chen xianxin lai shuyu pan zhen yang xiaoquan sun wenze cui zhongliang jiang shaopeng liu jiayu chen tactile-transfer human-demonstrations physical-embodied-intelligence"
   },
   {
     "type": "source",
@@ -393,6 +657,14 @@
   },
   {
     "type": "source",
+    "slug": "unified-visual-tactile-action-modeling-from-human-demonstrations-for-dexterous-manipulation",
+    "title": "Unified Visual-Tactile-Action Modeling from Human Demonstrations for Dexterous Manipulation",
+    "summary": "UVTA 用可穿戴触觉动捕采集大规模人类接触经验，把人手与机器人手映射到共享 20 维触觉和 31 维动作空间，并通过未来触觉预测学习跨本体接触表征。",
+    "updated": "2026-10-18",
+    "text": "unified visual-tactile-action modeling from human demonstrations for dexterous manipulation uvta 用可穿戴触觉动捕采集大规模人类接触经验，把人手与机器人手映射到共享 20 维触觉和 31 维动作空间，并通过未来触觉预测学习跨本体接触表征。 wenqiao li qianyou zhao jiawen hao xuezhou zhu tengyu liu kaifeng zhang chuan wen siyuan huang tactile-representation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
     "slug": "wm-craftnet-world-synesthesia-model-for-generalizable-and-robust-dexterous-in-hand-manipulation",
     "title": "WM-Craftnet: World Synesthesia Model for Generalizable and Robust Dexterous In-Hand Manipulation",
     "summary": "WM-Craftnet 将多模态世界模型作为灵巧手策略的时序上下文，通过噪声深度到干净深度重建、触觉接触线索与动作条件递归状态，提升多物体、未见物体、扰动恢复及仿真到现实的在手旋转控制。",
@@ -400,11 +672,27 @@
     "text": "wm-craftnet: world synesthesia model for generalizable and robust dexterous in-hand manipulation wm-craftnet 将多模态世界模型作为灵巧手策略的时序上下文，通过噪声深度到干净深度重建、触觉接触线索与动作条件递归状态，提升多物体、未见物体、扰动恢复及仿真到现实的在手旋转控制。 jie yin zeyuan zhao xiaojing tan yang liu chiyu wang xinyang sharpa robotics llm-vlm llm-vlm"
   },
   {
+    "type": "source",
+    "slug": "world-action-learning-via-interaction-centric-spectral-latent-guidance",
+    "title": "World Action Learning via Interaction-Centric Spectral Latent Guidance",
+    "summary": "WING 的完整流程是：训练一个使用点轨迹特权监督的运动路由教师，把第一人称帧间变化拆成全局相机运动与局部交互残差；将交互 latent 蒸馏到仅看 RGB 的学生编码器；把 1.6 秒内的 8 个 32 维交互 latent 做 DCT，仅保留最低 4 个频率系数；在自我视频预训练和机器人示范后训练中，让当前观测预测这些系数，并通过门控 cross-attention 作为动作模型的辅助条件。机器人仍由自身动作监督生成可执行控制，人类视频只提供高层交互引导。",
+    "updated": "2026-10-15",
+    "text": "world action learning via interaction-centric spectral latent guidance wing 的完整流程是：训练一个使用点轨迹特权监督的运动路由教师，把第一人称帧间变化拆成全局相机运动与局部交互残差；将交互 latent 蒸馏到仅看 rgb 的学生编码器；把 1.6 秒内的 8 个 32 维交互 latent 做 dct，仅保留最低 4 个频率系数；在自我视频预训练和机器人示范后训练中，让当前观测预测这些系数，并通过门控 cross-attention 作为动作模型的辅助条件。机器人仍由自身动作监督生成可执行控制，人类视频只提供高层交互引导。 zhiming liu yikun miao ying chen hongrui yin fangqi zhu xiaoyi pang quanxin shou zhengyang yan haodong wang song guo latent-action-model human-to-robot-transfer physical-embodied-intelligence"
+  },
+  {
+    "type": "topic",
+    "slug": "3d-native-embodied-model",
+    "title": "3D-Native Embodied Model",
+    "summary": "收集把具身模型的观测、动作、世界状态和异构数据统一到显式 3D 空间的路线，比较 BEV、点流、体素、SE(3) 动作空间与世界预测接口的取舍。",
+    "updated": "2026-10-13",
+    "text": "3d-native embodied model 收集把具身模型的观测、动作、世界状态和异构数据统一到显式 3d 空间的路线，比较 bev、点流、体素、se(3) 动作空间与世界预测接口的取舍。  3d-representation world-action-model physical/embodied intelligence"
+  },
+  {
     "type": "topic",
     "slug": "human-video-robot-data-generation",
     "title": "Human Video Robot Data Generation",
     "summary": "把人类操作视频转换成机器人可训练数据的路线，关注重建、调度、物理可行性和 sim-to-real。",
-    "updated": "2026-05-16",
+    "updated": "2026-11-16",
     "text": "human video robot data generation 把人类操作视频转换成机器人可训练数据的路线，关注重建、调度、物理可行性和 sim-to-real。  human-video-data-generation physical/embodied intelligence"
   },
   {
@@ -412,7 +700,7 @@
     "slug": "human-to-robot-transfer",
     "title": "Human-to-Robot Transfer",
     "summary": "这条主题关注 human video、human embodiment data 与 robot policy 之间的迁移。核心问题不是“人类数据多不多”，而是“模型什么时候开始有能力利用这些数据”。",
-    "updated": "2026-09-15",
+    "updated": "2026-10-31",
     "text": "human-to-robot transfer 这条主题关注 human video、human embodiment data 与 robot policy 之间的迁移。核心问题不是“人类数据多不多”，而是“模型什么时候开始有能力利用这些数据”。  human-to-robot-transfer physical/embodied intelligence"
   },
   {
@@ -420,7 +708,7 @@
     "slug": "long-horizon-memory-for-robot-policies",
     "title": "Long-Horizon Memory for Robot Policies",
     "summary": "这条主题关注机器人策略如何处理分钟级任务。关键不是更多帧，而是多尺度记忆：哪些信息应该保留为短期视觉痕迹，哪些应该抽象成长期语义状态。",
-    "updated": "2026-09-10",
+    "updated": "2026-10-25",
     "text": "long-horizon memory for robot policies 这条主题关注机器人策略如何处理分钟级任务。关键不是更多帧，而是多尺度记忆：哪些信息应该保留为短期视觉痕迹，哪些应该抽象成长期语义状态。  long-horizon-memory physical/embodied intelligence"
   },
   {
@@ -428,23 +716,23 @@
     "slug": "online-rl-for-vla",
     "title": "Online RL for VLA",
     "summary": "这条主题关注 VLA 预训练之后的在线适配。核心问题不是“VLA 能不能泛化”，而是“当真实机器人需要更高精度、更高速度时，怎么以较低样本成本继续优化它”。",
-    "updated": "2026-10-11",
+    "updated": "2026-10-22",
     "text": "online rl for vla 这条主题关注 vla 预训练之后的在线适配。核心问题不是“vla 能不能泛化”，而是“当真实机器人需要更高精度、更高速度时，怎么以较低样本成本继续优化它”。  online-rl physical/embodied intelligence"
   },
   {
     "type": "topic",
     "slug": "vision-language-action",
     "title": "Vision-Language-Action",
-    "summary": "VLA/WAM 从开放基座、多源数据、在线精修和长时程记忆，继续扩展到新感官模态、几何世界建模、模块化世界—动作预训练、训练期物理模态蒸馏、动作接触后果预测与执行期闭环。",
-    "updated": "2026-09-16",
-    "text": "vision-language-action vla/wam 从开放基座、多源数据、在线精修和长时程记忆，继续扩展到新感官模态、几何世界建模、模块化世界—动作预训练、训练期物理模态蒸馏、动作接触后果预测与执行期闭环。  vision-language-action physical/embodied intelligence"
+    "summary": "VLA/WAM 从开放基座、多源数据、在线精修和长时程记忆，继续扩展到新感官模态、隐式空间表征对齐、几何世界建模、模块化世界—动作预训练、训练期物理模态蒸馏、动作接触后果预测与执行期闭环。",
+    "updated": "2026-12-02",
+    "text": "vision-language-action vla/wam 从开放基座、多源数据、在线精修和长时程记忆，继续扩展到新感官模态、隐式空间表征对齐、几何世界建模、模块化世界—动作预训练、训练期物理模态蒸馏、动作接触后果预测与执行期闭环。  vision-language-action physical/embodied intelligence"
   },
   {
     "type": "topic",
     "slug": "contact-rich-manipulation",
     "title": "Contact-Rich Manipulation and Adaptive Compliance",
     "summary": "接触密集操作中的运动—力联合学习路线：如何从示范、实时反馈、关节力矩、训练期力蒸馏、力域动作或动作后果预测获得任务相关接触表示，并在安全接触、轨迹精度、硬件成本、快速响应与控制带宽之间动态权衡。",
-    "updated": "2026-10-11",
+    "updated": "2026-10-17",
     "text": "contact-rich manipulation and adaptive compliance 接触密集操作中的运动—力联合学习路线：如何从示范、实时反馈、关节力矩、训练期力蒸馏、力域动作或动作后果预测获得任务相关接触表示，并在安全接触、轨迹精度、硬件成本、快速响应与控制带宽之间动态权衡。  contact-rich-manipulation physical/embodied intelligence"
   },
   {
@@ -452,7 +740,7 @@
     "slug": "robot-self-improvement",
     "title": "Robot Self-Improvement",
     "summary": "关注机器人如何根据自身 rollout 失败改进数据采集、技能代码和长期能力库，并检验这种递归改进能否跨场景、跨轮次、跨调用者稳定延续。",
-    "updated": "2026-11-03",
+    "updated": "2026-11-21",
     "text": "robot self-improvement 关注机器人如何根据自身 rollout 失败改进数据采集、技能代码和长期能力库，并检验这种递归改进能否跨场景、跨轮次、跨调用者稳定延续。  robot-foundation-model multi-agent-robot-system physical/embodied intelligence"
   },
   {
@@ -460,7 +748,7 @@
     "slug": "tactile-representation",
     "title": "Tactile Representation",
     "summary": "触觉与力觉如何从传感设计、跨硬件共享表示，进入预训练策略的持续适配、快慢控制与执行期流式闭环。",
-    "updated": "2026-09-10",
+    "updated": "2026-11-17",
     "text": "tactile representation 触觉与力觉如何从传感设计、跨硬件共享表示，进入预训练策略的持续适配、快慢控制与执行期流式闭环。  tactile-representation physical/embodied intelligence"
   },
   {
@@ -475,9 +763,9 @@
     "type": "synthesis",
     "slug": "force-touch-robot-policy-review",
     "title": "机器人策略中的力觉与触觉：从信号语义到闭环控制",
-    "summary": "综合十六篇材料，按力/触觉信号的角色、坐标语义和时间尺度重整机器人策略路线：传感与采集、表示与适配、执行期反馈、事件记忆与后果预测，以及由低层控制器落实的力位与柔顺接口。",
-    "updated": "2026-09-10",
-    "text": "机器人策略中的力觉与触觉：从信号语义到闭环控制 综合十六篇材料，按力/触觉信号的角色、坐标语义和时间尺度重整机器人策略路线：传感与采集、表示与适配、执行期反馈、事件记忆与后果预测，以及由低层控制器落实的力位与柔顺接口。  tactile-representation contact-rich-manipulation physical/embodied intelligence"
+    "summary": "综合十八篇材料，按力/触觉信号的角色、坐标语义和时间尺度重整机器人策略路线：传感与采集、表示与适配、执行期反馈、事件记忆与后果预测，以及由低层控制器落实的力位与柔顺接口。",
+    "updated": "2026-10-11",
+    "text": "机器人策略中的力觉与触觉：从信号语义到闭环控制 综合十八篇材料，按力/触觉信号的角色、坐标语义和时间尺度重整机器人策略路线：传感与采集、表示与适配、执行期反馈、事件记忆与后果预测，以及由低层控制器落实的力位与柔顺接口。  tactile-representation contact-rich-manipulation physical/embodied intelligence"
   },
   {
     "type": "synthesis",
@@ -486,13 +774,5 @@
     "summary": "综合 EmbodiRSI、RISE、HarnessPAI、RoboRSI、RoboFoundry 五篇材料，把机器人递归自我改进拆成经验生成、失败归因、候选更新、验证发布和部署复用五个环节，并比较数据、想象环境、可执行程序、技能库和系统策略五类更新对象。",
     "updated": "2026-10-11",
     "text": "机器人 rsi：数据、想象、程序、技能与系统策略 综合 embodirsi、rise、harnesspai、roborsi、robofoundry 五篇材料，把机器人递归自我改进拆成经验生成、失败归因、候选更新、验证发布和部署复用五个环节，并比较数据、想象环境、可执行程序、技能库和系统策略五类更新对象。  robot-self-improvement physical/embodied intelligence"
-  },
-  {
-    "type": "source",
-    "slug": "1912.12294-learning-by-cheating",
-    "title": "Learning by Cheating：从特权教师到纯视觉驾驶策略",
-    "summary": "把专家轨迹编译成可查询的特权驾驶教师，用全命令分支蒸馏和学生在线 rollout 改善视觉策略；关键收益来自监督覆盖，100% 成功率需要结合基准协议解释。",
-    "updated": "2026-11-03",
-    "text": "learning by cheating：从特权教师到纯视觉驾驶策略 把专家轨迹编译成可查询的特权驾驶教师，用全命令分支蒸馏和学生在线 rollout 改善视觉策略；关键收益来自监督覆盖，100% 成功率需要结合基准协议解释。 dian chen brady zhou vladlen koltun philipp krähenbühl imitation-learning physical/embodied intelligence"
   }
 ]

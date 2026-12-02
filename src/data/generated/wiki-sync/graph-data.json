@@ -1,9 +1,9 @@
 {
   "meta": {
-    "build_date": "2026-11-21T14:36:32Z",
+    "build_date": "2026-12-02T02:45:28Z",
     "wiki_title": "研究目的与方向",
-    "total_nodes": 96,
-    "total_edges": 230,
+    "total_nodes": 97,
+    "total_edges": 233,
     "initial_view": [
       "3d-native-embodied-model",
       "Human-to-Robot Transfer",
@@ -38,7 +38,7 @@
     ],
     "degraded": false,
     "insights_degraded": false,
-    "source_count": 84,
+    "source_count": 85,
     "topic_count": 9,
     "synthesis_count": 3
   },
@@ -83,7 +83,7 @@
       "label": "Vision-Language-Action",
       "type": "topic",
       "community": "Vision-Language-Action",
-      "content": "# Vision-Language-Action\n\n- [[2610.26854-physword|PhysWord]]：原子动作词分类与未来视觉/触觉隐状态直接对齐，在动作块内预测多个阶段；扩展拾纸 70.0% 对去词监督 36.7%，支持语义锚点对阶段重启的价值。完整模型还受益于 Cosmos 视频分支，尚未证明开放词汇组合或全身控制。\n\n新增材料：[[2610.20429-when-do-discrete-actions-make-good-continuous-controllers|When Do Discrete Actions Make Good Continuous Controllers?]] 将动作表示与生成方式交叉比较：均匀分箱 DF 在 RoboCasa 达 53.9%，DR 加 CFG 从 27.1% 升至 49.2%。关键瓶颈是跨时间与坐标的因子分解误差；平滑信号与冻结骨干对照同时提醒，离散优势依赖目标结构、训练与部署条件。\n\n新增材料：[[2609.19104-rmuscle|rMuscle]] 利用重复执行中的内部状态相似性，分别减少视觉 FFN 计算与动作 FFN 权重读取。pi0.5 在 4090 上相对 FlashRT 从 46.0 ms 降至 35.5 ms，RoboTwin 平均成功率持平；但逐任务质量依赖参考覆盖及稠密回退，不能将平均持平解释为每任务无损。\n\n新增材料：[[2610.30136-agentic-world-action-models|Agentic World Action Models]] 将可复用技能代码纳入视频与动作的联合去噪，真机八任务平均评分 71.1%。其默认模式以代码指导而不执行代码；混合执行需可靠技能 API，并存在随机化鲁棒性与干净场景性能的取舍。\n\n> 把视觉、语言和动作统一进同一策略建模框架，是当前具身智能主线之一。\n\n## 这条主题在讲什么\n\nVLA 的核心不是“把图像和文本都喂给机器人”，而是把机器人控制问题放进 foundation model 语境里，让预训练、多任务泛化、迁移、微调和跨 embodiment 学习都能在一套统一框架里讨论。\n\n## 为什么重要\n\n- VLA 是现在连接大模型能力与机器人执行能力的主干路线\n- 它把机器人学习从 task-specific policy 推向 reusable foundation policy\n- 很多后续方向，本质上都是在回答“VLA 还缺什么”\n  - 更强的可控性\n  - 更长的记忆\n  - 更高的精度\n  - 更好的跨 embodiment 迁移\n  - 更低成本地利用人类数据\n  - 新感官模态的持续适配与低延迟闭环\n\n## 当前知识库里的几条子路线\n\n- **开源基座化**\n  来自 [来源: OpenVLA: An Open-Source Vision-Language-Action Model](../sources/openvla-an-open-source-vision-language-action-model.md)\n  OpenVLA 强调训练、微调、部署三件事一起开源，代表“VLA 作为公开基础设施”的路线。\n\n- **更强 steerability**\n  来自 [来源: π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](../sources/pi07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities.md)\n  π0.7 通过 richer prompt、subgoal image、episode metadata 把“怎么做”也编码进策略上下文。\n\n- **在线 RL 精修**\n  来自 [来源: RL Token: Bootstrapping Online RL with Vision-Language-Action Models](../sources/rl-token-bootstrapping-online-rl-with-vision-language-action-models.md)\n  RLT 关注如何在保留 VLA 泛化先验的前提下，把精度和速度继续打磨到 specialist 水平。\n  [VLA-Precision](../sources/2609.04355-vla-precision-asymmetric-co-bootstrapping-for-efficient-real-world-online-rl.md) 则把在线精修扩展到完整大 VLA actor-learner 闭环：ACoB 治理纠正、回报、偏好和参考策略之间的可信度，ACoB-Stream 治理冻结 context、replay 与 LoRA 状态的生命周期。\n\n- **长时程记忆**\n  来自 [来源: MEM: Multi-Scale Embodied Memory for Vision Language Action Models](../sources/mem-multi-scale-embodied-memory-for-vision-language-action-models.md)\n  MEM 试图解决 VLA 在长达十几分钟任务中的任务进度保持和局部视觉记忆问题。\n\n- **利用 human data**\n  来自 [来源: Emergence of Human to Robot Transfer in Vision-Language-Action Models](../sources/emergence-of-human-to-robot-transfer-in-vision-language-action-models.md)\n  这条路线关注 VLA 何时开始能真正吃进 human video，并把它转化成机器人能力。\n\n- **跨具身对齐与 OOD 规模化**\n  来自 [来源: Qwen-RobotManip Technical Report](../sources/2606.17846-qwen-robotmanip-alignment-unlocks-scale-for-robotic-manipulation-foundation-models.md)\n  Qwen-RobotManip 把 canonical state-action slots、camera-frame delta EEF 和 episode context 组合成统一接口，重点回答异构机器人数据何时能随规模增长转化为 OOD、指令跟随和跨具身迁移能力。\n\n- **灵巧手基准与失败诊断**\n  来自 [来源: DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo](../sources/dexjoco-a-benchmark-and-toolkit-for-task-oriented-dexterous-manipulation-on-mujoco.md)\n  DexJoCo 不提出新 VLA 模型，而是把 VLA/模仿学习策略在灵巧手、双手协作、按钮/插装/铰链交互和视觉随机化下的失败模式系统测出来。\n\n- **训练目标物理化**\n  来自 [来源: AttenA+: Rectifying Action Inequality in Robotic Foundation Models](../sources/attena-rectifying-action-inequality-in-robotic-foundation-models.md)\n  AttenA+ 不改 VLA/WAM 骨干，而是把动作速度场写进 loss 权重，让模型更重视低速、精细、接触关键的动作片段。\n\n- **新感官模态的持续适配**\n  来自 [来源: Multisensory Continual Learning: Adapting Pretrained Visuomotor Policies to Force](../sources/2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force.md)\n  MuSe 把 force-torque 接入已有 visuomotor world model，并用未来视频/F/T 联合预测、旧数据 replay 与 missing-modality mask 同时优化新任务前向迁移和旧任务后向保持。\n\n- **训练期力蒸馏与部署期无传感器推理**\n  来自 [来源: FD-VLA: Force-Distilled Vision-Language-Action Model for Contact-Rich Manipulation](../sources/fd-vla-force-distilled-vision-language-action-model-for-contact-rich-manipulation.md)\n  FD-VLA 用真实力表示监督一个由视觉与机器人状态生成的潜在力 token，并以定向注意力保护冻结 VLM；它代表“昂贵物理模态只在训练期做教师、部署期由常见模态补全”的路线，同时暴露了突发接触不可观测的安全边界。\n\n- **联合动作—接触后果生成与价值后训练**\n  来自 [来源: Facet-0: A Robotic Foundation Model for Contact-Rich Precise Manipulation](../sources/facet-0.md)\n  Facet-0 将因果 wrench 历史接入 PaliGemma 与 flow-matching 动作专家，联合生成 7D 动作块和未来 6D wrench；Action–Wrench Critic 再用部署轨迹评价联合提案。它代表“不是只给 VLA 增加感官输入，而是改变动作专家所生成和价值模型所评价的对象”的路线。\n\n- **力—位示范采集与控制原语对接**\n  来自 [来源: ForceMimic: Force-Centric Imitation Learning with Force-Motion Capture System for Contact-Rich Manipulation](../sources/2410.07554-forcemimic-force-centric-imitation-learning-with-force-motion-capture-system-for-contact-rich-manipulation.md)\n  ForceMimic 不以 VLA 规模化为目标，而是用无机器人手持 ForceCapture 采集自然六维 wrench—位姿数据，再由 HybridIL 扩散策略预测未来位姿与 wrench，并交给正交混合力位控制器执行。它提醒 VLA 路线：新物理模态的收益首先取决于采集分布、坐标校准和动作接口，而不只是输入通道数量。\n\n- **异步快慢触觉闭环**\n  来自 [来源: T-Rex: Tactile-Reactive Dexterous Manipulation](../sources/t-rex-tactile-reactive-dexterous-manipulation.md)\n  T-Rex 让低频动作专家负责视觉语言规划、高频触觉专家复用缓存并沿同一 flow 轨迹细化动作，代表“多速率专家共享动作分布”的路线。\n\n- **chunk 内流式触觉反馈**\n  来自 [来源: TacForcing: Streaming Action Generation with Execution-Time Tactile Feedback](../sources/2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback.md)\n  TacForcing 不另设快触觉控制器，而是让同一个动作专家按块完成、执行并保留未来块中间态；每次执行后刷新触觉，EATA 只让最新触觉影响下一待执行块，把观测时刻与动作生效时刻显式对齐。\n\n- **历史上下文 + 具身推理 + 动作对齐的系统化**\n  来自 [来源: DM0.5: 面向开放世界的通用具身智能基础模型](../sources/dm05-open-world-embodied-foundation-model.md)\n  DM0.5 把长历史记忆（最长 60s）、11 种具身推理 CoT 任务、以及轨迹进展对齐三个设计做成一体，换来开放环境 Zero-Shot 泛化和真机 Table30 v2 SOTA。\n\n- **隐式动作（LAM）的系统化消融**\n  来自 [来源: What Matters for Latent Actions in Robot Learning](../sources/2608.19613-what-matters-for-latent-actions-in-robot-learning.md)\n  这篇把 LAPO/LAOF/CoMo/CFD-AE 等隐式动作建模方法统一进同一自编码框架，扫描 41 个设计选择，证明原始 LAPO 最强、光流先验有害，并给出「隐式动作微调 VLM 骨干」的可复制配方（真机 +14.5pp）。\n\n- **表示中心的持续预训练**\n  来自 [来源: Beyond Data Scaling: Representation-Centric Continued Pre-training for Vision-Language-Action Models](../sources/beyond-data-scaling-representation-centric-continued-pre-training-for-vision-language-action-models.md)\n  VLAct 不设计新的最终动作头，而是把 VLA continued pre-training 当作 backbone 表示学习：保护 VLM 浅层先验，以 OFT、PI、GR00T 多头联合监督减少 decoder lock-in，并只在物理可比的动作维度上做跨具身共享。\n\n- **几何原生的世界—动作模型**\n  来自 [来源: Geometric Action Model for Robot Policy Learning](../sources/2606.17046-geometric-action-model-for-robot-policy-learning.md)\n  GAM 把 GFM 在中间层切分，在几何潜空间因果预测未来状态与动作，再复用剩余深层共同解码未来深度和动作块；它代表“让几何骨干成为策略本体”而非仅做外部特征蒸馏的路线。\n\n- **隐式空间表征对齐**\n  来自 [来源: Spatial Forcing: Implicit Spatial Representation Alignment for Vision-language-action Model](../sources/spatial-forcing-implicit-spatial-representation-alignment-for-vision-language-action-model.md)\n  Spatial Forcing 用 VGGT 的多视角空间 latent 监督 VLA 较深层的视觉 token；教师只在训练期参与，推理仍走原 VLA 前向。它把 3D 能力从新增输入/传感器问题转换为中间表示正则问题。\n\n- **模块化 WAM 设计与跨域预训练**\n  来自 [来源: OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining](../sources/2609.07398-openwam-an-open-modular-exploration-towards-systematic-world-action-model-pretraining.md)\n  OpenWAM 把视频骨干、视觉潜空间、动作容量、跨流 attention、去噪调度和数据配方拆成受控变量，证明专用动作容量、世界到动作信息流与同步去噪共同决定协同；它也显示预训练主要抬升 OOD，而多帧像素 latent 在相机和噪声扰动下仍有明显上限。\n\n- **历史动作驱动的低延迟生成**\n  来自 [来源: Action-to-Action Flow Matching](../sources/action-to-action-flow-matching.md)\n  A2A 不再从高斯噪声启动动作 flow，而是把本体反馈得到的历史已执行动作编码成 source latent，再运输到未来动作 latent；它代表“用物理连续性缩短生成路径”的实时策略路线，单步推理达到 0.56 ms。\n\n- **历史源驱动的机器人基础模型加速**\n  来自 [来源: Delta Flow Matching for Robot Foundation Models](../sources/delta-flow-matching-for-robot-foundation-models.md)\n  Delta-flow 把 A2A 思路从动作 latent 扩展到 foundation-model 动作空间和 WAM 视觉潜变量：近期历史加噪作为 flow source，端点一致性直接监督单步生成。它把 ImageWAM 跨过 90% 成功率的训练从 6 epoch 缩到 1 epoch，并把 LIBERO-Plus 提升到 88.55%。\n\n- **慢速 VLA 与高频柔顺控制闭环**\n  来自 [来源: CR-VLA-Force](../sources/2609.05832-cr-vla-force.md)\n  CC-VLA 让 pi0 同时预测位姿与期望力，用历史力 token 和残差 MoE 保持接触状态，再把动作块交给 500 Hz 自适应柔顺控制器执行；它代表“VLA 提供语义与物理目标、经典控制器处理块内快速反应”的显式接口路线。\n\n- **关节力矩感知 VLA 的接口设计**\n  来自 [来源: TA-VLA: Elucidating the Design Space of Torque-aware Vision-Language-Action Models](../sources/2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models.md)\n  TA-VLA 系统比较 torque 接入位置、历史表示和未来预测目标，发现 action decoder 侧融合、整段历史聚合为单 token、联合生成未来动作与 torque 的组合最有效；它代表“低成本连续物理模态必须适配预训练动作接口，而非简单扩张视觉语言 token”的路线。\n\n## 当前判断\n\n这几篇放在一起看，VLA 主线已经很清楚：\n\n- `OpenVLA` 解决“基座是否开放、可训、可部署”\n- `π0.7` 解决“多源数据如何通过 prompt 变成可控能力”\n- `RLT` 解决“如何把通才策略继续打磨到高精度”\n- `VLA-Precision` 解决“如何让人类纠正和逐步校准的 critic 稳定协作，并让大型 VLA 的新经验及时变成部署策略”\n- `MEM` 解决“如何把策略延长到 long-horizon”\n- `Human-to-Robot Transfer` 解决“如何把人类数据真正吸纳进来”\n- `DexJoCo` 解决“如何用灵巧手任务和失败模式检验这些策略是否真的具备接触密集、双手和长时程能力”\n- `AttenA+` 解决“训练目标是否应该反映动作序列内部的物理关键性”\n- `MuSe` 解决“如何把预训练时不存在的新力觉模态接入 foundation policy，同时避免旧能力遗忘”\n- `FD-VLA` 解决“如何把真实力降为训练期 privileged supervision，并在无力传感器部署时保留任务相关的接触先验”\n- `Facet-0` 解决“如何把未来接触后果绑定到候选动作，用部署价值挑出干净接触，并在安全动作盒内做零件级适配”\n- `ForceMimic` 解决“如何在无机器人条件下自然采集真实力—位示范，并通过混合控制原语把预测 wrench 接到执行层”\n- `T-Rex` 解决“如何让低频视觉规划与高频触觉动作细化在同一生成轨迹上协同”\n- `TacForcing` 解决“如何在同一个动作生成器内部交错 chunk 生成、执行与触觉更新，并限制反馈的时间作用域”\n- `DM0.5` 解决“如何把历史上下文、具身推理、动作监督三件事系统化地收进一个可用的通用 VLA”\n- `What Matters for Latent Actions` 解决“用无标注视频学隐式动作时，哪些设计真正决定下游性能、以及如何低成本评估隐式动作质量”\n- `VLAct` 解决“固定机器人数据预算下，如何让持续预训练得到可换动作头、可跨具身迁移的 VLA backbone”\n- `GAM` 解决“如何把预训练三维几何先验直接变成低延迟世界—动作骨干，并在相机扰动下保持空间鲁棒性”\n- `Spatial Forcing` 解决“如何把 3D 基础模型作为训练期教师注入 VLA 视觉表示，同时保持 RGB 输入和原推理路径”\n- `OpenWAM` 解决“如何把 WAM 的继承、耦合、去噪与跨域数据配方拆成可复现受控实验，并扩展成开放预训练基线”\n- `Phoenix（MWA™-Phoenix）` 解决“如何把双教师几何/时序表征、因果视觉压缩与世界—动作联合 flow matching 组装成全开源 WAM 基座，并用交互潜变量和世界模型内 RL 补齐真机精细操作”\n- `A2A` 解决“如何把历史已执行动作作为生成先验，缩短 flow 路径并把机器人策略推理压到单步”\n- `CC-VLA` 解决“如何让 1 Hz 的 VLA 把期望位姿和力交给 500 Hz 柔顺回路，在动作块内部保持可控接触”\n- `TA-VLA` 解决“如何把电流估算的关节力矩接到预训练动作解码器，并用单 token 历史与未来 torque 目标增强接触操作”\n\n也就是说，VLA 不再只是一个单点模型设计问题，而已经分化成一套系统问题族。\n\n## 相关页面\n\n- [[OpenVLA: An Open-Source Vision-Language-Action Model]]\n- [[π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities]]\n- [[RL Token: Bootstrapping Online RL with Vision-Language-Action Models]]\n- [[2609.04355-vla-precision-asymmetric-co-bootstrapping-for-efficient-real-world-online-rl|VLA-Precision: Asymmetric Co-Bootstrapping for Efficient Real-World Online RL of Vision-Language-Action Models]]\n- [[MEM: Multi-Scale Embodied Memory for Vision Language Action Models]]\n- [[Emergence of Human to Robot Transfer in Vision-Language-Action Models]]\n- [[Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models]]\n- [[DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo]]\n- [[AttenA+: Rectifying Action Inequality in Robotic Foundation Models]]\n- [[2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force|Multisensory Continual Learning: Adapting Pretrained Visuomotor Policies to Force]]\n- [[FD-VLA: Force-Distilled Vision-Language-Action Model for Contact-Rich Manipulation]]\n- [[Facet-0: A Robotic Foundation Model for Contact-Rich Precise Manipulation]]\n- [[ForceMimic: Force-Centric Imitation Learning with Force-Motion Capture System for Contact-Rich Manipulation]]\n- [[t-rex-tactile-reactive-dexterous-manipulation|T-Rex: Tactile-Reactive Dexterous Manipulation]]\n- [[2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback|TacForcing: Streaming Action Generation with Execution-Time Tactile Feedback]]\n- [[force-touch-robot-policy-review|机器人策略中的力觉与触觉：从信号语义到闭环控制]]\n- [[DM0.5: 面向开放世界的通用具身智能基础模型]]\n- [[What Matters for Latent Actions in Robot Learning]]\n- [[Beyond Data Scaling: Representation-Centric Continued Pre-training for Vision-Language-Action Models]]\n- [[Geometric Action Model for Robot Policy Learning]]\n- [[Spatial Forcing: Implicit Spatial Representation Alignment for Vision-language-action Model]]\n- [[OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining]]\n- [[phoenix-mwa-scaling-robotic-manipulation|Phoenix（MWA™-Phoenix）: Scaling Robotic Manipulation through Visual and Interaction Representations]]\n- [[2609.05832-cr-vla-force|CR-VLA-Force: Learning Control-aware Compliance VLA Model for Robust Contact-rich Robotic Manipulation]]\n- [[2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models|TA-VLA: Elucidating the Design Space of Torque-aware Vision-Language-Action Models]]\n- [[Online RL for VLA]]\n- [[Long-Horizon Memory for Robot Policies]]\n- [[Human-to-Robot Transfer]]\n\n- [[2606.09811-aha-wam|AHA-WAM]]：通过观测驱动 K/V 路由、随机起点训练和滚动记忆，连接低频世界模型与高频执行；需区分系统加速、预训练协议与算法增益。"
+      "content": "# Vision-Language-Action\n\n- [[2610.26854-physword|PhysWord]]：原子动作词分类与未来视觉/触觉隐状态直接对齐，在动作块内预测多个阶段；扩展拾纸 70.0% 对去词监督 36.7%，支持语义锚点对阶段重启的价值。完整模型还受益于 Cosmos 视频分支，尚未证明开放词汇组合或全身控制。\n\n新增材料：[[2610.20429-when-do-discrete-actions-make-good-continuous-controllers|When Do Discrete Actions Make Good Continuous Controllers?]] 将动作表示与生成方式交叉比较：均匀分箱 DF 在 RoboCasa 达 53.9%，DR 加 CFG 从 27.1% 升至 49.2%。关键瓶颈是跨时间与坐标的因子分解误差；平滑信号与冻结骨干对照同时提醒，离散优势依赖目标结构、训练与部署条件。\n\n新增材料：[[2609.19104-rmuscle|rMuscle]] 利用重复执行中的内部状态相似性，分别减少视觉 FFN 计算与动作 FFN 权重读取。pi0.5 在 4090 上相对 FlashRT 从 46.0 ms 降至 35.5 ms，RoboTwin 平均成功率持平；但逐任务质量依赖参考覆盖及稠密回退，不能将平均持平解释为每任务无损。\n\n新增材料：[[2610.30136-agentic-world-action-models|Agentic World Action Models]] 将可复用技能代码纳入视频与动作的联合去噪，真机八任务平均评分 71.1%。其默认模式以代码指导而不执行代码；混合执行需可靠技能 API，并存在随机化鲁棒性与干净场景性能的取舍。\n\n> 把视觉、语言和动作统一进同一策略建模框架，是当前具身智能主线之一。\n\n## 这条主题在讲什么\n\nVLA 的核心不是“把图像和文本都喂给机器人”，而是把机器人控制问题放进 foundation model 语境里，让预训练、多任务泛化、迁移、微调和跨 embodiment 学习都能在一套统一框架里讨论。\n\n## 为什么重要\n\n- VLA 是现在连接大模型能力与机器人执行能力的主干路线\n- 它把机器人学习从 task-specific policy 推向 reusable foundation policy\n- 很多后续方向，本质上都是在回答“VLA 还缺什么”\n  - 更强的可控性\n  - 更长的记忆\n  - 更高的精度\n  - 更好的跨 embodiment 迁移\n  - 更低成本地利用人类数据\n  - 新感官模态的持续适配与低延迟闭环\n\n## 当前知识库里的几条子路线\n\n- **开源基座化**\n  来自 [来源: OpenVLA: An Open-Source Vision-Language-Action Model](../sources/openvla-an-open-source-vision-language-action-model.md)\n  OpenVLA 强调训练、微调、部署三件事一起开源，代表“VLA 作为公开基础设施”的路线。\n\n- **更强 steerability**\n  来自 [来源: π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](../sources/pi07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities.md)\n  π0.7 通过 richer prompt、subgoal image、episode metadata 把“怎么做”也编码进策略上下文。\n\n- **在线 RL 精修**\n  来自 [来源: RL Token: Bootstrapping Online RL with Vision-Language-Action Models](../sources/rl-token-bootstrapping-online-rl-with-vision-language-action-models.md)\n  RLT 关注如何在保留 VLA 泛化先验的前提下，把精度和速度继续打磨到 specialist 水平。\n  [VLA-Precision](../sources/2609.04355-vla-precision-asymmetric-co-bootstrapping-for-efficient-real-world-online-rl.md) 则把在线精修扩展到完整大 VLA actor-learner 闭环：ACoB 治理纠正、回报、偏好和参考策略之间的可信度，ACoB-Stream 治理冻结 context、replay 与 LoRA 状态的生命周期。\n\n- **长时程记忆**\n  来自 [来源: MEM: Multi-Scale Embodied Memory for Vision Language Action Models](../sources/mem-multi-scale-embodied-memory-for-vision-language-action-models.md)\n  MEM 试图解决 VLA 在长达十几分钟任务中的任务进度保持和局部视觉记忆问题。\n\n- **利用 human data**\n  来自 [来源: Emergence of Human to Robot Transfer in Vision-Language-Action Models](../sources/emergence-of-human-to-robot-transfer-in-vision-language-action-models.md)\n  这条路线关注 VLA 何时开始能真正吃进 human video，并把它转化成机器人能力。\n\n- **跨具身对齐与 OOD 规模化**\n  来自 [来源: Qwen-RobotManip Technical Report](../sources/2606.17846-qwen-robotmanip-alignment-unlocks-scale-for-robotic-manipulation-foundation-models.md)\n  Qwen-RobotManip 把 canonical state-action slots、camera-frame delta EEF 和 episode context 组合成统一接口，重点回答异构机器人数据何时能随规模增长转化为 OOD、指令跟随和跨具身迁移能力。\n\n- **灵巧手基准与失败诊断**\n  来自 [来源: DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo](../sources/dexjoco-a-benchmark-and-toolkit-for-task-oriented-dexterous-manipulation-on-mujoco.md)\n  DexJoCo 不提出新 VLA 模型，而是把 VLA/模仿学习策略在灵巧手、双手协作、按钮/插装/铰链交互和视觉随机化下的失败模式系统测出来。\n\n- **训练目标物理化**\n  来自 [来源: AttenA+: Rectifying Action Inequality in Robotic Foundation Models](../sources/attena-rectifying-action-inequality-in-robotic-foundation-models.md)\n  AttenA+ 不改 VLA/WAM 骨干，而是把动作速度场写进 loss 权重，让模型更重视低速、精细、接触关键的动作片段。\n\n- **新感官模态的持续适配**\n  来自 [来源: Multisensory Continual Learning: Adapting Pretrained Visuomotor Policies to Force](../sources/2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force.md)\n  MuSe 把 force-torque 接入已有 visuomotor world model，并用未来视频/F/T 联合预测、旧数据 replay 与 missing-modality mask 同时优化新任务前向迁移和旧任务后向保持。\n\n- **训练期力蒸馏与部署期无传感器推理**\n  来自 [来源: FD-VLA: Force-Distilled Vision-Language-Action Model for Contact-Rich Manipulation](../sources/fd-vla-force-distilled-vision-language-action-model-for-contact-rich-manipulation.md)\n  FD-VLA 用真实力表示监督一个由视觉与机器人状态生成的潜在力 token，并以定向注意力保护冻结 VLM；它代表“昂贵物理模态只在训练期做教师、部署期由常见模态补全”的路线，同时暴露了突发接触不可观测的安全边界。\n\n- **联合动作—接触后果生成与价值后训练**\n  来自 [来源: Facet-0: A Robotic Foundation Model for Contact-Rich Precise Manipulation](../sources/facet-0.md)\n  Facet-0 将因果 wrench 历史接入 PaliGemma 与 flow-matching 动作专家，联合生成 7D 动作块和未来 6D wrench；Action–Wrench Critic 再用部署轨迹评价联合提案。它代表“不是只给 VLA 增加感官输入，而是改变动作专家所生成和价值模型所评价的对象”的路线。\n\n- **力—位示范采集与控制原语对接**\n  来自 [来源: ForceMimic: Force-Centric Imitation Learning with Force-Motion Capture System for Contact-Rich Manipulation](../sources/2410.07554-forcemimic-force-centric-imitation-learning-with-force-motion-capture-system-for-contact-rich-manipulation.md)\n  ForceMimic 不以 VLA 规模化为目标，而是用无机器人手持 ForceCapture 采集自然六维 wrench—位姿数据，再由 HybridIL 扩散策略预测未来位姿与 wrench，并交给正交混合力位控制器执行。它提醒 VLA 路线：新物理模态的收益首先取决于采集分布、坐标校准和动作接口，而不只是输入通道数量。\n\n- **异步快慢触觉闭环**\n  来自 [来源: T-Rex: Tactile-Reactive Dexterous Manipulation](../sources/t-rex-tactile-reactive-dexterous-manipulation.md)\n  T-Rex 让低频动作专家负责视觉语言规划、高频触觉专家复用缓存并沿同一 flow 轨迹细化动作，代表“多速率专家共享动作分布”的路线。\n\n- **chunk 内流式触觉反馈**\n  来自 [来源: TacForcing: Streaming Action Generation with Execution-Time Tactile Feedback](../sources/2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback.md)\n  TacForcing 不另设快触觉控制器，而是让同一个动作专家按块完成、执行并保留未来块中间态；每次执行后刷新触觉，EATA 只让最新触觉影响下一待执行块，把观测时刻与动作生效时刻显式对齐。\n\n- **历史上下文 + 具身推理 + 动作对齐的系统化**\n  来自 [来源: DM0.5: 面向开放世界的通用具身智能基础模型](../sources/dm05-open-world-embodied-foundation-model.md)\n  DM0.5 把长历史记忆（最长 60s）、11 种具身推理 CoT 任务、以及轨迹进展对齐三个设计做成一体，换来开放环境 Zero-Shot 泛化和真机 Table30 v2 SOTA。\n\n- **隐式动作（LAM）的系统化消融**\n  来自 [来源: What Matters for Latent Actions in Robot Learning](../sources/2608.19613-what-matters-for-latent-actions-in-robot-learning.md)\n  这篇把 LAPO/LAOF/CoMo/CFD-AE 等隐式动作建模方法统一进同一自编码框架，扫描 41 个设计选择，证明原始 LAPO 最强、光流先验有害，并给出「隐式动作微调 VLM 骨干」的可复制配方（真机 +14.5pp）。\n\n- **表示中心的持续预训练**\n  来自 [来源: Beyond Data Scaling: Representation-Centric Continued Pre-training for Vision-Language-Action Models](../sources/beyond-data-scaling-representation-centric-continued-pre-training-for-vision-language-action-models.md)\n  VLAct 不设计新的最终动作头，而是把 VLA continued pre-training 当作 backbone 表示学习：保护 VLM 浅层先验，以 OFT、PI、GR00T 多头联合监督减少 decoder lock-in，并只在物理可比的动作维度上做跨具身共享。\n\n- **几何原生的世界—动作模型**\n  来自 [来源: Geometric Action Model for Robot Policy Learning](../sources/2606.17046-geometric-action-model-for-robot-policy-learning.md)\n  GAM 把 GFM 在中间层切分，在几何潜空间因果预测未来状态与动作，再复用剩余深层共同解码未来深度和动作块；它代表“让几何骨干成为策略本体”而非仅做外部特征蒸馏的路线。\n\n- **隐式空间表征对齐**\n  来自 [来源: Spatial Forcing: Implicit Spatial Representation Alignment for Vision-language-action Model](../sources/spatial-forcing-implicit-spatial-representation-alignment-for-vision-language-action-model.md)\n  Spatial Forcing 用 VGGT 的多视角空间 latent 监督 VLA 较深层的视觉 token；教师只在训练期参与，推理仍走原 VLA 前向。它把 3D 能力从新增输入/传感器问题转换为中间表示正则问题。\n\n- **模块化 WAM 设计与跨域预训练**\n  来自 [来源: OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining](../sources/2609.07398-openwam-an-open-modular-exploration-towards-systematic-world-action-model-pretraining.md)\n  OpenWAM 把视频骨干、视觉潜空间、动作容量、跨流 attention、去噪调度和数据配方拆成受控变量，证明专用动作容量、世界到动作信息流与同步去噪共同决定协同；它也显示预训练主要抬升 OOD，而多帧像素 latent 在相机和噪声扰动下仍有明显上限。\n\n- **历史动作驱动的低延迟生成**\n  来自 [来源: Action-to-Action Flow Matching](../sources/action-to-action-flow-matching.md)\n  A2A 不再从高斯噪声启动动作 flow，而是把本体反馈得到的历史已执行动作编码成 source latent，再运输到未来动作 latent；它代表“用物理连续性缩短生成路径”的实时策略路线，单步推理达到 0.56 ms。\n\n- **历史源驱动的机器人基础模型加速**\n  来自 [来源: Delta Flow Matching for Robot Foundation Models](../sources/delta-flow-matching-for-robot-foundation-models.md)\n  Delta-flow 把 A2A 思路从动作 latent 扩展到 foundation-model 动作空间和 WAM 视觉潜变量：近期历史加噪作为 flow source，端点一致性直接监督单步生成。它把 ImageWAM 跨过 90% 成功率的训练从 6 epoch 缩到 1 epoch，并把 LIBERO-Plus 提升到 88.55%。\n\n- **慢速 VLA 与高频柔顺控制闭环**\n  来自 [来源: CR-VLA-Force](../sources/2609.05832-cr-vla-force.md)\n  CC-VLA 让 pi0 同时预测位姿与期望力，用历史力 token 和残差 MoE 保持接触状态，再把动作块交给 500 Hz 自适应柔顺控制器执行；它代表“VLA 提供语义与物理目标、经典控制器处理块内快速反应”的显式接口路线。\n\n- **关节力矩感知 VLA 的接口设计**\n  来自 [来源: TA-VLA: Elucidating the Design Space of Torque-aware Vision-Language-Action Models](../sources/2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models.md)\n  TA-VLA 系统比较 torque 接入位置、历史表示和未来预测目标，发现 action decoder 侧融合、整段历史聚合为单 token、联合生成未来动作与 torque 的组合最有效；它代表“低成本连续物理模态必须适配预训练动作接口，而非简单扩张视觉语言 token”的路线。\n\n## 当前判断\n\n这几篇放在一起看，VLA 主线已经很清楚：\n\n- `OpenVLA` 解决“基座是否开放、可训、可部署”\n- `π0.7` 解决“多源数据如何通过 prompt 变成可控能力”\n- `RLT` 解决“如何把通才策略继续打磨到高精度”\n- `VLA-Precision` 解决“如何让人类纠正和逐步校准的 critic 稳定协作，并让大型 VLA 的新经验及时变成部署策略”\n- `MEM` 解决“如何把策略延长到 long-horizon”\n- `Human-to-Robot Transfer` 解决“如何把人类数据真正吸纳进来”\n- `DexJoCo` 解决“如何用灵巧手任务和失败模式检验这些策略是否真的具备接触密集、双手和长时程能力”\n- `AttenA+` 解决“训练目标是否应该反映动作序列内部的物理关键性”\n- `MuSe` 解决“如何把预训练时不存在的新力觉模态接入 foundation policy，同时避免旧能力遗忘”\n- `FD-VLA` 解决“如何把真实力降为训练期 privileged supervision，并在无力传感器部署时保留任务相关的接触先验”\n- `Facet-0` 解决“如何把未来接触后果绑定到候选动作，用部署价值挑出干净接触，并在安全动作盒内做零件级适配”\n- `ForceMimic` 解决“如何在无机器人条件下自然采集真实力—位示范，并通过混合控制原语把预测 wrench 接到执行层”\n- `T-Rex` 解决“如何让低频视觉规划与高频触觉动作细化在同一生成轨迹上协同”\n- `TacForcing` 解决“如何在同一个动作生成器内部交错 chunk 生成、执行与触觉更新，并限制反馈的时间作用域”\n- `DM0.5` 解决“如何把历史上下文、具身推理、动作监督三件事系统化地收进一个可用的通用 VLA”\n- `What Matters for Latent Actions` 解决“用无标注视频学隐式动作时，哪些设计真正决定下游性能、以及如何低成本评估隐式动作质量”\n- `VLAct` 解决“固定机器人数据预算下，如何让持续预训练得到可换动作头、可跨具身迁移的 VLA backbone”\n- `GAM` 解决“如何把预训练三维几何先验直接变成低延迟世界—动作骨干，并在相机扰动下保持空间鲁棒性”\n- `Spatial Forcing` 解决“如何把 3D 基础模型作为训练期教师注入 VLA 视觉表示，同时保持 RGB 输入和原推理路径”\n- `OpenWAM` 解决“如何把 WAM 的继承、耦合、去噪与跨域数据配方拆成可复现受控实验，并扩展成开放预训练基线”\n- `Phoenix（MWA™-Phoenix）` 解决“如何把双教师几何/时序表征、因果视觉压缩与世界—动作联合 flow matching 组装成全开源 WAM 基座，并用交互潜变量和世界模型内 RL 补齐真机精细操作”\n- `A2A` 解决“如何把历史已执行动作作为生成先验，缩短 flow 路径并把机器人策略推理压到单步”\n- `CC-VLA` 解决“如何让 1 Hz 的 VLA 把期望位姿和力交给 500 Hz 柔顺回路，在动作块内部保持可控接触”\n- `TA-VLA` 解决“如何把电流估算的关节力矩接到预训练动作解码器，并用单 token 历史与未来 torque 目标增强接触操作”\n\n也就是说，VLA 不再只是一个单点模型设计问题，而已经分化成一套系统问题族。\n\n## 相关页面\n\n- [[OpenVLA: An Open-Source Vision-Language-Action Model]]\n- [[π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities]]\n- [[RL Token: Bootstrapping Online RL with Vision-Language-Action Models]]\n- [[2609.04355-vla-precision-asymmetric-co-bootstrapping-for-efficient-real-world-online-rl|VLA-Precision: Asymmetric Co-Bootstrapping for Efficient Real-World Online RL of Vision-Language-Action Models]]\n- [[MEM: Multi-Scale Embodied Memory for Vision Language Action Models]]\n- [[Emergence of Human to Robot Transfer in Vision-Language-Action Models]]\n- [[Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models]]\n- [[DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo]]\n- [[AttenA+: Rectifying Action Inequality in Robotic Foundation Models]]\n- [[2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force|Multisensory Continual Learning: Adapting Pretrained Visuomotor Policies to Force]]\n- [[FD-VLA: Force-Distilled Vision-Language-Action Model for Contact-Rich Manipulation]]\n- [[Facet-0: A Robotic Foundation Model for Contact-Rich Precise Manipulation]]\n- [[ForceMimic: Force-Centric Imitation Learning with Force-Motion Capture System for Contact-Rich Manipulation]]\n- [[t-rex-tactile-reactive-dexterous-manipulation|T-Rex: Tactile-Reactive Dexterous Manipulation]]\n- [[2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback|TacForcing: Streaming Action Generation with Execution-Time Tactile Feedback]]\n- [[force-touch-robot-policy-review|机器人策略中的力觉与触觉：从信号语义到闭环控制]]\n- [[DM0.5: 面向开放世界的通用具身智能基础模型]]\n- [[What Matters for Latent Actions in Robot Learning]]\n- [[Beyond Data Scaling: Representation-Centric Continued Pre-training for Vision-Language-Action Models]]\n- [[Geometric Action Model for Robot Policy Learning]]\n- [[Spatial Forcing: Implicit Spatial Representation Alignment for Vision-language-action Model]]\n- [[OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining]]\n- [[phoenix-mwa-scaling-robotic-manipulation|Phoenix（MWA™-Phoenix）: Scaling Robotic Manipulation through Visual and Interaction Representations]]\n- [[2609.05832-cr-vla-force|CR-VLA-Force: Learning Control-aware Compliance VLA Model for Robust Contact-rich Robotic Manipulation]]\n- [[2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models|TA-VLA: Elucidating the Design Space of Torque-aware Vision-Language-Action Models]]\n- [[Online RL for VLA]]\n- [[Long-Horizon Memory for Robot Policies]]\n- [[Human-to-Robot Transfer]]\n\n- [[2606.09811-aha-wam|AHA-WAM]]：通过观测驱动 K/V 路由、随机起点训练和滚动记忆，连接低频世界模型与高频执行；需区分系统加速、预训练协议与算法增益。\n\n- [[2611.40428-robomatch|RoboMATCH]] 让模型定义动作的中断条件，本地感知逐控制步检查。分析动作批次开销时需同时核对任务进度和提前终止原因。"
     },
     {
       "id": "contact-rich-manipulation",
@@ -440,7 +440,14 @@
       "label": "WiTac: Wrist-Informed Tactile Representations for Contact-Rich Manipulation",
       "type": "source",
       "community": "tactile-representation",
-      "content": "# WiTac: Wrist-Informed Tactile Representations for Contact-Rich Manipulation\n\n## 太长不看\n\nWiTac 值得记住的贡献是：相似的指尖接触并不对应相同的纠正动作，触觉表示需要带上手、物体和目标的几何上下文。它在两种 VLA、四项真机任务上均优于对应视觉基线和不带腕部视觉的触觉编码器；GR00T 平均成功率达到 66.3%，比视觉基线高 28.8 个百分点。证据支持“先解释接触，再交给策略”的接口设计，尚不足以证明跨手型通用性或高频接触控制能力。\n\n## 直观理解\n\n把电池塞进槽时，手指都可能感觉到“顶住了”，但电池歪向左边和右边需要相反的纠正。WiTac 让每根手指先回顾最近的触觉变化，再看腕部相机里的电池与槽，形成带空间背景的接触描述。动作策略仍保留自己的图像、语言和关节输入，只额外读取这份已经融合好的描述；是否加强这路信息，则由接触门控调节。\n\n![WiTac 总览与四项接触操作任务](https://arxiv.org/html/2611.21057v1/teaser_pptx.png)\n图 1：作者用电池对齐示意说明触觉的空间歧义。右侧成功率对应 GR00T；不能把这一组柱状图当作两种策略的共同结果。图片来自论文 v1，CC BY 4.0。\n\n## 核心信息\n\n- **版本与阅读范围**：arXiv:2611.21057v1，2026-11-16 提交；覆盖正文、附录 A–B、主表 1–5 和补充表 S1–S7。\n- **作者与机构**：Haotian He、Yiyang Chen、Congsheng Xu 等 12 位作者，完整名单见元数据；机构包括 Sharpa Robotics、北京大学、上海交通大学、上海科技大学、香港中文大学。\n- **数据与硬件**：近 300 小时 SharpaDex v1.0，59 项预训练任务；Sharpa North 机器人、两只 Sharpa Wave 灵巧手、十指触觉、双腕鱼眼 RGB。65 维关节指令包含双臂 14、双手 44、头颈 2、下身 5 维。\n- **入口**：[原文](https://arxiv.org/abs/2611.21057) · [HTML 全文](https://arxiv.org/html/2611.21057v1) · [PDF](https://arxiv.org/pdf/2611.21057v1) · [作者项目页](https://wrist-informed-tactile-representations.github.io/) · [中文翻译入口](https://hjfy.top/arxiv/2611.21057)。项目入口不等于已核验的开源代码或权重。\n- **数值口径**：成功率相减统一写“百分点”；重建误差、特征漂移和动作 MAE 的下降按作者定义写“相对降幅”。离线探针、子阶段成功与完整闭环任务分别报告。\n\n## 背景与问题\n\n**动机：** 灵巧操作中的接触分布在多根手指上，局部变形能说明接触发生在哪里、怎样变化，却不能独自确定物体与目标的相对姿态。插电池、拔插 USB 或转钥匙时，相似载荷可能要求不同方向的关节调整。腕部近距离视觉提供手—物体—目标配置，因而有机会让触觉从“碰到了什么”变成“此时这次接触意味着什么”。\n\n**问题缺口：** VLA 原本就能读取腕部图像，但独立触觉 token 与视觉流在策略内部相遇，并不保证预先形成细粒度、按手指组织的接触表示。已有视觉调制或残差编码路线各有侧重，也不自动解决接触细节在融合中丢失的问题。WiTac 的研究问题因此是：能否先以物理和视觉监督共同训练接触编码器，再冻结复用于不同动作骨干，并用真实操作验证这种提前融合是否优于分开注入。\n\n## 论文摘要（英文原文）\n\nSimilar tactile contacts can call for different corrections depending on the configuration of the hand, object and target.\nRather than supplying touch and wrist vision separately, fusing them before policy injection better grounds tactile features in visual context, yielding more accurate contact representations.\nWe introduce Wrist-Informed Tactile Representations (WiTac), a pretrained encoder that learns such representations before action generation.\nPretrained on nearly 300 hours of SharpaDex data, WiTac deeply fuses tactile signals with hand motion and wrist views into a comprehensive contact representation.\nConditioning downstream VLA policies (GR00T N1.7 and π 0.5 \\pi_{0.5} ) on WiTac substantially improves task success over vision-only base policies across four contact-rich manipulation tasks (+28.8% and +15.0% on average), and further outperforms a wrist-free tactile encoder by 18.8% and 7.5%, respectively.\nOffline analyses further show that incorporating wrist vision yields more accurate contact descriptors, stronger joint task–contact discrimination, greater feature stability under tactile noise, and clearer action-direction readout from similar contacts.\nProject page: https://wrist-informed-tactile-representations.github.io/ .\n\n## 论文摘要（中文翻译）\n\n相似的触觉接触可能需要不同的纠正动作，这取决于手、物体和目标的配置。与分别提供触觉和腕部视觉相比，在注入策略之前融合二者，能更好地把触觉特征置于视觉上下文中，得到更准确的接触表示。本文提出腕部视觉辅助触觉表示 WiTac，通过预训练编码器在动作生成之前学习这种表示。\n\nWiTac 在近 300 小时 SharpaDex 数据上预训练，将触觉信号、手部运动和腕部视图深度融合为综合接触表示。以 WiTac 条件化下游 VLA 策略 GR00T N1.7 和 π0.5，在四项接触丰富操作任务上，相比纯视觉基础策略，平均成功率分别提高 28.8 和 15.0 个百分点；相比没有腕部视觉的触觉编码器，分别提高 18.8 和 7.5 个百分点。\n\n离线分析还显示，加入腕部视觉能得到更准确的接触描述、更强的任务—接触联合判别能力、更稳定的触觉噪声下特征，以及对相似接触更清晰的动作方向读出。译文将原摘要中的成功率差值按表 1 解释为百分点。[来源：论文摘要](https://arxiv.org/html/2611.21057v1#abstract)。\n\n## 方法\n\n**方法概述：** 输入是十根手指的八帧触觉历史、当前双腕 RGB、65 维机器人状态，以及正运动学得到的腕坐标系指尖位姿。先用空间编码器与因果时间卷积压缩每指触觉，再以位姿和状态调制；手指 token 查询冻结 DINOv3 提取的腕部图像 patch，输出十个 768 维接触 token。编码器经五项自监督任务预训练后冻结，下游动作专家通过带接触监督的门控交叉注意力读取这些 token，输出相对关节角动作块。[正文 §3、附录 A](https://arxiv.org/html/2611.21057v1#S3)。\n\n**核心机制：** 这条信息通路同时约束两种退化：如果密集视觉特征淹没触觉，接触描述与历史重建会惩罚细节丢失；如果触觉分支完全忽略视觉，视觉特征恢复又要求十个接触 token 携带腕部场景信息。动作条件下的未来指尖力—力矩变化预测进一步使表示关联“当前接触对后续动作如何响应”。这些目标共同塑造接触表示，随后冻结表示、训练策略接口，把表示学习和任务动作学习分开。关键不是给策略新增一个相机，而是改变同一腕部视觉进入触觉表示的位置；基础策略本来就拥有腕部视觉。\n\n**方法拆解：**\n\n- **1. 建立因果触觉历史。** 每根手指输入 240×240 标量变形图，以 SharpaWave Deform Encoder 初始化空间主干，逐帧输出 512 维特征；因果时间卷积再压缩成每指一个历史特征。八帧在 30 Hz 时间轴上的偏移是 −14、−12、−10、−8、−6、−4、−2、0，跨度约 0.47 秒，并非连续八帧。此时仅使用当前及过去观测，保留接触变化而不引入未来信息。\n- **2. 将触觉锚定在手部几何中。** 历史特征投影到 768 维后，利用指尖腕坐标系位姿的 Fourier 编码做 FiLM 调制，再加上当前 65 维状态的学习投影。这样同一种变形不再脱离手指所在位置和手部构型。两块融合 Transformer 各有 8 个注意力头，先做手指间自注意力，再让手指 token 作为查询读取视觉特征，最后经过前馈网络与归一化。\n- **3. 读取当前腕部场景。** 两路鱼眼图像缩放到 256×320，冻结 DINOv3 ViT-B/16 每路产生 320 个 patch，共 640 个视觉 token；相机身份和二维 patch 坐标编码区分视角与位置。融合最终只输出 C_t∈R^(10×768)，每指一个 token，并用有效性掩码处理不可用观测。这是特征级交叉注意力，没有深度投影到共同三维坐标系的显式对齐。\n- **4. 用五项任务约束共享表示。** 三个头分别重建当前接触面积、强度和二维中心，过去若干时刻相对当前的触觉变形差，以及腕坐标系指尖位移；视觉头恢复被遮挡位置的 DINO 特征；力学头读取接触 token 和未来动作前缀，预测未来每指六维 wrench 相对当前的变化。未来动作只进入训练期力学解码器，编码器本身始终因果；所有预测头在部署时删除，系统不需要预知未来动作或先执行力学预测再选动作。\n- **5. 完成表示预训练。** SharpaDex v1.0 的 59 项任务按 episode 做 98%/2% 训练验证划分，训练 30,000 步、全局 batch 1,024、bfloat16。AdamW 对触觉空间主干使用 1e−5 学习率，其余可训练模块 1e−4，2,000 步 warmup 后余弦衰减；DINO 始终冻结，触觉空间、时间与融合模块联合更新。预训练不需要任务成功标签，但依赖同步触觉、图像、状态、动作和指尖力—力矩记录。\n- **6. 冻结编码器并学习动作接口。** GR00T 或 π0.5 的交替动作专家块，以动作特征为查询、接触 token 为键和值，加入门控残差：X'_l = X_l + g_l(C_t)·CrossAttn_l(X_l,P(C_t))。有效 token 均值经 LayerNorm、MLP 和缩放 sigmoid 产生每层标量门，范围为 [0.05,1]；门控标签来自双手拇指、食指、中指的活跃触觉像素比例。策略以 flow-matching 动作损失加 0.02 倍门控 BCE 训练；每任务 200 条示教、30 epochs，GR00T/π0.5 的动作块分别为 40/25 步。部署保留原生视觉、语言、状态通路并读取冻结接触编码器，不运行五个预训练解码头。\n\n**关键要点：**\n\n- 接触 token 的“视觉化”发生在动作专家读取之前；单独增加视觉分支与触觉分支不等价，分开注入的真机消融均值为 50.0%，联合编码为 66.3%。\n- 视觉恢复目标不是“仅靠触觉补全看不见的图像”：融合编码器已看到完整腕部特征；它约束十个 token 保留视觉信息，属于条件特征恢复。\n- 力—力矩预测是训练监督，不是部署时的直接力控制器；预训练使用未来动作也不意味着推理泄漏未来信息。\n\n![WiTac 编码、预训练目标与动作策略注入](https://arxiv.org/html/2611.21057v1/method_overview_pptx.png)\n图 2：上左为手指历史查询腕部视觉；上右为训练期预测头；下方为冻结编码器对动作专家的门控残差注入。雪花与火焰分别标记冻结和可训练组件。来源：论文图 2。\n\n### 五项预训练监督的具体定义\n\n总目标是五项损失的加权和。下表的时间偏移统一以 30 Hz 帧为单位；权重不能直接当作各目标的实际贡献比例，因为损失尺度不同。[附录 A，表 S1](https://arxiv.org/html/2611.21057v1#A1)。\n\n| 目标 | 预测内容 | 时间范围 | 损失与权重 |\n| --- | --- | --- | --- |\n| 接触描述 | 每指面积、变形强度、二维接触中心 | 当前帧 | Smooth L1，0.05 |\n| 变形历史 | ΔT_(t,k)=T_t−T_(t−k)，64×64 输出 | k=4、8、14 | 变化区与静态区平衡的 L1，0.10 |\n| 指尖运动历史 | Δx_(t,k)=x_t−x_(t−k)，各时刻自身腕坐标系 | k=2、6、10、14 | Smooth L1，0.05 |\n| 视觉恢复 | 被 mask 位置的完整图像 DINO 特征 | 当前帧 | LayerNorm 后 MSE，0.10 |\n| 动作条件 wrench 响应 | Δw_(t,h)=w_(t+h)−w_t，每指六维 | h=4、8、16，约 0.13/0.27/0.53 秒 | Smooth L1，0.10 |\n\n视觉恢复的辅助分支在手—物体区域 mask 50% patch 块，再单独经过 DINO 得到可见特征；解码器结合这些可见特征与接触 token，仅在 masked 位置和停止梯度的完整特征比较。与此同时，主融合分支读取完整图像。这一区分决定了应如何理解其监督意义，不能据此宣称模型已解决真实视觉遮挡。\n\n## 结果\n\n**评测设置：** 四项任务均未出现在 59 项表示预训练任务中，但每项都另采 200 条遥操作示教进行策略微调。因此这是未参与表示预训练任务上的下游适配，不是零样本任务泛化。每方法、每任务进行 20 次真机试验，平均值为四项任务等权平均。[正文 §4、附录 B](https://arxiv.org/html/2611.21057v1#S4)。\n\n| 方法 | 电池插入 | 擦碗 | USB 拔出再插入 | 开柜门 | 平均成功率 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| FTP-1 | 40% | 55% | 5% | 60% | 40.0% |\n| T-Rex | 45% | 65% | 15% | 75% | 50.0% |\n| GR00T N1.7 | 30% | 40% | 10% | 70% | 37.5% |\n| GR00T + WiTac-NW | 45% | 60% | 5% | 80% | 47.5% |\n| GR00T + VT-MUSE 联合表示 | 40% | 70% | 15% | 75% | 50.0% |\n| GR00T + WiTac | **55%** | **80%** | **40%** | **90%** | **66.3%** |\n| π0.5 | 55% | 65% | 10% | 45% | 43.8% |\n| π0.5 + WiTac-NW | 60% | 65% | 15% | 65% | 51.3% |\n| π0.5 + WiTac | **70%** | **75%** | **20%** | **70%** | **58.8%** |\n\n表 1：重排自论文表 1，平均值沿用原表保留一位小数。WiTac-NW 去掉腕部交叉注意力和视觉恢复目标，保留触觉、状态和运动学编码；外部基线按作者适配到同一机器人观察与动作空间。\n\n- **两种骨干都受益，提升幅度不同。** GR00T 相比视觉基线提高 28.8 个百分点，相比 WiTac-NW 提高 18.8 个百分点；π0.5 对应提高 15.0 和 7.5 个百分点。GR00T 的 USB 任务由 10% 降到无腕部触觉版本的 5%，再由联合表示升至 40%；这提示加入触觉并不保证收益，但 10%→5% 只相差一次成功，不能单独用来证明稳定退化。\n- **接触子阶段改善不等于任务完成。** GR00T 电池错位失败次数为 7→4→1（视觉基线、WiTac-NW、WiTac），USB 拔出成功率为 50%→60%→95%。WiTac 的 USB 完整拔插成功率仍只有 40%；拔出后的重新对齐和插入依然是主要未解决环节之一。\n- **真实闭环消融支持提前融合与预训练。** GR00T 完整 WiTac 为 66.3%，去掉表示预训练为 53.8%，去掉视觉恢复为 58.8%，视觉与触觉分支分开注入为 50.0%。但“无预训练”还冻结了 SharpaWave 空间编码器、改为任务训练其余模块，因此不是所有训练条件完全相同的单变量对照；论文也未给出五项损失逐项完整消融。\n- **离线接触恢复变好，但幅度要看分母。** 602 episodes 的 9,632 验证窗口上，面积和强度 MAE 在全部窗口中的相对降幅分别为 7.57% 和 10.00%；仅看有接触窗口则为 1.30% 和 5.53%。接触中心误差从 6.5204 降至 6.3481 像素。不能把全部窗口的降幅直接解释为接触阶段精度的同幅提升。\n- **噪声下表示收益与动作收益分离。** 只对触觉加入 8-bit 强度单位 σ=3 的高斯噪声，保持视觉与状态不变，特征漂移相对降低 35.6%–44.1%；GR00T 的 noisy-input 动作 MAE 降低 7.35%–22.76%。π0.5 在电池、擦碗却分别恶化约 0.56%、1.90%，仅 USB 和开柜门改善约 1.91%、2.19%。这是离线指令误差，不是带噪真机成功率。\n\n![电池对齐与 USB 拔出阶段的匹配起点示例](https://arxiv.org/html/2611.21057v1/contact_comparison.png)\n图 3：相同初始条件下的成功/失败例子，说明作者希望接触表示修正哪些行为；这些是选取的定性 rollout，统计结论仍应以表 1–2 为准。\n\n### 表示探针揭示了什么\n\n任务—接触分类把四项任务分别与三种或五种接触状态配对，形成 12/20 类；表示经 PCA 降至 50 维，使用等容量、类别平衡的多项 logistic regression。WiTac 对 DINO 和 WiTac-NW 的 macro-F1 均有提升，但对简单拼接的优势并不一致：[表 S5](https://arxiv.org/html/2611.21057v1#A2)。\n\n| 分类设置 | WiTac-NW + DINO 拼接 | WiTac | 差值（百分点） |\n| --- | ---: | ---: | ---: |\n| 12 类，原测试集 | 78.28% | 79.31% | +1.03 |\n| 12 类，确认测试集 | 77.87% | 77.61% | −0.26 |\n| 20 类，原测试集 | 57.92% | 57.83% | −0.09 |\n| 20 类，确认测试集 | 54.63% | 59.49% | +4.86 |\n\n因此，“联合编码全面胜过拼接”不成立；作者较强的支持来自闭环策略消融。分类探针的任务标签还包含场景信息，不能直接当作纯接触状态识别或几何推理能力。\n\n动作方向探针则将冻结特征标准化、PCA 白化到 16 维，用岭回归预测未来 16 步指令窗口首尾各四步均值之差；在每任务 25 对触觉匹配的测试观察上计算余弦相似度。WiTac 对 WiTac-NW 在电池、USB、擦碗、开柜门分别为 0.7325/0.6794、0.4295/0.3621、0.7881/0.7696、0.7386/0.6669。它说明纠正方向更容易线性读出，不代表探针执行了闭环纠错，也不说明力度或位移幅值已经准确。\n\n## 洞察\n\n**核心 insight：**\n\n- **先确定接触含义，再让策略决定动作。** 本文的受控对比提示，视觉在这里既是任务场景输入，也是触觉信号的解释条件。同样的数据在表示层融合还是到策略层才相遇，会改变接触信息对动作的可用性。这是对本文实验的综合判断，跨本体是否成立仍待验证。\n- **融合必须同时防止“忘记触觉”和“忽略视觉”。** 触觉描述、历史重建与视觉恢复分别约束两端，十个手指 token 则提供结构化瓶颈。值得借鉴的是目标与表示结构的对应关系，而非机械复制五个损失及其权重。\n- **表示评测是诊断工具，不能代替闭环结果。** 拼接在若干分类读出上几乎追平 WiTac，噪声特征稳定也未普遍改善 π0.5 动作误差；表示是否有用取决于下游接口、策略和任务阶段，单个线性探针分数不足以替代控制实验。\n\n**和已有方法的关系：**\n\n- 与 [[2606.29948-heterogeneous-tactile-transformer|HTT]] 所关注的异构传感器共享表示相比，WiTac 的直接证据集中于固定硬件上如何给接触补视觉上下文，并未证明跨传感器统一。\n- 与 [[t-rex-tactile-reactive-dexterous-manipulation|T-Rex]]、[[2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback|TacForcing]] 的反馈频率和执行期更新问题相比，WiTac 主要改变策略读取的接触表示。本文的适配基线结果不意味着其接口已解决这些方法针对的时延问题。\n- VT-MUSE 被作者重新适配到八帧、十指、双腕输入，并在同一 SharpaDex 划分上预训练、通过相同门控接口接入 GR00T；这是理解 50.0% 对 66.3% 的必要条件，不能直接视为两个原始系统在原始论文任务上的排序。\n\n**可借鉴点：**\n\n- 做接触 VLA 时，可以先比较“原生视觉 + 独立触觉”“相同视觉提前融合到触觉”“两个分支分开注入”三种接口，控制数据与训练预算，再判断收益来自哪一环。\n- 将未来 wrench 预测保留为训练辅助信号，可让编码器吸收动作—接触响应关系而不增加部署解码头；是否真的贡献闭环收益，仍应补做独立消融。\n- 若复现，应同时记录完整任务、接触子阶段、特征漂移和动作误差，并分别报告有接触窗口与全部窗口，避免容易变好的代理指标掩盖末端任务瓶颈。\n\n## 风险与判断\n\n**局限：**\n\n- **作者明确列出的范围限制**：仅一个机器人平台、四项任务；未验证跨手型、触觉传感器和相机配置迁移。触觉有历史，视觉只有当前帧；运动学虽参与编码，视觉和触觉仍没有基于深度的共同三维对齐。\n- **样本与统计边界**：每条件每任务 20 次试验，单次成功对应 5 个百分点；主成功率表没有报告置信区间或多训练随机种子波动。对 5–10 个百分点的小差值需要谨慎，不能仅由均值宣称统计显著。\n- **噪声覆盖有限**：只测固定视觉/状态下的合成高斯触觉噪声，不能外推到传感器漂移、坏点、掉帧、延迟、相机遮挡或视触错位；π0.5 还有两项动作误差回退。\n- **工程信息不足以证明实时控制**：30 Hz 是数据和决策时间轴定义，论文未给出可支撑整个系统实时频率的端到端推理延迟与部署算力测量。两路 DINO 加触觉编码的计算成本仍需实测，不能把训练时间轴直接当作已验证吞吐。\n- **因果归因仍不完整**：预训练对照同时改变了编码器冻结/训练方式，五项损失未逐一消融；未来 wrench 监督的必要性、门控下限和监督标签的独立收益尚不明确。\n\n**适用场景：**\n\n- 已具备同步十指触觉、可靠正运动学和腕部相机，且任务需要辨认局部接触几何的双手操作；适合研究插入、拔出、持续表面接触和转动锁具等任务。\n- 希望将一个预训练接触编码器接入多个 VLA 骨干，并愿意用目标任务示教适配动作接口的设置。没有同类传感器、需要零示教迁移或依赖极低延迟反射时，本文还不能直接给出部署保证。\n\n**最终判断：**\n\n- 值得纳入触觉表示路线的核心材料：同一腕部视觉在接触编码阶段进入，比留给策略事后融合更有效，且有两骨干真机结果与分开注入消融支撑。最应保留的是这一接口假设及其验证设计。\n- 后续优先看跨相机/传感器迁移、视触联合时序建模、真实故障与时延压力测试，以及各项监督和门控的独立消融。现有证据支持继续研究，不能据此断言已经获得通用接触控制能力。\n\n## 结果速览表\n\n| 关键问题 | 论文结果 | 解读边界 |\n| --- | --- | --- |\n| GR00T 完整任务成功率 | 37.5%→66.3%，+28.8 个百分点 | 四任务等权平均，每任务 20 次 |\n| π0.5 完整任务成功率 | 43.8%→58.8%，+15.0 个百分点 | 需要每任务 200 条示教适配 |\n| 联合编码对分开注入 | 66.3% 对 50.0% | GR00T 同任务设置的接口消融 |\n| 去预训练 / 去视觉恢复 | 53.8% / 58.8%，完整为 66.3% | 前者还改变训练与冻结安排 |\n| USB 拔出与完整拔插 | WiTac 95% / 40% | 子阶段成功不可代替全任务成功 |\n| 合成噪声下特征漂移 | 相对降低 35.6%–44.1% | 不等于普遍的动作误差降低 |\n| 对简单拼接的分类优势 | −0.26 至 +4.86 个百分点 | 四组探针中两组略低于拼接 |\n\n## 相关主题\n\n- [[tactile-representation|触觉表示]]：补充固定硬件下腕部视觉如何为接触提供上下文，以及冻结表示如何接入动作策略。\n\n本文分析依据 [WiTac v1 全文与补充材料](https://arxiv.org/html/2611.21057v1)；摘要与图片按论文标注的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。作者实验结论与本页综合判断在文中分别标明。"
+      "content": "# WiTac: Wrist-Informed Tactile Representations for Contact-Rich Manipulation\n\n## 太长不看\n\nWiTac 值得记住的贡献是：相似的指尖接触并不对应相同的纠正动作，触觉表示需要带上手、物体和目标的几何上下文。它在两种 VLA、四项真机任务上均优于对应视觉基线和不带腕部视觉的触觉编码器；GR00T 平均成功率达到 66.3%，比视觉基线高 28.8 个百分点。证据支持“先解释接触，再交给策略”的接口设计，尚不足以证明跨手型通用性或高频接触控制能力。\n\n## 直观理解\n\n把电池塞进槽时，手指都可能感觉到“顶住了”，但电池歪向左边和右边需要相反的纠正。WiTac 让每根手指先回顾最近的触觉变化，再看腕部相机里的电池与槽，形成带空间背景的接触描述。动作策略仍保留自己的图像、语言和关节输入，只额外读取这份已经融合好的描述；是否加强这路信息，则由接触门控调节。\n\n![WiTac 总览与四项接触操作任务](https://arxiv.org/html/2611.21057v1/teaser_pptx.png)\n图 1：作者用电池对齐示意说明触觉的空间歧义。右侧成功率对应 GR00T；不能把这一组柱状图当作两种策略的共同结果。图片来自论文 v1，CC BY 4.0。\n\n## 核心信息\n\n- **版本与阅读范围**：arXiv:2611.21057v1，2026-11-16 提交；覆盖正文、附录 A–B、主表 1–5 和补充表 S1–S7。\n- **作者与机构**：Haotian He、Yiyang Chen、Congsheng Xu 等 12 位作者，完整名单见元数据；机构包括 Sharpa Robotics、北京大学、上海交通大学、上海科技大学、香港中文大学。\n- **数据与硬件**：近 300 小时 SharpaDex v1.0，59 项预训练任务；Sharpa North 机器人、两只 Sharpa Wave 灵巧手、十指触觉、双腕鱼眼 RGB。65 维关节指令包含双臂 14、双手 44、头颈 2、下身 5 维。\n- **入口**：[原文](https://arxiv.org/abs/2611.21057) · [HTML 全文](https://arxiv.org/html/2611.21057v1) · [PDF](https://arxiv.org/pdf/2611.21057v1) · [作者项目页](https://wrist-informed-tactile-representations.github.io/) · [中文翻译入口](https://hjfy.top/arxiv/2611.21057)。项目入口不等于已核验的开源代码或权重。\n- **数值口径**：成功率相减统一写“百分点”；重建误差、特征漂移和动作 MAE 的下降按作者定义写“相对降幅”。离线探针、子阶段成功与完整闭环任务分别报告。\n\n## 背景与问题\n\n**动机：** 灵巧操作中的接触分布在多根手指上，局部变形能说明接触发生在哪里、怎样变化，却不能独自确定物体与目标的相对姿态。插电池、拔插 USB 或转钥匙时，相似载荷可能要求不同方向的关节调整。腕部近距离视觉提供手—物体—目标配置，因而有机会让触觉从“碰到了什么”变成“此时这次接触意味着什么”。\n\n**问题缺口：** VLA 原本就能读取腕部图像，但独立触觉 token 与视觉流在策略内部相遇，并不保证预先形成细粒度、按手指组织的接触表示。已有视觉调制或残差编码路线各有侧重，也不自动解决接触细节在融合中丢失的问题。WiTac 的研究问题因此是：能否先以物理和视觉监督共同训练接触编码器，再冻结复用于不同动作骨干，并用真实操作验证这种提前融合是否优于分开注入。\n\n## 论文摘要（英文原文）\n\nSimilar tactile contacts can call for different corrections depending on the configuration of the hand, object and target.\nRather than supplying touch and wrist vision separately, fusing them before policy injection better grounds tactile features in visual context, yielding more accurate contact representations.\nWe introduce Wrist-Informed Tactile Representations (WiTac), a pretrained encoder that learns such representations before action generation.\nPretrained on nearly 300 hours of SharpaDex data, WiTac deeply fuses tactile signals with hand motion and wrist views into a comprehensive contact representation.\nConditioning downstream VLA policies (GR00T N1.7 and $\\pi_{0.5}$) on WiTac substantially improves task success over vision-only base policies across four contact-rich manipulation tasks (+28.8% and +15.0% on average), and further outperforms a wrist-free tactile encoder by 18.8% and 7.5%, respectively.\nOffline analyses further show that incorporating wrist vision yields more accurate contact descriptors, stronger joint task–contact discrimination, greater feature stability under tactile noise, and clearer action-direction readout from similar contacts.\nProject page: https://wrist-informed-tactile-representations.github.io/ .\n\n## 论文摘要（中文翻译）\n\n相似的触觉接触可能需要不同的纠正动作，这取决于手、物体和目标的配置。与分别提供触觉和腕部视觉相比，在注入策略之前融合二者，能更好地把触觉特征置于视觉上下文中，得到更准确的接触表示。本文提出腕部视觉辅助触觉表示 WiTac，通过预训练编码器在动作生成之前学习这种表示。\n\nWiTac 在近 300 小时 SharpaDex 数据上预训练，将触觉信号、手部运动和腕部视图深度融合为综合接触表示。以 WiTac 条件化下游 VLA 策略 GR00T N1.7 和 π0.5，在四项接触丰富操作任务上，相比纯视觉基础策略，平均成功率分别提高 28.8 和 15.0 个百分点；相比没有腕部视觉的触觉编码器，分别提高 18.8 和 7.5 个百分点。\n\n离线分析还显示，加入腕部视觉能得到更准确的接触描述、更强的任务—接触联合判别能力、更稳定的触觉噪声下特征，以及对相似接触更清晰的动作方向读出。译文将原摘要中的成功率差值按表 1 解释为百分点。[来源：论文摘要](https://arxiv.org/html/2611.21057v1#abstract)。\n\n## 方法\n\n**方法概述：** 输入是十根手指的八帧触觉历史、当前双腕 RGB、65 维机器人状态，以及正运动学得到的腕坐标系指尖位姿。先用空间编码器与因果时间卷积压缩每指触觉，再以位姿和状态调制；手指 token 查询冻结 DINOv3 提取的腕部图像 patch，输出十个 768 维接触 token。编码器经五项自监督任务预训练后冻结，下游动作专家通过带接触监督的门控交叉注意力读取这些 token，输出相对关节角动作块。[正文 §3、附录 A](https://arxiv.org/html/2611.21057v1#S3)。\n\n**核心机制：** 这条信息通路同时约束两种退化：如果密集视觉特征淹没触觉，接触描述与历史重建会惩罚细节丢失；如果触觉分支完全忽略视觉，视觉特征恢复又要求十个接触 token 携带腕部场景信息。动作条件下的未来指尖力—力矩变化预测进一步使表示关联“当前接触对后续动作如何响应”。这些目标共同塑造接触表示，随后冻结表示、训练策略接口，把表示学习和任务动作学习分开。关键不是给策略新增一个相机，而是改变同一腕部视觉进入触觉表示的位置；基础策略本来就拥有腕部视觉。\n\n**方法拆解：**\n\n- **1. 建立因果触觉历史。** 每根手指输入 240×240 标量变形图，以 SharpaWave Deform Encoder 初始化空间主干，逐帧输出 512 维特征；因果时间卷积再压缩成每指一个历史特征。八帧在 30 Hz 时间轴上的偏移是 −14、−12、−10、−8、−6、−4、−2、0，跨度约 0.47 秒，并非连续八帧。此时仅使用当前及过去观测，保留接触变化而不引入未来信息。\n- **2. 将触觉锚定在手部几何中。** 历史特征投影到 768 维后，利用指尖腕坐标系位姿的 Fourier 编码做 FiLM 调制，再加上当前 65 维状态的学习投影。这样同一种变形不再脱离手指所在位置和手部构型。两块融合 Transformer 各有 8 个注意力头，先做手指间自注意力，再让手指 token 作为查询读取视觉特征，最后经过前馈网络与归一化。\n- **3. 读取当前腕部场景。** 两路鱼眼图像缩放到 256×320，冻结 DINOv3 ViT-B/16 每路产生 320 个 patch，共 640 个视觉 token；相机身份和二维 patch 坐标编码区分视角与位置。融合最终只输出 C_t∈R^(10×768)，每指一个 token，并用有效性掩码处理不可用观测。这是特征级交叉注意力，没有深度投影到共同三维坐标系的显式对齐。\n- **4. 用五项任务约束共享表示。** 三个头分别重建当前接触面积、强度和二维中心，过去若干时刻相对当前的触觉变形差，以及腕坐标系指尖位移；视觉头恢复被遮挡位置的 DINO 特征；力学头读取接触 token 和未来动作前缀，预测未来每指六维 wrench 相对当前的变化。未来动作只进入训练期力学解码器，编码器本身始终因果；所有预测头在部署时删除，系统不需要预知未来动作或先执行力学预测再选动作。五项损失权重依次为 0.05/0.10/0.05/0.10/0.10；变形偏移为 4/8/14 帧，运动偏移 2/6/10/14 帧，wrench 未来时域 4/8/16 帧。变形重建使用平衡变化区与静态区的 L1；视觉恢复使用 LayerNorm 后 MSE，其余使用 Smooth L1。\n- **5. 完成表示预训练。** SharpaDex v1.0 的 59 项任务按 episode 做 98%/2% 训练验证划分，训练 30,000 步、全局 batch 1,024、bfloat16。AdamW 对触觉空间主干使用 1e−5 学习率，其余可训练模块 1e−4，2,000 步 warmup 后余弦衰减；DINO 始终冻结，触觉空间、时间与融合模块联合更新。预训练不需要任务成功标签，但依赖同步触觉、图像、状态、动作和指尖力—力矩记录。\n- **6. 冻结编码器并学习动作接口。** GR00T 或 π0.5 的交替动作专家块，以动作特征为查询、接触 token 为键和值，加入门控残差：X'_l = X_l + g_l(C_t)·CrossAttn_l(X_l,P(C_t))。有效 token 均值经 LayerNorm、MLP 和缩放 sigmoid 产生每层标量门，范围为 [0.05,1]；门控标签来自双手拇指、食指、中指的活跃触觉像素比例。策略以 flow-matching 动作损失加 0.02 倍门控 BCE 训练；每任务 200 条示教、30 epochs，GR00T/π0.5 的动作块分别为 40/25 步。部署保留原生视觉、语言、状态通路并读取冻结接触编码器，不运行五个预训练解码头。\n\n**关键要点：**\n\n- 接触 token 的“视觉化”发生在动作专家读取之前；单独增加视觉分支与触觉分支不等价，分开注入的真机消融均值为 50.0%，联合编码为 66.3%。\n- 视觉恢复目标不是“仅靠触觉补全看不见的图像”：融合编码器已看到完整腕部特征，辅助分支才在手—物体区域 mask 50% patch 块、另跑 DINO；解码器结合可见特征与接触 token，只在 masked 位置匹配停止梯度的完整特征。这约束十个 token 保留视觉信息，属于条件特征恢复。\n- 力—力矩预测是训练监督，不是部署时的直接力控制器；预训练使用未来动作也不意味着推理泄漏未来信息。\n\n![WiTac 编码、预训练目标与动作策略注入](https://arxiv.org/html/2611.21057v1/method_overview_pptx.png)\n图 2：上左为手指历史查询腕部视觉；上右为训练期预测头；下方为冻结编码器对动作专家的门控残差注入。雪花与火焰分别标记冻结和可训练组件。来源：论文图 2。\n\n### 五项预训练监督的具体定义\n\n总目标是五项损失的加权和。下表的时间偏移统一以 30 Hz 帧为单位；权重不能直接当作各目标的实际贡献比例，因为损失尺度不同。[附录 A，表 S1](https://arxiv.org/html/2611.21057v1#A1)。\n\n| 目标 | 预测内容 | 时间范围 | 损失与权重 |\n| --- | --- | --- | --- |\n| 接触描述 | 每指面积、变形强度、二维接触中心 | 当前帧 | Smooth L1，0.05 |\n| 变形历史 | ΔT_(t,k)=T_t−T_(t−k)，64×64 输出 | k=4、8、14 | 变化区与静态区平衡的 L1，0.10 |\n| 指尖运动历史 | Δx_(t,k)=x_t−x_(t−k)，各时刻自身腕坐标系 | k=2、6、10、14 | Smooth L1，0.05 |\n| 视觉恢复 | 被 mask 位置的完整图像 DINO 特征 | 当前帧 | LayerNorm 后 MSE，0.10 |\n| 动作条件 wrench 响应 | Δw_(t,h)=w_(t+h)−w_t，每指六维 | h=4、8、16，约 0.13/0.27/0.53 秒 | Smooth L1，0.10 |\n\n视觉恢复的辅助分支在手—物体区域 mask 50% patch 块，再单独经过 DINO 得到可见特征；解码器结合这些可见特征与接触 token，仅在 masked 位置和停止梯度的完整特征比较。与此同时，主融合分支读取完整图像。这一区分决定了应如何理解其监督意义，不能据此宣称模型已解决真实视觉遮挡。\n\n## 结果\n\n**评测设置：** 四项任务均未出现在 59 项表示预训练任务中，但每项都另采 200 条遥操作示教进行策略微调。因此这是未参与表示预训练任务上的下游适配，不是零样本任务泛化。每方法、每任务进行 20 次真机试验，平均值为四项任务等权平均。[正文 §4、附录 B](https://arxiv.org/html/2611.21057v1#S4)。\n\n| 方法 | 电池插入 | 擦碗 | USB 拔出再插入 | 开柜门 | 平均成功率 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| FTP-1 | 40% | 55% | 5% | 60% | 40.0% |\n| T-Rex | 45% | 65% | 15% | 75% | 50.0% |\n| GR00T N1.7 | 30% | 40% | 10% | 70% | 37.5% |\n| GR00T + WiTac-NW | 45% | 60% | 5% | 80% | 47.5% |\n| GR00T + VT-MUSE 联合表示 | 40% | 70% | 15% | 75% | 50.0% |\n| GR00T + WiTac | **55%** | **80%** | **40%** | **90%** | **66.3%** |\n| π0.5 | 55% | 65% | 10% | 45% | 43.8% |\n| π0.5 + WiTac-NW | 60% | 65% | 15% | 65% | 51.3% |\n| π0.5 + WiTac | **70%** | **75%** | **20%** | **70%** | **58.8%** |\n\n表 1：重排自论文表 1，平均值沿用原表保留一位小数。WiTac-NW 去掉腕部交叉注意力和视觉恢复目标，保留触觉、状态和运动学编码；外部基线按作者适配到同一机器人观察与动作空间。\n\n**核心结果：**\n\n- **评测协议。** 四项任务未进入表示预训练，但每任务使用 200 条示教适配策略、训练 30 epochs，每方法每任务评测 20 次。因此结果是下游任务适配，不是零样本泛化；平均成功率为四任务等权均值。\n- **两种骨干都受益，提升幅度不同。** GR00T 相比视觉基线提高 28.8 个百分点，相比 WiTac-NW 提高 18.8 个百分点；π0.5 对应提高 15.0 和 7.5 个百分点。GR00T 的 USB 任务由 10% 降到无腕部触觉版本的 5%，再由联合表示升至 40%；这提示加入触觉并不保证收益，但 10%→5% 只相差一次成功，不能单独用来证明稳定退化。\n- **接触子阶段改善不等于任务完成。** GR00T 电池错位失败次数为 7→4→1（视觉基线、WiTac-NW、WiTac），USB 拔出成功率为 50%→60%→95%。WiTac 的 USB 完整拔插成功率仍只有 40%；拔出后的重新对齐和插入依然是主要未解决环节之一。\n- **真实闭环消融支持提前融合与预训练。** GR00T 完整 WiTac 为 66.3%，去掉表示预训练为 53.8%，去掉视觉恢复为 58.8%，视觉与触觉分支分开注入为 50.0%。但“无预训练”还冻结了 SharpaWave 空间编码器、改为任务训练其余模块，因此不是所有训练条件完全相同的单变量对照；论文也未给出五项损失逐项完整消融。\n- **离线接触恢复变好，但幅度要看分母。** 602 episodes 的 9,632 验证窗口上，面积和强度 MAE 在全部窗口中的相对降幅分别为 7.57% 和 10.00%；仅看有接触窗口则为 1.30% 和 5.53%。接触中心误差从 6.5204 降至 6.3481 像素。不能把全部窗口的降幅直接解释为接触阶段精度的同幅提升。\n- **噪声下表示收益与动作收益分离。** 只对触觉加入 8-bit 强度单位 σ=3 的高斯噪声，保持视觉与状态不变，特征漂移相对降低 35.6%–44.1%；GR00T 的 noisy-input 动作 MAE 降低 7.35%–22.76%。π0.5 在电池、擦碗却分别恶化约 0.56%、1.90%，仅 USB 和开柜门改善约 1.91%、2.19%。这是离线指令误差，不是带噪真机成功率。\n\n- **联合分类探针并非全面优于拼接。** 以 50 维 PCA 和同容量 logistic regression 读出任务—接触类别，WiTac 在 12 类原/确认、20 类原/确认设置分别为 79.31%、77.61%、57.83%、59.49%，简单拼接为 78.28%、77.87%、57.92%、54.63%；两组略低于拼接，最大优势为 4.86 个百分点。\n- **动作方向更容易线性读出。** 16 维 PCA 白化加岭回归，在每任务 25 对接触匹配观察上预测未来 16 步窗口的首尾平均关节指令差。WiTac 对 WiTac-NW 的电池/USB/擦碗/开柜门余弦相似度为 0.7325/0.6794、0.4295/0.3621、0.7881/0.7696、0.7386/0.6669；这不等于探针执行闭环纠错或预测准确的动作幅值。\n\n![电池对齐与 USB 拔出阶段的匹配起点示例](https://arxiv.org/html/2611.21057v1/contact_comparison.png)\n图 3：相同初始条件下的成功/失败例子，说明作者希望接触表示修正哪些行为；这些是选取的定性 rollout，统计结论仍应以表 1–2 为准。\n\n### 表示探针揭示了什么\n\n任务—接触分类把四项任务分别与三种或五种接触状态配对，形成 12/20 类；表示经 PCA 降至 50 维，使用等容量、类别平衡的多项 logistic regression。WiTac 对 DINO 和 WiTac-NW 的 macro-F1 均有提升，但对简单拼接的优势并不一致：[表 S5](https://arxiv.org/html/2611.21057v1#A2)。\n\n| 分类设置 | WiTac-NW + DINO 拼接 | WiTac | 差值（百分点） |\n| --- | ---: | ---: | ---: |\n| 12 类，原测试集 | 78.28% | 79.31% | +1.03 |\n| 12 类，确认测试集 | 77.87% | 77.61% | −0.26 |\n| 20 类，原测试集 | 57.92% | 57.83% | −0.09 |\n| 20 类，确认测试集 | 54.63% | 59.49% | +4.86 |\n\n因此，“联合编码全面胜过拼接”不成立；作者较强的支持来自闭环策略消融。分类探针的任务标签还包含场景信息，不能直接当作纯接触状态识别或几何推理能力。\n\n动作方向探针则将冻结特征标准化、PCA 白化到 16 维，用岭回归预测未来 16 步指令窗口首尾各四步均值之差；在每任务 25 对触觉匹配的测试观察上计算余弦相似度。WiTac 对 WiTac-NW 在电池、USB、擦碗、开柜门分别为 0.7325/0.6794、0.4295/0.3621、0.7881/0.7696、0.7386/0.6669。它说明纠正方向更容易线性读出，不代表探针执行了闭环纠错，也不说明力度或位移幅值已经准确。\n\n## 洞察\n\n**核心 insight：**\n\n- **先确定接触含义，再让策略决定动作。** 本文的受控对比提示，视觉在这里既是任务场景输入，也是触觉信号的解释条件。同样的数据在表示层融合还是到策略层才相遇，会改变接触信息对动作的可用性。这是对本文实验的综合判断，跨本体是否成立仍待验证。\n- **融合必须同时防止“忘记触觉”和“忽略视觉”。** 触觉描述、历史重建与视觉恢复分别约束两端，十个手指 token 则提供结构化瓶颈。值得借鉴的是目标与表示结构的对应关系，而非机械复制五个损失及其权重。\n- **表示评测是诊断工具，不能代替闭环结果。** 拼接在若干分类读出上几乎追平 WiTac，噪声特征稳定也未普遍改善 π0.5 动作误差；表示是否有用取决于下游接口、策略和任务阶段，单个线性探针分数不足以替代控制实验。\n\n**和已有方法的关系：**\n\n- 与 [[2606.29948-heterogeneous-tactile-transformer|HTT]] 所关注的异构传感器共享表示相比，WiTac 的直接证据集中于固定硬件上如何给接触补视觉上下文，并未证明跨传感器统一。\n- 与 [[t-rex-tactile-reactive-dexterous-manipulation|T-Rex]]、[[2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback|TacForcing]] 的反馈频率和执行期更新问题相比，WiTac 主要改变策略读取的接触表示。本文的适配基线结果不意味着其接口已解决这些方法针对的时延问题。\n- VT-MUSE 被作者重新适配到八帧、十指、双腕输入，并在同一 SharpaDex 划分上预训练、通过相同门控接口接入 GR00T；这是理解 50.0% 对 66.3% 的必要条件，不能直接视为两个原始系统在原始论文任务上的排序。\n\n**可借鉴点：**\n\n- 做接触 VLA 时，可以先比较“原生视觉 + 独立触觉”“相同视觉提前融合到触觉”“两个分支分开注入”三种接口，控制数据与训练预算，再判断收益来自哪一环。\n- 将未来 wrench 预测保留为训练辅助信号，可让编码器吸收动作—接触响应关系而不增加部署解码头；是否真的贡献闭环收益，仍应补做独立消融。\n- 若复现，应同时记录完整任务、接触子阶段、特征漂移和动作误差，并分别报告有接触窗口与全部窗口，避免容易变好的代理指标掩盖末端任务瓶颈。\n\n## 风险与判断\n\n**局限：**\n\n- **作者明确列出的范围限制**：仅一个机器人平台、四项任务；未验证跨手型、触觉传感器和相机配置迁移。触觉有历史，视觉只有当前帧；运动学虽参与编码，视觉和触觉仍没有基于深度的共同三维对齐。\n- **样本与统计边界**：每条件每任务 20 次试验，单次成功对应 5 个百分点；主成功率表没有报告置信区间或多训练随机种子波动。对 5–10 个百分点的小差值需要谨慎，不能仅由均值宣称统计显著。\n- **噪声覆盖有限**：只测固定视觉/状态下的合成高斯触觉噪声，不能外推到传感器漂移、坏点、掉帧、延迟、相机遮挡或视触错位；π0.5 还有两项动作误差回退。\n- **工程信息不足以证明实时控制**：30 Hz 是数据和决策时间轴定义，论文未给出可支撑整个系统实时频率的端到端推理延迟与部署算力测量。两路 DINO 加触觉编码的计算成本仍需实测，不能把训练时间轴直接当作已验证吞吐。\n- **因果归因仍不完整**：预训练对照同时改变了编码器冻结/训练方式，五项损失未逐一消融；未来 wrench 监督的必要性、门控下限和监督标签的独立收益尚不明确。\n\n**适用场景：**\n\n- 已具备同步十指触觉、可靠正运动学和腕部相机，且任务需要辨认局部接触几何的双手操作；适合研究插入、拔出、持续表面接触和转动锁具等任务。\n- 希望将一个预训练接触编码器接入多个 VLA 骨干，并愿意用目标任务示教适配动作接口的设置。没有同类传感器、需要零示教迁移或依赖极低延迟反射时，本文还不能直接给出部署保证。\n\n**最终判断：**\n\n- 值得纳入触觉表示路线的核心材料：同一腕部视觉在接触编码阶段进入，比留给策略事后融合更有效，且有两骨干真机结果与分开注入消融支撑。最应保留的是这一接口假设及其验证设计。\n- 后续优先看跨相机/传感器迁移、视触联合时序建模、真实故障与时延压力测试，以及各项监督和门控的独立消融。现有证据支持继续研究，不能据此断言已经获得通用接触控制能力。\n\n## 结果速览表\n\n| 方法 | 电池插入 | 擦碗 | USB 拔出再插入 | 开柜门 | 平均成功率 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| FTP-1 | 40% | 55% | 5% | 60% | 40.0% |\n| T-Rex | 45% | 65% | 15% | 75% | 50.0% |\n| GR00T N1.7 | 30% | 40% | 10% | 70% | 37.5% |\n| GR00T + WiTac-NW | 45% | 60% | 5% | 80% | 47.5% |\n| GR00T + VT-MUSE 联合表示 | 40% | 70% | 15% | 75% | 50.0% |\n| GR00T + WiTac | 55% | 80% | 40% | 90% | 66.3% |\n| π0.5 | 55% | 65% | 10% | 45% | 43.8% |\n| π0.5 + WiTac-NW | 60% | 65% | 15% | 65% | 51.3% |\n| π0.5 + WiTac | 70% | 75% | 20% | 70% | 58.8% |\n\n每方法每任务 20 次真机试验，表中数值为成功率。数据来自论文表 1，平均数沿用原表一位小数。\n\n## 相关主题\n\n- [[tactile-representation|触觉表示]]：补充固定硬件下腕部视觉如何为接触提供上下文，以及冻结表示如何接入动作策略。\n\n本文分析依据 [WiTac v1 全文与补充材料](https://arxiv.org/html/2611.21057v1)；摘要与图片按论文标注的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。作者实验结论与本页综合判断在文中分别标明。"
+    },
+    {
+      "id": "2611.40428-robomatch",
+      "label": "RoboMATCH：机器人何时该再次决策？",
+      "type": "source",
+      "community": "Vision-Language-Action",
+      "content": "# RoboMATCH：机器人何时该再次决策？\n\n## 太长不看\n\n机器人在空中搬运时可以连续走很多步，碰到箱沿或物体开始滑动时却需要立刻停下。MATCH 让通用模型给每批动作写出可观测的中断条件，把下一次决策的时机交给现场测量。在 RoboDojo 的六项仿真任务中，它用更少的动作批次取得更高的平均阶段得分。装箱任务得分持平，搭塔仍然困难。\n\n## 直观理解\n\n看一次牙刷装箱。机械臂原定连续移动 35 步，第 6 步腕部高度和牙刷到指垫的估计距离触及警戒条件，本地控制器随即交还控制权。模型看见已经到达的位置，让夹爪保持闭合，垂直上移 4 个小步，越过箱沿，再继续放置。整段任务的目标一直是把牙刷按指定朝向放进箱子，修正只涉及眼前这一次移动。\n\n![图 S4｜牙刷经过箱沿时的中断与恢复](https://arxiv.org/html/2611.40428v1/figure7.png)\n*图 S4。装箱布局 L2 的第 100、101 批动作。读图时可跟踪夹爪高度、牙刷与指垫的相对位置，以及停止后先向上再平移的路径。*\n\n## 核心信息\n\n- 论文原题为 RoboMATCH: Monitoring-Augmented Task and Control Hierarchy for Adaptive Multi-Timescale Coordination in Generalist Robot Manipulation。Zihan Yang、Zhangzheng Tu 共同一作，Yao Mu 为通讯作者。arXiv v1 发布于 2026 年 11 月 30 日。\n- 研究对象是推理时直接生成双臂末端动作的通用模型。作者使用 GPT-6 Astra 的 Low 推理档位，零样本执行，无任务专用示范或机器人策略训练。原文第 3 节给出算法，附录 A–C 定义接口，附录 D–H 给出计分方式、分布局结果、耗时与失败轨迹。[论文全文](https://arxiv.org/html/2611.40428v1) · [PDF](https://arxiv.org/pdf/2611.40428v1) · [翻译入口](https://hjfy.top/arxiv/2611.40428)\n\n## 背景与问题\n\n**动机：** 双臂把瓶子移向垃圾桶时，空旷路径上的连续几步往往可以沿用同一个搬运计划。手指一旦碰到另一只瓶子，或夹住的瓶子逐渐下滑，继续执行旧指令就可能扩大偏差。每一步都等待多模态模型重新看图，又会把大量推理时间花在几乎没有变化的路段。\n\n**问题缺口：** 固定动作批长迫使系统在空旷路段与精细接触阶段采用同一更新间隔。只在子任务或整批结束时检查进度，还会错过批内首次出现偏差的时刻。作者希望系统能同时回答三个问题：当前动作最多走几步，出现哪种物理变化就停，以及停下后需要重做哪一层计划。\n\n## 论文摘要（英文原文）\n\n> Within MATCH, a single generalist model jointly synthesizes reusable subtask plans, multi-granularity action batches, and executable task-conditioned monitoring criteria.\n\n[英文摘要全文](https://arxiv.org/abs/2611.40428)\n\n## 论文摘要（中文翻译）\n\n通用大模型能够直接给机器人发出动作，但推理延迟使执行时长难以选择。短动作反复查询模型，长动作又会延迟对接触与异常的反应。MATCH 让同一个模型生成可复用的子任务计划、粗细可变的动作批次和可执行的监测条件。本地监视器按控制步检查这些条件，允许机械臂在稳定阶段持续运动，也可在动作执行中途暂停并请求调整。在 RoboDojo 六项任务上，平均阶段得分从 0.338 提高到 0.683，动作决策批次减少 24.6%。作者用消融实验检验了规划、可变执行时长与监测在这一改进中的作用。\n\n## 方法\n\n**方法概述：** 每轮模型读取任务指令、三路相机画面、机器人状态和上次执行回执，选定当前子任务的操作方式，提交末端运动、步数上限和监测条件。控制器在本地执行，监视器持续检查。批次结束后，模型按实际到达的姿态和停止原因决定是否续走、换抓法或调整子任务次序。整套变化发生在推理阶段。\n\n**核心机制：** 系统同时维护三个时间尺度。子任务目标可以跨批保留，具体动作在每批开始时生成，物体与夹爪间的距离等测量则每个控制步更新。模型给出的步数只是上限，下一次查询发生在本批实际终止的位置。搬运同一物体时，连续几批沿用同一段监测的参照位置，渐进滑移才不会在每次换批时被清零。准备主动松爪时，模型需要更新规则，否则预期中的分离也会触发警报。\n\n**方法拆解：**\n\n- **把任务目标落到本轮操作。** 同一模型首次联合提交任务计划、当前子任务、操作规格和首批动作。随后每轮根据新观测复核哪只手可达、从哪里接近、何时闭合或释放。只要局部目标和交互方式相同，就保留操作标识；换子任务时开新会话，传递进度、物理状态和仍有效的保护条件。\n- **区分运动表示与执行时长。** 大步模式给出世界坐标系中的末端位姿路点，由本地控制器沿路执行，适合稳定搬运。细步模式输出相对位姿增量，每批最多 10 个控制步，用于抓取对齐或恢复。两种模式都规定步数上限，动作回执记录真正执行的步数。\n- **把任务风险变成可以测的条件。** 模型接收顶视和双腕 RGB 图像，本地感知使用深度、相机标定和 SAM3 跟踪来估计位置与相对距离。监视器对已注册测量的当前值、参照值和历史值计算受限布尔表达式，并区分正常、触发和缺测三种结果。大步动作遇到后两种结果均可提前停止。\n- **按证据选择修正范围。** 回执含实际执行步数、停止原因和带步号的测量记录。目标仍在手中时可以只改下一批位移，抓取方式不合适时可以换操作，依赖关系失效时才重新安排子任务。一次监测触发本身不能确认子任务完成，完成、推迟或失败均需模型依据观测记录。\n\n**关键要点：**\n\n- 监视器频繁执行的是本地计算。一个正常决策轮联合提交规划、动作和条件，协议校验失败时可能出现额外 API 重试。\n- 长动作可随时截短，所以判定策略要写清楚观察什么、相对于哪个时刻、缺失观测怎样处理。动作表示、观测质量和执行时机三者共同决定结果。\n\n![图 2｜MATCH 的计划、动作执行与逐步监测](https://arxiv.org/html/2611.40428v1/figure2.png)\n*图 2。沿反馈支路阅读：本地监视器把实际步数、触发条件和测量值返回给生成该批动作的同一模型。*\n\n## 结果\n\n- **主实验（表 1–2）。** 六项任务各五个布局，固定 Seed 0。环境按已完成阶段给 0–1 分。MATCH（Low）在五项上高于 GAP Direct（XHigh），装箱持平。排序模仿的 GAP 五个布局全为零分且提前结束，平均只用 44 批；MATCH 用 140.8 批执行到更后面的阶段，得到 0.83。更少批次有时只是更早失败。\n- **控制推理档位的消融（表 3）。** 在投瓶和搭塔两项上，固定 10 步、移除规划、移除监测、完整系统的平均阶段得分依次为 0.210、0.270、0.415、0.545。完整系统相对移除监测版多用 22.0 批（108.2 对 86.2），搭塔得分由 0.22 升到 0.36。纠错有时值得额外查询。\n- **实际中断了多少次（附录 H）。** 投瓶的五次运行共 352 批。155 个执行过物理步的大步批次中，41 个被监测提前截断，其中 39 次异常、2 次缺测。紧接着的 28 批切成细步，13 批仍用修订后的大步。这个分母只包括该任务的大步批次。\n- **耗时与 token（附录 G）。** 装箱 L1 额外复测一次，两种系统都得满分，耗时由 117.53 降至 88.74 分钟，总 token 由约 3048 万降至 1501 万。MATCH 单次模型回复平均 28.07 秒，本地监测评估平均 0.277 秒。非缓存输入与输出 token 均增加，仅凭总 token 不能推断账单同幅下降。\n\n## 洞察\n\n- **评估决策效率要同时看进度和终止原因。** 排序模仿里，动作批次多了三倍多却完成了更多阶段。装箱得分同为 0.50，批次从 238.8 降到 171.8，则提供了在相同平均进度下节省决策的另一种证据。\n- **对 robot-use agent，回执的内容会改变下一步操作。** “运动失败”难以区分夹爪滑脱、看不见目标和原路线太低。保留触发时刻、测量对象、参照量和实际执行步数，模型才有依据决定重新观测、微调轨迹或重抓。附录也记录了报警正确、恢复动作仍选错的例子。\n- **和 PEAR 对读。** PEAR 用仿真任务结果训练逐轮输出末端动作的模型。RoboMATCH 固定通用模型，改变执行协议，检验一次决策能被复用多久。二者的实验分别提供了训练和运行时机制的证据，各自的分数来自不同评测设置。\n\n## 风险与判断\n\n**局限：**\n\n- 六项任务使用同一仿真平台、每项五个布局和一个种子。主表中的系统在推理档位、本地深度与跟踪、工具和示范权限上有差异；受控消融只覆盖两项任务。论文没有给出真机上的反应时延或多种子置信区间。\n- 注册了错误对象或遗漏关键物体，执行器就可能假报警或漏报。装箱 L0 中，纸箱在撤手时发生位移，当前规则只检查夹爪与箱子的距离以及鞋子的垂直运动，机械臂直到下一轮看图才察觉。即使监视器发现抓取丢失，也无法保证重抓成功。\n\n**适用场景：**\n\n- 同一段任务穿插长距离自由运动与短程接触，并且可用传感器稳定测到相关物体和夹爪之间的位置变化时，可以用这种接口检验何时需要重新推理。\n\n**最终判断：**\n\n- 这篇论文支持把“何时再调用模型”作为独立设计变量。对实机部署仍需分别测量感知延迟、中断到实际停稳的距离、误报漏报以及中断后的恢复成功率。现有证据最充分的是仿真中两类接触任务的受控对照。\n\n![图 S6｜规则漏检、双臂调度和恢复失败](https://arxiv.org/html/2611.40428v1/figure9.png)\n*图 S6。四条失败轨迹分别展示纸箱位移漏检、第二只手启动过晚、中断后错误放下瓶子，以及持续滑移警报耗尽剩余步数。*\n\n## 结果速览表\n\n| RoboDojo 任务 | GAP 得分 | MATCH 得分 | GAP 平均动作批次 | MATCH 平均动作批次 |\n| --- | ---: | ---: | ---: | ---: |\n| 按语言分类 | 0.48 | 0.68 | 182.8 | 155.0 |\n| 搭塔 | 0.12 | 0.36 | 210.2 | 146.0 |\n| 模仿排序顺序 | 0.00 | 0.83 | 44.0 | 140.8 |\n| 排出最大数 | 0.57 | 1.00 | 190.6 | 72.0 |\n| 将瓶投入垃圾桶 | 0.36 | 0.73 | 136.2 | 70.4 |\n| 将物体装箱 | 0.50 | 0.50 | 238.8 | 171.8 |\n| 六项平均 | 0.338 | 0.683 | 167.1 | 126.0 |\n\n## 相关主题\n\n- [[Vision-Language-Action|视觉语言动作模型]] · [[2611.18562-pear|PEAR]]。可沿“模型输出什么动作、动作何时失效、谁触发下一轮推理”三个问题对读。"
     },
     {
       "id": "action-sketcher-from-reasoning-to-action-via-visual-sketches-for-long-horizon-robotic-manipulation",
@@ -813,10 +820,10 @@
       "from": "Human Video Robot Data Generation",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.425,
+      "weight": 0.424,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.05,
+        "co_citation": 0.049,
         "source_overlap": null,
         "type_affinity": 0.8
       }
@@ -852,10 +859,10 @@
       "from": "Human-to-Robot Transfer",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.45,
+      "weight": 0.449,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.1,
+        "co_citation": 0.098,
         "source_overlap": null,
         "type_affinity": 0.8
       }
@@ -930,10 +937,10 @@
       "from": "Long-Horizon Memory for Robot Policies",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.475,
+      "weight": 0.473,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.15,
+        "co_citation": 0.146,
         "source_overlap": null,
         "type_affinity": 0.8
       }
@@ -982,10 +989,10 @@
       "from": "Online RL for VLA",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.513,
+      "weight": 0.51,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.225,
+        "co_citation": 0.22,
         "source_overlap": null,
         "type_affinity": 0.8
       }
@@ -1047,10 +1054,10 @@
       "from": "Vision-Language-Action",
       "to": "2609.04355-vla-precision-asymmetric-co-bootstrapping-for-efficient-real-world-online-rl",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
@@ -1073,10 +1080,10 @@
       "from": "Vision-Language-Action",
       "to": "t-rex-tactile-reactive-dexterous-manipulation",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
@@ -1086,10 +1093,10 @@
       "from": "Vision-Language-Action",
       "to": "2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
@@ -1099,10 +1106,10 @@
       "from": "Vision-Language-Action",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
-      "weight": 0.3,
+      "weight": 0.299,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.1,
+        "co_citation": 0.098,
         "source_overlap": null,
         "type_affinity": 0.5
       }
@@ -1112,10 +1119,10 @@
       "from": "Vision-Language-Action",
       "to": "phoenix-mwa-scaling-robotic-manipulation",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
@@ -1151,10 +1158,10 @@
       "from": "Vision-Language-Action",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
-      "weight": 0.513,
+      "weight": 0.51,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.225,
+        "co_citation": 0.22,
         "source_overlap": null,
         "type_affinity": 0.8
       }
@@ -1164,10 +1171,10 @@
       "from": "Vision-Language-Action",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
-      "weight": 0.475,
+      "weight": 0.473,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.15,
+        "co_citation": 0.146,
         "source_overlap": null,
         "type_affinity": 0.8
       }
@@ -1177,10 +1184,10 @@
       "from": "Vision-Language-Action",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
-      "weight": 0.45,
+      "weight": 0.449,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.1,
+        "co_citation": 0.098,
         "source_overlap": null,
         "type_affinity": 0.8
       }
@@ -1190,18 +1197,18 @@
       "from": "Vision-Language-Action",
       "to": "2606.09811-aha-wam",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
       "id": "e38",
-      "from": "contact-rich-manipulation",
-      "to": "2610.23849-blind-precise-assembly",
+      "from": "Vision-Language-Action",
+      "to": "2611.40428-robomatch",
       "type": "EXTRACTED",
       "weight": 0.25,
       "source_signal_available": false,
@@ -1214,7 +1221,7 @@
     {
       "id": "e39",
       "from": "contact-rich-manipulation",
-      "to": "2610.28814-t-wla",
+      "to": "2610.23849-blind-precise-assembly",
       "type": "EXTRACTED",
       "weight": 0.25,
       "source_signal_available": false,
@@ -1227,6 +1234,19 @@
     {
       "id": "e40",
       "from": "contact-rich-manipulation",
+      "to": "2610.28814-t-wla",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e41",
+      "from": "contact-rich-manipulation",
       "to": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
       "type": "EXTRACTED",
       "weight": 0.288,
@@ -1238,22 +1258,9 @@
       }
     },
     {
-      "id": "e41",
-      "from": "contact-rich-manipulation",
-      "to": "tacross-an-efficient-and-low-cost-scalable-human-touch-system-across-heterogeneous-tactile-sensors-for-dexterous-robot-learning",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
       "id": "e42",
       "from": "contact-rich-manipulation",
-      "to": "2609.18242-forcedelta-vla",
+      "to": "tacross-an-efficient-and-low-cost-scalable-human-touch-system-across-heterogeneous-tactile-sensors-for-dexterous-robot-learning",
       "type": "EXTRACTED",
       "weight": 0.25,
       "source_signal_available": false,
@@ -1266,6 +1273,19 @@
     {
       "id": "e43",
       "from": "contact-rich-manipulation",
+      "to": "2609.18242-forcedelta-vla",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e44",
+      "from": "contact-rich-manipulation",
       "to": "2609.05832-cr-vla-force",
       "type": "EXTRACTED",
       "weight": 0.365,
@@ -1277,7 +1297,7 @@
       }
     },
     {
-      "id": "e44",
+      "id": "e45",
       "from": "contact-rich-manipulation",
       "to": "2409.11047-tacdiffusion-force-domain-diffusion-policy-for-precise-tactile-manipulation",
       "type": "EXTRACTED",
@@ -1290,7 +1310,7 @@
       }
     },
     {
-      "id": "e45",
+      "id": "e46",
       "from": "contact-rich-manipulation",
       "to": "2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models",
       "type": "EXTRACTED",
@@ -1303,7 +1323,7 @@
       }
     },
     {
-      "id": "e46",
+      "id": "e47",
       "from": "contact-rich-manipulation",
       "to": "2608.19182-adept-accelerating-dexterity-via-pre-training-and-post-training-using-reinforcement-learning",
       "type": "EXTRACTED",
@@ -1316,7 +1336,7 @@
       }
     },
     {
-      "id": "e47",
+      "id": "e48",
       "from": "contact-rich-manipulation",
       "to": "2609.03889-fwbc-vla",
       "type": "EXTRACTED",
@@ -1329,7 +1349,7 @@
       }
     },
     {
-      "id": "e48",
+      "id": "e49",
       "from": "contact-rich-manipulation",
       "to": "2609.31323-blind-grasp-reflex",
       "type": "EXTRACTED",
@@ -1342,7 +1362,7 @@
       }
     },
     {
-      "id": "e49",
+      "id": "e50",
       "from": "contact-rich-manipulation",
       "to": "balanced-data-diet-sgs",
       "type": "EXTRACTED",
@@ -1355,7 +1375,7 @@
       }
     },
     {
-      "id": "e50",
+      "id": "e51",
       "from": "contact-rich-manipulation",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -1368,7 +1388,7 @@
       }
     },
     {
-      "id": "e51",
+      "id": "e52",
       "from": "contact-rich-manipulation",
       "to": "om-1",
       "type": "EXTRACTED",
@@ -1381,7 +1401,7 @@
       }
     },
     {
-      "id": "e52",
+      "id": "e53",
       "from": "contact-rich-manipulation",
       "to": "2610.18852-forcewam",
       "type": "EXTRACTED",
@@ -1394,7 +1414,7 @@
       }
     },
     {
-      "id": "e53",
+      "id": "e54",
       "from": "robot-self-improvement",
       "to": "balanced-data-diet-sgs",
       "type": "EXTRACTED",
@@ -1407,7 +1427,7 @@
       }
     },
     {
-      "id": "e54",
+      "id": "e55",
       "from": "robot-self-improvement",
       "to": "2609.38905-embodirsi",
       "type": "EXTRACTED",
@@ -1420,22 +1440,9 @@
       }
     },
     {
-      "id": "e55",
-      "from": "robot-self-improvement",
-      "to": "2602.11075-rise-self-improving-robot-policy-with-compositional-world-model",
-      "type": "EXTRACTED",
-      "weight": 0.313,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0.125,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
       "id": "e56",
       "from": "robot-self-improvement",
-      "to": "2609.32862-robofoundry",
+      "to": "2602.11075-rise-self-improving-robot-policy-with-compositional-world-model",
       "type": "EXTRACTED",
       "weight": 0.313,
       "source_signal_available": false,
@@ -1448,7 +1455,7 @@
     {
       "id": "e57",
       "from": "robot-self-improvement",
-      "to": "2609.29166-harnesspai",
+      "to": "2609.32862-robofoundry",
       "type": "EXTRACTED",
       "weight": 0.313,
       "source_signal_available": false,
@@ -1461,6 +1468,19 @@
     {
       "id": "e58",
       "from": "robot-self-improvement",
+      "to": "2609.29166-harnesspai",
+      "type": "EXTRACTED",
+      "weight": 0.313,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0.125,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e59",
+      "from": "robot-self-improvement",
       "to": "phoenix-mwa-scaling-robotic-manipulation",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -1472,7 +1492,7 @@
       }
     },
     {
-      "id": "e59",
+      "id": "e60",
       "from": "robot-self-improvement",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -1485,20 +1505,20 @@
       }
     },
     {
-      "id": "e60",
+      "id": "e61",
       "from": "robot-self-improvement",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.45,
+      "weight": 0.449,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.1,
+        "co_citation": 0.098,
         "source_overlap": null,
         "type_affinity": 0.8
       }
     },
     {
-      "id": "e61",
+      "id": "e62",
       "from": "robot-self-improvement",
       "to": "robot-rsi-data-imagination-program-skill-system",
       "type": "EXTRACTED",
@@ -1511,7 +1531,7 @@
       }
     },
     {
-      "id": "e62",
+      "id": "e63",
       "from": "robot-self-improvement",
       "to": "captain-post-training-code-as-policy-robot-agents",
       "type": "EXTRACTED",
@@ -1524,7 +1544,7 @@
       }
     },
     {
-      "id": "e63",
+      "id": "e64",
       "from": "robot-self-improvement",
       "to": "1912.12294-learning-by-cheating",
       "type": "EXTRACTED",
@@ -1537,7 +1557,7 @@
       }
     },
     {
-      "id": "e64",
+      "id": "e65",
       "from": "tactile-representation",
       "to": "2611.21057-witac",
       "type": "EXTRACTED",
@@ -1550,7 +1570,7 @@
       }
     },
     {
-      "id": "e65",
+      "id": "e66",
       "from": "tactile-representation",
       "to": "2606.29948-heterogeneous-tactile-transformer",
       "type": "EXTRACTED",
@@ -1563,7 +1583,7 @@
       }
     },
     {
-      "id": "e66",
+      "id": "e67",
       "from": "tactile-representation",
       "to": "2610.10288-touchscale",
       "type": "EXTRACTED",
@@ -1576,22 +1596,9 @@
       }
     },
     {
-      "id": "e67",
-      "from": "tactile-representation",
-      "to": "tactile-genesis-exploring-tactile-sensors-at-scale-for-learning-dexterous-tasks",
-      "type": "EXTRACTED",
-      "weight": 0.3,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0.1,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
       "id": "e68",
       "from": "tactile-representation",
-      "to": "tacross-an-efficient-and-low-cost-scalable-human-touch-system-across-heterogeneous-tactile-sensors-for-dexterous-robot-learning",
+      "to": "tactile-genesis-exploring-tactile-sensors-at-scale-for-learning-dexterous-tasks",
       "type": "EXTRACTED",
       "weight": 0.3,
       "source_signal_available": false,
@@ -1604,7 +1611,7 @@
     {
       "id": "e69",
       "from": "tactile-representation",
-      "to": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
+      "to": "tacross-an-efficient-and-low-cost-scalable-human-touch-system-across-heterogeneous-tactile-sensors-for-dexterous-robot-learning",
       "type": "EXTRACTED",
       "weight": 0.3,
       "source_signal_available": false,
@@ -1617,7 +1624,7 @@
     {
       "id": "e70",
       "from": "tactile-representation",
-      "to": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
+      "to": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "type": "EXTRACTED",
       "weight": 0.3,
       "source_signal_available": false,
@@ -1630,6 +1637,19 @@
     {
       "id": "e71",
       "from": "tactile-representation",
+      "to": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
+      "type": "EXTRACTED",
+      "weight": 0.3,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0.1,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e72",
+      "from": "tactile-representation",
       "to": "t-rex-tactile-reactive-dexterous-manipulation",
       "type": "EXTRACTED",
       "weight": 0.4,
@@ -1641,7 +1661,7 @@
       }
     },
     {
-      "id": "e72",
+      "id": "e73",
       "from": "tactile-representation",
       "to": "2610.23438-no-eyes-no-problem-blind-baoding-ball-manipulation",
       "type": "EXTRACTED",
@@ -1654,7 +1674,7 @@
       }
     },
     {
-      "id": "e73",
+      "id": "e74",
       "from": "tactile-representation",
       "to": "2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback",
       "type": "EXTRACTED",
@@ -1667,7 +1687,7 @@
       }
     },
     {
-      "id": "e74",
+      "id": "e75",
       "from": "tactile-representation",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -1680,7 +1700,7 @@
       }
     },
     {
-      "id": "e75",
+      "id": "e76",
       "from": "1912.12294-learning-by-cheating",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -1693,7 +1713,7 @@
       }
     },
     {
-      "id": "e76",
+      "id": "e77",
       "from": "2409.11047-tacdiffusion-force-domain-diffusion-policy-for-precise-tactile-manipulation",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -1706,7 +1726,7 @@
       }
     },
     {
-      "id": "e77",
+      "id": "e78",
       "from": "2409.11047-tacdiffusion-force-domain-diffusion-policy-for-precise-tactile-manipulation",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -1719,7 +1739,7 @@
       }
     },
     {
-      "id": "e78",
+      "id": "e79",
       "from": "2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -1732,7 +1752,7 @@
       }
     },
     {
-      "id": "e79",
+      "id": "e80",
       "from": "2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -1745,22 +1765,9 @@
       }
     },
     {
-      "id": "e80",
-      "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
-      "to": "2410.07554-forcemimic-force-centric-imitation-learning-with-force-motion-capture-system-for-contact-rich-manipulation",
-      "type": "EXTRACTED",
-      "weight": 0.317,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0.333,
-        "source_overlap": null,
-        "type_affinity": 0.3
-      }
-    },
-    {
       "id": "e81",
       "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
-      "to": "2503.02881-reactive-diffusion-policy-slow-fast-visual-tactile-policy-learning-for-contact-rich-manipulation",
+      "to": "2410.07554-forcemimic-force-centric-imitation-learning-with-force-motion-capture-system-for-contact-rich-manipulation",
       "type": "EXTRACTED",
       "weight": 0.317,
       "source_signal_available": false,
@@ -1773,6 +1780,19 @@
     {
       "id": "e82",
       "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
+      "to": "2503.02881-reactive-diffusion-policy-slow-fast-visual-tactile-policy-learning-for-contact-rich-manipulation",
+      "type": "EXTRACTED",
+      "weight": 0.317,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0.333,
+        "source_overlap": null,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e83",
+      "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
       "to": "2609.05832-cr-vla-force",
       "type": "EXTRACTED",
       "weight": 0.35,
@@ -1784,7 +1804,7 @@
       }
     },
     {
-      "id": "e83",
+      "id": "e84",
       "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
       "to": "2605.11048-forceflow-learning-to-feel-and-act-via-contact-driven-flow-matching",
       "type": "EXTRACTED",
@@ -1797,7 +1817,7 @@
       }
     },
     {
-      "id": "e84",
+      "id": "e85",
       "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -1810,7 +1830,7 @@
       }
     },
     {
-      "id": "e85",
+      "id": "e86",
       "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -1823,7 +1843,7 @@
       }
     },
     {
-      "id": "e86",
+      "id": "e87",
       "from": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -1836,7 +1856,7 @@
       }
     },
     {
-      "id": "e87",
+      "id": "e88",
       "from": "2602.11075-rise-self-improving-robot-policy-with-compositional-world-model",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -1849,20 +1869,20 @@
       }
     },
     {
-      "id": "e88",
+      "id": "e89",
       "from": "2602.11075-rise-self-improving-robot-policy-with-compositional-world-model",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.288,
+      "weight": 0.287,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.075,
+        "co_citation": 0.073,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e89",
+      "id": "e90",
       "from": "2605.11048-forceflow-learning-to-feel-and-act-via-contact-driven-flow-matching",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -1875,7 +1895,7 @@
       }
     },
     {
-      "id": "e90",
+      "id": "e91",
       "from": "2606.02274-dexterity-bev-aligning-3d-world-and-actions-for-generalizable-robot-policies-learning",
       "to": "3d-native-embodied-model",
       "type": "EXTRACTED",
@@ -1888,20 +1908,20 @@
       }
     },
     {
-      "id": "e91",
+      "id": "e92",
       "from": "2606.09811-aha-wam",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e92",
+      "id": "e93",
       "from": "2606.17846-qwen-robotmanip-alignment-unlocks-scale-for-robotic-manipulation-foundation-models",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -1914,7 +1934,7 @@
       }
     },
     {
-      "id": "e93",
+      "id": "e94",
       "from": "2606.29948-heterogeneous-tactile-transformer",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -1927,7 +1947,7 @@
       }
     },
     {
-      "id": "e94",
+      "id": "e95",
       "from": "2606.29948-heterogeneous-tactile-transformer",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -1940,7 +1960,7 @@
       }
     },
     {
-      "id": "e95",
+      "id": "e96",
       "from": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -1953,7 +1973,7 @@
       }
     },
     {
-      "id": "e96",
+      "id": "e97",
       "from": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -1966,7 +1986,7 @@
       }
     },
     {
-      "id": "e97",
+      "id": "e98",
       "from": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -1979,7 +1999,7 @@
       }
     },
     {
-      "id": "e98",
+      "id": "e99",
       "from": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "to": "2606.29948-heterogeneous-tactile-transformer",
       "type": "EXTRACTED",
@@ -1992,7 +2012,7 @@
       }
     },
     {
-      "id": "e99",
+      "id": "e100",
       "from": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "to": "t-rex-tactile-reactive-dexterous-manipulation",
       "type": "EXTRACTED",
@@ -2005,7 +2025,7 @@
       }
     },
     {
-      "id": "e100",
+      "id": "e101",
       "from": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "to": "2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback",
       "type": "EXTRACTED",
@@ -2018,7 +2038,7 @@
       }
     },
     {
-      "id": "e101",
+      "id": "e102",
       "from": "2608.19182-adept-accelerating-dexterity-via-pre-training-and-post-training-using-reinforcement-learning",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -2031,7 +2051,7 @@
       }
     },
     {
-      "id": "e102",
+      "id": "e103",
       "from": "2608.19182-adept-accelerating-dexterity-via-pre-training-and-post-training-using-reinforcement-learning",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -2044,7 +2064,7 @@
       }
     },
     {
-      "id": "e103",
+      "id": "e104",
       "from": "2608.19182-adept-accelerating-dexterity-via-pre-training-and-post-training-using-reinforcement-learning",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -2057,7 +2077,7 @@
       }
     },
     {
-      "id": "e104",
+      "id": "e105",
       "from": "2608.19182-adept-accelerating-dexterity-via-pre-training-and-post-training-using-reinforcement-learning",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -2070,7 +2090,7 @@
       }
     },
     {
-      "id": "e105",
+      "id": "e106",
       "from": "2608.19613-what-matters-for-latent-actions-in-robot-learning",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -2083,20 +2103,20 @@
       }
     },
     {
-      "id": "e106",
+      "id": "e107",
       "from": "2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e107",
+      "id": "e108",
       "from": "2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -2109,7 +2129,7 @@
       }
     },
     {
-      "id": "e108",
+      "id": "e109",
       "from": "2609.03889-fwbc-vla",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -2122,7 +2142,7 @@
       }
     },
     {
-      "id": "e109",
+      "id": "e110",
       "from": "2609.03889-fwbc-vla",
       "to": "2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models",
       "type": "EXTRACTED",
@@ -2135,7 +2155,7 @@
       }
     },
     {
-      "id": "e110",
+      "id": "e111",
       "from": "2609.03889-fwbc-vla",
       "to": "2609.05832-cr-vla-force",
       "type": "EXTRACTED",
@@ -2148,20 +2168,20 @@
       }
     },
     {
-      "id": "e111",
+      "id": "e112",
       "from": "2609.04355-vla-precision-asymmetric-co-bootstrapping-for-efficient-real-world-online-rl",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e112",
+      "id": "e113",
       "from": "2609.04355-vla-precision-asymmetric-co-bootstrapping-for-efficient-real-world-online-rl",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -2174,7 +2194,7 @@
       }
     },
     {
-      "id": "e113",
+      "id": "e114",
       "from": "2609.05832-cr-vla-force",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -2187,7 +2207,7 @@
       }
     },
     {
-      "id": "e114",
+      "id": "e115",
       "from": "2609.05832-cr-vla-force",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -2200,20 +2220,20 @@
       }
     },
     {
-      "id": "e115",
+      "id": "e116",
       "from": "2609.07398-openwam-an-open-modular-exploration-towards-systematic-world-action-model-pretraining",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e116",
+      "id": "e117",
       "from": "2609.18242-forcedelta-vla",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -2226,7 +2246,7 @@
       }
     },
     {
-      "id": "e117",
+      "id": "e118",
       "from": "2609.18242-forcedelta-vla",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -2239,7 +2259,7 @@
       }
     },
     {
-      "id": "e118",
+      "id": "e119",
       "from": "2609.23863-grounded-action-model",
       "to": "3d-native-embodied-model",
       "type": "EXTRACTED",
@@ -2252,20 +2272,20 @@
       }
     },
     {
-      "id": "e119",
+      "id": "e120",
       "from": "2609.29166-harnesspai",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.275,
+      "weight": 0.274,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.05,
+        "co_citation": 0.049,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e120",
+      "id": "e121",
       "from": "2609.29166-harnesspai",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -2278,7 +2298,7 @@
       }
     },
     {
-      "id": "e121",
+      "id": "e122",
       "from": "2609.31323-blind-grasp-reflex",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -2291,7 +2311,7 @@
       }
     },
     {
-      "id": "e122",
+      "id": "e123",
       "from": "2609.31323-blind-grasp-reflex",
       "to": "2610.23438-no-eyes-no-problem-blind-baoding-ball-manipulation",
       "type": "EXTRACTED",
@@ -2304,7 +2324,7 @@
       }
     },
     {
-      "id": "e123",
+      "id": "e124",
       "from": "2609.32862-robofoundry",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -2317,7 +2337,7 @@
       }
     },
     {
-      "id": "e124",
+      "id": "e125",
       "from": "2609.32862-robofoundry",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
@@ -2330,20 +2350,20 @@
       }
     },
     {
-      "id": "e125",
+      "id": "e126",
       "from": "2609.32862-robofoundry",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.275,
+      "weight": 0.274,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.05,
+        "co_citation": 0.049,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e126",
+      "id": "e127",
       "from": "2609.32862-robofoundry",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -2356,7 +2376,7 @@
       }
     },
     {
-      "id": "e127",
+      "id": "e128",
       "from": "2609.32862-robofoundry",
       "to": "2609.38905-embodirsi",
       "type": "EXTRACTED",
@@ -2369,7 +2389,7 @@
       }
     },
     {
-      "id": "e128",
+      "id": "e129",
       "from": "2609.38905-embodirsi",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -2382,7 +2402,7 @@
       }
     },
     {
-      "id": "e129",
+      "id": "e130",
       "from": "2609.38905-embodirsi",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -2395,20 +2415,20 @@
       }
     },
     {
-      "id": "e130",
+      "id": "e131",
       "from": "2609.38905-embodirsi",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.288,
+      "weight": 0.287,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.075,
+        "co_citation": 0.073,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e131",
+      "id": "e132",
       "from": "2610.10288-touchscale",
       "to": "2606.29948-heterogeneous-tactile-transformer",
       "type": "EXTRACTED",
@@ -2421,7 +2441,7 @@
       }
     },
     {
-      "id": "e132",
+      "id": "e133",
       "from": "2610.10288-touchscale",
       "to": "tacross-an-efficient-and-low-cost-scalable-human-touch-system-across-heterogeneous-tactile-sensors-for-dexterous-robot-learning",
       "type": "EXTRACTED",
@@ -2434,7 +2454,7 @@
       }
     },
     {
-      "id": "e133",
+      "id": "e134",
       "from": "2610.10288-touchscale",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -2447,7 +2467,7 @@
       }
     },
     {
-      "id": "e134",
+      "id": "e135",
       "from": "2610.10528-long-wam-scaling-the-context-of-world-action-models",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
@@ -2460,20 +2480,20 @@
       }
     },
     {
-      "id": "e135",
+      "id": "e136",
       "from": "2610.10528-long-wam-scaling-the-context-of-world-action-models",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e136",
+      "id": "e137",
       "from": "2610.12099-unitas-a-3d-native-world-action-model-for-embodied-manipulation",
       "to": "3d-native-embodied-model",
       "type": "EXTRACTED",
@@ -2486,7 +2506,7 @@
       }
     },
     {
-      "id": "e137",
+      "id": "e138",
       "from": "2610.19089-dexmimic",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
@@ -2499,7 +2519,7 @@
       }
     },
     {
-      "id": "e138",
+      "id": "e139",
       "from": "2610.19155-fact",
       "to": "t-rex-tactile-reactive-dexterous-manipulation",
       "type": "EXTRACTED",
@@ -2512,22 +2532,9 @@
       }
     },
     {
-      "id": "e139",
+      "id": "e140",
       "from": "2610.19155-fact",
       "to": "Human-to-Robot Transfer",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
-      "id": "e140",
-      "from": "2610.20429-when-do-discrete-actions-make-good-continuous-controllers",
-      "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
       "source_signal_available": false,
@@ -2540,6 +2547,19 @@
     {
       "id": "e141",
       "from": "2610.20429-when-do-discrete-actions-make-good-continuous-controllers",
+      "to": "Vision-Language-Action",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e142",
+      "from": "2610.20429-when-do-discrete-actions-make-good-continuous-controllers",
       "to": "openvla-an-open-source-vision-language-action-model",
       "type": "EXTRACTED",
       "weight": 0.15,
@@ -2551,7 +2571,7 @@
       }
     },
     {
-      "id": "e142",
+      "id": "e143",
       "from": "2610.22368-value-as-memory-online-value-guided-post-training-for-general-robot-policies",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -2564,7 +2584,7 @@
       }
     },
     {
-      "id": "e143",
+      "id": "e144",
       "from": "2610.22368-value-as-memory-online-value-guided-post-training-for-general-robot-policies",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
@@ -2577,7 +2597,7 @@
       }
     },
     {
-      "id": "e144",
+      "id": "e145",
       "from": "2610.23438-no-eyes-no-problem-blind-baoding-ball-manipulation",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -2590,7 +2610,7 @@
       }
     },
     {
-      "id": "e145",
+      "id": "e146",
       "from": "2610.23849-blind-precise-assembly",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -2603,7 +2623,7 @@
       }
     },
     {
-      "id": "e146",
+      "id": "e147",
       "from": "2610.26854-physword",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -2616,7 +2636,7 @@
       }
     },
     {
-      "id": "e147",
+      "id": "e148",
       "from": "2610.28814-t-wla",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -2629,22 +2649,9 @@
       }
     },
     {
-      "id": "e148",
+      "id": "e149",
       "from": "2610.28814-t-wla",
       "to": "2503.02881-reactive-diffusion-policy-slow-fast-visual-tactile-policy-learning-for-contact-rich-manipulation",
-      "type": "EXTRACTED",
-      "weight": 0.15,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.3
-      }
-    },
-    {
-      "id": "e149",
-      "from": "2610.30136-agentic-world-action-models",
-      "to": "2610.18873-loopwam-closed-loop-generalist-policy-improvement-from-deployment-rollouts",
       "type": "EXTRACTED",
       "weight": 0.15,
       "source_signal_available": false,
@@ -2657,6 +2664,19 @@
     {
       "id": "e150",
       "from": "2610.30136-agentic-world-action-models",
+      "to": "2610.18873-loopwam-closed-loop-generalist-policy-improvement-from-deployment-rollouts",
+      "type": "EXTRACTED",
+      "weight": 0.15,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e151",
+      "from": "2610.30136-agentic-world-action-models",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2668,7 +2688,7 @@
       }
     },
     {
-      "id": "e151",
+      "id": "e152",
       "from": "2610.31608-humanoid-mobility-via-attention-based-contacts",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
@@ -2681,7 +2701,7 @@
       }
     },
     {
-      "id": "e152",
+      "id": "e153",
       "from": "2611.17619-touchtwin",
       "to": "2610.10288-touchscale",
       "type": "EXTRACTED",
@@ -2694,7 +2714,7 @@
       }
     },
     {
-      "id": "e153",
+      "id": "e154",
       "from": "2611.17619-touchtwin",
       "to": "Human Video Robot Data Generation",
       "type": "EXTRACTED",
@@ -2707,7 +2727,7 @@
       }
     },
     {
-      "id": "e154",
+      "id": "e155",
       "from": "2611.18562-pear",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -2720,7 +2740,7 @@
       }
     },
     {
-      "id": "e155",
+      "id": "e156",
       "from": "2611.18562-pear",
       "to": "captain-post-training-code-as-policy-robot-agents",
       "type": "EXTRACTED",
@@ -2733,7 +2753,7 @@
       }
     },
     {
-      "id": "e156",
+      "id": "e157",
       "from": "2611.21057-witac",
       "to": "2606.29948-heterogeneous-tactile-transformer",
       "type": "EXTRACTED",
@@ -2746,7 +2766,7 @@
       }
     },
     {
-      "id": "e157",
+      "id": "e158",
       "from": "2611.21057-witac",
       "to": "t-rex-tactile-reactive-dexterous-manipulation",
       "type": "EXTRACTED",
@@ -2759,7 +2779,7 @@
       }
     },
     {
-      "id": "e158",
+      "id": "e159",
       "from": "2611.21057-witac",
       "to": "2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback",
       "type": "EXTRACTED",
@@ -2772,7 +2792,7 @@
       }
     },
     {
-      "id": "e159",
+      "id": "e160",
       "from": "2611.21057-witac",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -2785,7 +2805,33 @@
       }
     },
     {
-      "id": "e160",
+      "id": "e161",
+      "from": "2611.40428-robomatch",
+      "to": "Vision-Language-Action",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e162",
+      "from": "2611.40428-robomatch",
+      "to": "2611.18562-pear",
+      "type": "EXTRACTED",
+      "weight": 0.15,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e163",
       "from": "attena-rectifying-action-inequality-in-robotic-foundation-models",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -2798,7 +2844,7 @@
       }
     },
     {
-      "id": "e161",
+      "id": "e164",
       "from": "captain-post-training-code-as-policy-robot-agents",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -2811,7 +2857,7 @@
       }
     },
     {
-      "id": "e162",
+      "id": "e165",
       "from": "delta-flow-matching-for-robot-foundation-models",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -2824,7 +2870,7 @@
       }
     },
     {
-      "id": "e163",
+      "id": "e166",
       "from": "deximit-learning-bimanual-dexterous-manipulation-from-monocular-human-videos",
       "to": "Human Video Robot Data Generation",
       "type": "EXTRACTED",
@@ -2837,7 +2883,7 @@
       }
     },
     {
-      "id": "e164",
+      "id": "e167",
       "from": "deximit-learning-bimanual-dexterous-manipulation-from-monocular-human-videos",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
@@ -2850,47 +2896,8 @@
       }
     },
     {
-      "id": "e165",
-      "from": "dexjoco-a-benchmark-and-toolkit-for-task-oriented-dexterous-manipulation-on-mujoco",
-      "to": "Vision-Language-Action",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
-      "id": "e166",
-      "from": "dexjoco-a-benchmark-and-toolkit-for-task-oriented-dexterous-manipulation-on-mujoco",
-      "to": "Human-to-Robot Transfer",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
-      "id": "e167",
-      "from": "dm05-open-world-embodied-foundation-model",
-      "to": "Vision-Language-Action",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
       "id": "e168",
-      "from": "emergence-of-human-to-robot-transfer-in-vision-language-action-models",
+      "from": "dexjoco-a-benchmark-and-toolkit-for-task-oriented-dexterous-manipulation-on-mujoco",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2903,7 +2910,7 @@
     },
     {
       "id": "e169",
-      "from": "emergence-of-human-to-robot-transfer-in-vision-language-action-models",
+      "from": "dexjoco-a-benchmark-and-toolkit-for-task-oriented-dexterous-manipulation-on-mujoco",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2916,7 +2923,7 @@
     },
     {
       "id": "e170",
-      "from": "facet-0",
+      "from": "dm05-open-world-embodied-foundation-model",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2929,7 +2936,7 @@
     },
     {
       "id": "e171",
-      "from": "fd-vla-force-distilled-vision-language-action-model-for-contact-rich-manipulation",
+      "from": "emergence-of-human-to-robot-transfer-in-vision-language-action-models",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2942,8 +2949,8 @@
     },
     {
       "id": "e172",
-      "from": "fm-vla-force-based-memory-for-vision-language-action-models-in-contact-rich-manipulation",
-      "to": "Long-Horizon Memory for Robot Policies",
+      "from": "emergence-of-human-to-robot-transfer-in-vision-language-action-models",
+      "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
       "weight": 0.25,
       "source_signal_available": false,
@@ -2955,7 +2962,7 @@
     },
     {
       "id": "e173",
-      "from": "ge-act-2-0-pretraining-and-scaling-a-world-action-model-for-robotic-manipulation",
+      "from": "facet-0",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2968,7 +2975,7 @@
     },
     {
       "id": "e174",
-      "from": "mem-multi-scale-embodied-memory-for-vision-language-action-models",
+      "from": "fd-vla-force-distilled-vision-language-action-model-for-contact-rich-manipulation",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2981,7 +2988,7 @@
     },
     {
       "id": "e175",
-      "from": "mem-multi-scale-embodied-memory-for-vision-language-action-models",
+      "from": "fm-vla-force-based-memory-for-vision-language-action-models-in-contact-rich-manipulation",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -2994,7 +3001,7 @@
     },
     {
       "id": "e176",
-      "from": "motus2-a-self-evolving-general-world-model-for-dexterous-manipulation",
+      "from": "ge-act-2-0-pretraining-and-scaling-a-world-action-model-for-robotic-manipulation",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -3007,6 +3014,45 @@
     },
     {
       "id": "e177",
+      "from": "mem-multi-scale-embodied-memory-for-vision-language-action-models",
+      "to": "Vision-Language-Action",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e178",
+      "from": "mem-multi-scale-embodied-memory-for-vision-language-action-models",
+      "to": "Long-Horizon Memory for Robot Policies",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e179",
+      "from": "motus2-a-self-evolving-general-world-model-for-dexterous-manipulation",
+      "to": "Vision-Language-Action",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e180",
       "from": "motus2-a-self-evolving-general-world-model-for-dexterous-manipulation",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
@@ -3019,7 +3065,7 @@
       }
     },
     {
-      "id": "e178",
+      "id": "e181",
       "from": "never-too-late-for-force-accelerating-vla-post-training-with-reactive-force-injection",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -3032,7 +3078,7 @@
       }
     },
     {
-      "id": "e179",
+      "id": "e182",
       "from": "om-1",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
@@ -3045,33 +3091,33 @@
       }
     },
     {
-      "id": "e180",
+      "id": "e183",
       "from": "openvla-an-open-source-vision-language-action-model",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e181",
+      "id": "e184",
       "from": "phoenix-mwa-scaling-robotic-manipulation",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e182",
+      "id": "e185",
       "from": "phoenix-mwa-scaling-robotic-manipulation",
       "to": "2609.07398-openwam-an-open-modular-exploration-towards-systematic-world-action-model-pretraining",
       "type": "EXTRACTED",
@@ -3084,7 +3130,7 @@
       }
     },
     {
-      "id": "e183",
+      "id": "e186",
       "from": "phoenix-mwa-scaling-robotic-manipulation",
       "to": "2606.09811-aha-wam",
       "type": "EXTRACTED",
@@ -3097,7 +3143,7 @@
       }
     },
     {
-      "id": "e184",
+      "id": "e187",
       "from": "phoenix-mwa-scaling-robotic-manipulation",
       "to": "2610.10528-long-wam-scaling-the-context-of-world-action-models",
       "type": "EXTRACTED",
@@ -3110,7 +3156,7 @@
       }
     },
     {
-      "id": "e185",
+      "id": "e188",
       "from": "pi07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -3123,7 +3169,7 @@
       }
     },
     {
-      "id": "e186",
+      "id": "e189",
       "from": "pi07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -3136,7 +3182,7 @@
       }
     },
     {
-      "id": "e187",
+      "id": "e190",
       "from": "pi07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
@@ -3149,7 +3195,7 @@
       }
     },
     {
-      "id": "e188",
+      "id": "e191",
       "from": "pi07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
@@ -3162,47 +3208,8 @@
       }
     },
     {
-      "id": "e189",
-      "from": "rl-token-bootstrapping-online-rl-with-vision-language-action-models",
-      "to": "Vision-Language-Action",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
-      "id": "e190",
-      "from": "rl-token-bootstrapping-online-rl-with-vision-language-action-models",
-      "to": "Online RL for VLA",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
-      "id": "e191",
-      "from": "spatial-forcing-implicit-spatial-representation-alignment-for-vision-language-action-model",
-      "to": "3d-native-embodied-model",
-      "type": "EXTRACTED",
-      "weight": 0.25,
-      "source_signal_available": false,
-      "signals": {
-        "co_citation": 0,
-        "source_overlap": null,
-        "type_affinity": 0.5
-      }
-    },
-    {
       "id": "e192",
-      "from": "steam-self-supervised-temporal-ensemble-advantage-modeling-for-real-world-robot-learning",
+      "from": "rl-token-bootstrapping-online-rl-with-vision-language-action-models",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -3215,7 +3222,7 @@
     },
     {
       "id": "e193",
-      "from": "steam-self-supervised-temporal-ensemble-advantage-modeling-for-real-world-robot-learning",
+      "from": "rl-token-bootstrapping-online-rl-with-vision-language-action-models",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
       "weight": 0.25,
@@ -3228,19 +3235,58 @@
     },
     {
       "id": "e194",
-      "from": "t-rex-tactile-reactive-dexterous-manipulation",
-      "to": "Vision-Language-Action",
+      "from": "spatial-forcing-implicit-spatial-representation-alignment-for-vision-language-action-model",
+      "to": "3d-native-embodied-model",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.25,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
       "id": "e195",
+      "from": "steam-self-supervised-temporal-ensemble-advantage-modeling-for-real-world-robot-learning",
+      "to": "Vision-Language-Action",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e196",
+      "from": "steam-self-supervised-temporal-ensemble-advantage-modeling-for-real-world-robot-learning",
+      "to": "Online RL for VLA",
+      "type": "EXTRACTED",
+      "weight": 0.25,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e197",
+      "from": "t-rex-tactile-reactive-dexterous-manipulation",
+      "to": "Vision-Language-Action",
+      "type": "EXTRACTED",
+      "weight": 0.262,
+      "source_signal_available": false,
+      "signals": {
+        "co_citation": 0.024,
+        "source_overlap": null,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e198",
       "from": "t-rex-tactile-reactive-dexterous-manipulation",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -3253,7 +3299,7 @@
       }
     },
     {
-      "id": "e196",
+      "id": "e199",
       "from": "tacross-an-efficient-and-low-cost-scalable-human-touch-system-across-heterogeneous-tactile-sensors-for-dexterous-robot-learning",
       "to": "Human-to-Robot Transfer",
       "type": "EXTRACTED",
@@ -3266,7 +3312,7 @@
       }
     },
     {
-      "id": "e197",
+      "id": "e200",
       "from": "tactile-genesis-exploring-tactile-sensors-at-scale-for-learning-dexterous-tasks",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -3279,7 +3325,7 @@
       }
     },
     {
-      "id": "e198",
+      "id": "e201",
       "from": "tactile-genesis-exploring-tactile-sensors-at-scale-for-learning-dexterous-tasks",
       "to": "force-touch-robot-policy-review",
       "type": "EXTRACTED",
@@ -3292,7 +3338,7 @@
       }
     },
     {
-      "id": "e199",
+      "id": "e202",
       "from": "unified-visual-tactile-action-modeling-from-human-demonstrations-for-dexterous-manipulation",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -3305,7 +3351,7 @@
       }
     },
     {
-      "id": "e200",
+      "id": "e203",
       "from": "unified-visual-tactile-action-modeling-from-human-demonstrations-for-dexterous-manipulation",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -3318,7 +3364,7 @@
       }
     },
     {
-      "id": "e201",
+      "id": "e204",
       "from": "current-vla-landscape-foundation-control-memory-and-transfer",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
@@ -3331,7 +3377,7 @@
       }
     },
     {
-      "id": "e202",
+      "id": "e205",
       "from": "current-vla-landscape-foundation-control-memory-and-transfer",
       "to": "Human Video Robot Data Generation",
       "type": "EXTRACTED",
@@ -3344,7 +3390,7 @@
       }
     },
     {
-      "id": "e203",
+      "id": "e206",
       "from": "force-touch-robot-policy-review",
       "to": "2606.30988-multisensory-continual-learning-adapting-pretrained-visuomotor-policies-to-force",
       "type": "EXTRACTED",
@@ -3357,7 +3403,7 @@
       }
     },
     {
-      "id": "e204",
+      "id": "e207",
       "from": "force-touch-robot-policy-review",
       "to": "2503.02881-reactive-diffusion-policy-slow-fast-visual-tactile-policy-learning-for-contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -3370,7 +3416,7 @@
       }
     },
     {
-      "id": "e205",
+      "id": "e208",
       "from": "force-touch-robot-policy-review",
       "to": "foar-force-aware-reactive-policy-for-contact-rich-robotic-manipulation",
       "type": "EXTRACTED",
@@ -3383,7 +3429,7 @@
       }
     },
     {
-      "id": "e206",
+      "id": "e209",
       "from": "force-touch-robot-policy-review",
       "to": "2605.11048-forceflow-learning-to-feel-and-act-via-contact-driven-flow-matching",
       "type": "EXTRACTED",
@@ -3396,7 +3442,7 @@
       }
     },
     {
-      "id": "e207",
+      "id": "e210",
       "from": "force-touch-robot-policy-review",
       "to": "fm-vla-force-based-memory-for-vision-language-action-models-in-contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -3409,7 +3455,7 @@
       }
     },
     {
-      "id": "e208",
+      "id": "e211",
       "from": "force-touch-robot-policy-review",
       "to": "2509.07962-ta-vla-elucidating-the-design-space-of-torque-aware-vision-language-action-models",
       "type": "EXTRACTED",
@@ -3422,7 +3468,7 @@
       }
     },
     {
-      "id": "e209",
+      "id": "e212",
       "from": "force-touch-robot-policy-review",
       "to": "fd-vla-force-distilled-vision-language-action-model-for-contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -3435,7 +3481,7 @@
       }
     },
     {
-      "id": "e210",
+      "id": "e213",
       "from": "force-touch-robot-policy-review",
       "to": "facet-0",
       "type": "EXTRACTED",
@@ -3448,7 +3494,7 @@
       }
     },
     {
-      "id": "e211",
+      "id": "e214",
       "from": "force-touch-robot-policy-review",
       "to": "adaptive-compliance-policy-learning-approximate-compliance-for-diffusion-guided-control",
       "type": "EXTRACTED",
@@ -3461,7 +3507,7 @@
       }
     },
     {
-      "id": "e212",
+      "id": "e215",
       "from": "force-touch-robot-policy-review",
       "to": "2410.07554-forcemimic-force-centric-imitation-learning-with-force-motion-capture-system-for-contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -3474,7 +3520,7 @@
       }
     },
     {
-      "id": "e213",
+      "id": "e216",
       "from": "force-touch-robot-policy-review",
       "to": "2609.05832-cr-vla-force",
       "type": "EXTRACTED",
@@ -3487,7 +3533,7 @@
       }
     },
     {
-      "id": "e214",
+      "id": "e217",
       "from": "force-touch-robot-policy-review",
       "to": "2409.11047-tacdiffusion-force-domain-diffusion-policy-for-precise-tactile-manipulation",
       "type": "EXTRACTED",
@@ -3500,7 +3546,7 @@
       }
     },
     {
-      "id": "e215",
+      "id": "e218",
       "from": "force-touch-robot-policy-review",
       "to": "tactile-genesis-exploring-tactile-sensors-at-scale-for-learning-dexterous-tasks",
       "type": "EXTRACTED",
@@ -3513,7 +3559,7 @@
       }
     },
     {
-      "id": "e216",
+      "id": "e219",
       "from": "force-touch-robot-policy-review",
       "to": "2509.19047-manipforce-force-guided-policy-learning-with-frequency-aware-representation-for-contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -3526,7 +3572,7 @@
       }
     },
     {
-      "id": "e217",
+      "id": "e220",
       "from": "force-touch-robot-policy-review",
       "to": "2606.29948-heterogeneous-tactile-transformer",
       "type": "EXTRACTED",
@@ -3539,7 +3585,7 @@
       }
     },
     {
-      "id": "e218",
+      "id": "e221",
       "from": "force-touch-robot-policy-review",
       "to": "t-rex-tactile-reactive-dexterous-manipulation",
       "type": "EXTRACTED",
@@ -3552,7 +3598,7 @@
       }
     },
     {
-      "id": "e219",
+      "id": "e222",
       "from": "force-touch-robot-policy-review",
       "to": "2608.25798-tacforcing-streaming-action-generation-with-execution-time-tactile-feedback",
       "type": "EXTRACTED",
@@ -3565,7 +3611,7 @@
       }
     },
     {
-      "id": "e220",
+      "id": "e223",
       "from": "force-touch-robot-policy-review",
       "to": "2608.19182-adept-accelerating-dexterity-via-pre-training-and-post-training-using-reinforcement-learning",
       "type": "EXTRACTED",
@@ -3578,7 +3624,7 @@
       }
     },
     {
-      "id": "e221",
+      "id": "e224",
       "from": "force-touch-robot-policy-review",
       "to": "tactile-representation",
       "type": "EXTRACTED",
@@ -3591,7 +3637,7 @@
       }
     },
     {
-      "id": "e222",
+      "id": "e225",
       "from": "force-touch-robot-policy-review",
       "to": "contact-rich-manipulation",
       "type": "EXTRACTED",
@@ -3604,7 +3650,7 @@
       }
     },
     {
-      "id": "e223",
+      "id": "e226",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "robot-self-improvement",
       "type": "EXTRACTED",
@@ -3617,7 +3663,7 @@
       }
     },
     {
-      "id": "e224",
+      "id": "e227",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "Online RL for VLA",
       "type": "EXTRACTED",
@@ -3630,20 +3676,20 @@
       }
     },
     {
-      "id": "e225",
+      "id": "e228",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "Vision-Language-Action",
       "type": "EXTRACTED",
-      "weight": 0.263,
+      "weight": 0.262,
       "source_signal_available": false,
       "signals": {
-        "co_citation": 0.025,
+        "co_citation": 0.024,
         "source_overlap": null,
         "type_affinity": 0.5
       }
     },
     {
-      "id": "e226",
+      "id": "e229",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "Long-Horizon Memory for Robot Policies",
       "type": "EXTRACTED",
@@ -3656,7 +3702,7 @@
       }
     },
     {
-      "id": "e227",
+      "id": "e230",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "2609.38905-embodirsi",
       "type": "EXTRACTED",
@@ -3669,7 +3715,7 @@
       }
     },
     {
-      "id": "e228",
+      "id": "e231",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "2602.11075-rise-self-improving-robot-policy-with-compositional-world-model",
       "type": "EXTRACTED",
@@ -3682,7 +3728,7 @@
       }
     },
     {
-      "id": "e229",
+      "id": "e232",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "2609.29166-harnesspai",
       "type": "EXTRACTED",
@@ -3695,7 +3741,7 @@
       }
     },
     {
-      "id": "e230",
+      "id": "e233",
       "from": "robot-rsi-data-imagination-program-skill-system",
       "to": "2609.32862-robofoundry",
       "type": "EXTRACTED",
@@ -4108,8 +4154,8 @@
       {
         "id": "Vision-Language-Action",
         "label": "Vision-Language-Action",
-        "node_count": 16,
-        "density": 0.133,
+        "node_count": 17,
+        "density": 0.125,
         "members": [
           "2606.17846-qwen-robotmanip-alignment-unlocks-scale-for-robotic-manipulation-foundation-models",
           "2608.19613-what-matters-for-latent-actions-in-robot-learning",
@@ -4119,6 +4165,7 @@
           "2610.20429-when-do-discrete-actions-make-good-continuous-controllers",
           "2610.26854-physword",
           "2610.30136-agentic-world-action-models",
+          "2611.40428-robomatch",
           "Vision-Language-Action",
           "attena-rectifying-action-inequality-in-robotic-foundation-models",
           "delta-flow-matching-for-robot-foundation-models",
@@ -4128,13 +4175,13 @@
           "rl-token-bootstrapping-online-rl-with-vision-language-action-models",
           "steam-self-supervised-temporal-ensemble-advantage-modeling-for-real-world-robot-learning"
         ],
-        "internal_edges": 16
+        "internal_edges": 17
       }
     ],
     "meta": {
       "degraded": false,
-      "node_count": 96,
-      "edge_count": 230,
+      "node_count": 97,
+      "edge_count": 233,
       "max_insight_nodes": 250,
       "max_insight_edges": 1000
     }
@@ -4159,6 +4206,7 @@
           "2610.20429-when-do-discrete-actions-make-good-continuous-controllers",
           "2610.26854-physword",
           "2610.30136-agentic-world-action-models",
+          "2611.40428-robomatch",
           "attena-rectifying-action-inequality-in-robotic-foundation-models",
           "delta-flow-matching-for-robot-foundation-models",
           "dm05-open-world-embodied-foundation-model",
@@ -4182,6 +4230,7 @@
           "2610.20429-when-do-discrete-actions-make-good-continuous-controllers",
           "2610.26854-physword",
           "2610.30136-agentic-world-action-models",
+          "2611.40428-robomatch",
           "Vision-Language-Action",
           "attena-rectifying-action-inequality-in-robotic-foundation-models",
           "delta-flow-matching-for-robot-foundation-models",
@@ -4242,6 +4291,8 @@
           "2610.28814-t-wla",
           "2610.30136-agentic-world-action-models",
           "2611.17619-touchtwin",
+          "2611.18562-pear",
+          "2611.40428-robomatch",
           "captain-post-training-code-as-policy-robot-agents",
           "om-1",
           "1912.12294-learning-by-cheating",
@@ -4254,7 +4305,6 @@
           "2610.23849-blind-precise-assembly",
           "2610.26854-physword",
           "2610.31608-humanoid-mobility-via-attention-based-contacts",
-          "2611.18562-pear",
           "balanced-data-diet-sgs",
           "current-vla-landscape-foundation-control-memory-and-transfer",
           "deximit-learning-bimanual-dexterous-manipulation-from-monocular-human-videos",
@@ -4301,9 +4351,9 @@
       {
         "id": "Vision-Language-Action",
         "label": "Vision-Language-Action",
-        "node_count": 16,
-        "source_count": 15,
-        "internal_edge_weight": 4.576,
+        "node_count": 17,
+        "source_count": 16,
+        "internal_edge_weight": 5.074,
         "is_primary": true,
         "is_weak": false,
         "recommended_start_node_id": "Vision-Language-Action"

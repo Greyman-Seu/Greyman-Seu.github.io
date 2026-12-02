@@ -1,16 +1,16 @@
 {
   "data_version": "followhub-wiki-r2/v1",
-  "generated_at": "2026-11-21T14:36:39Z",
+  "generated_at": "2026-12-02T02:45:36Z",
   "wiki_root": "/home/yangkunzhu/workspace/agent_space/FollowHub/submodules/llm-wiki-skill/followhub-wiki",
   "page_root": "",
   "base_path": "wiki",
-  "latest_updated": "2026-11-21",
+  "latest_updated": "2026-12-02",
   "counts": {
-    "sources": 84,
+    "sources": 85,
     "topics": 9,
     "synthesis": 3,
-    "graph_nodes": 96,
-    "graph_edges": 230
+    "graph_nodes": 97,
+    "graph_edges": 233
   },
   "files": {
     "sources": "sources.json",
@@ -212,6 +212,10 @@
       {
         "slug": "2611.21057-witac",
         "path": "source/2611.21057-witac.json"
+      },
+      {
+        "slug": "2611.40428-robomatch",
+        "path": "source/2611.40428-robomatch.json"
       },
       {
         "slug": "action-sketcher-from-reasoning-to-action-via-visual-sketches-for-long-horizon-robotic-manipulation",
