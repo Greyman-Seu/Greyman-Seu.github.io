@@ -1,0 +1,95 @@
+{
+  "id": "sensenova-roborsi-27b",
+  "slug": "sensenova-roborsi-27b",
+  "title": "SenseNova-RoboRSI-27B：机器人何时应当改写 VLA 提出的动作",
+  "type": "source",
+  "materialType": "technical-report",
+  "sourceType": "technical-report",
+  "sourceUrl": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/main/docs/sensenova-roborsi-27b.md",
+  "htmlUrl": "",
+  "pdfUrl": "",
+  "codeUrl": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
+  "translationUrl": "",
+  "links": {
+    "original": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/main/docs/sensenova-roborsi-27b.md",
+    "arxiv": "",
+    "pdf": "",
+    "project": "",
+    "github": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
+    "hjfy": "",
+    "doi": ""
+  },
+  "publishDate": "2026-11-23",
+  "created": "",
+  "updated": "2026-12-02",
+  "authors": [],
+  "affiliation": "",
+  "relatedOrganizations": [],
+  "relatedCompanies": [],
+  "keywords": [
+    "robot-foundation-model",
+    "tool-use"
+  ],
+  "tags": [
+    "robot-foundation-model",
+    "tool-use"
+  ],
+  "primaryDomainSlug": "physical-embodied-intelligence",
+  "domainSlugs": [
+    "physical-embodied-intelligence"
+  ],
+  "domains": [
+    "Physical/Embodied Intelligence"
+  ],
+  "heroImage": "https://raw.githubusercontent.com/OpenSenseNova/SenseNova-RoboRSI/main/assets/roborsi-27b/homepage-teaser.png",
+  "rawRefs": [
+    "raw/articles/sensenova-roborsi-27b.md"
+  ],
+  "relatedTopicSlugs": [
+    "robot-use-agents"
+  ],
+  "relatedSynthesisSlugs": [
+    "rua-training-and-evaluation"
+  ],
+  "confidence": "EXTRACTED",
+  "summary": "让 27B 模型在每一步决定采用 VLA 轨迹、截取其中一段，或自己写代码指定夹爪位姿。作者报告正式版在 RoboDojo Agent 协议得到 34.7 分，真机夹取入盘 6/10，堆块 9/10。",
+  "tldr": "让 27B 模型在每一步决定采用 VLA 轨迹、截取其中一段，或自己写代码指定夹爪位姿。作者报告正式版在 RoboDojo Agent 协议得到 34.7 分，真机夹取入盘 6/10，堆块 9/10。",
+  "intuition": "叠碗时，VLA 能抓起上方的碗，腕部相机却显示它偏在底碗一侧。模型保留已经成功的抓持，用代码把放置目标向右移两厘米，随后放下。这里要学习的决定发生在抓取与释放之间。",
+  "abstractEn": "该来源为开放模型技术报告。作者将目标概括为 “Teach the gripper where to finish.” [完整报告](https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/main/docs/sensenova-roborsi-27b.md)",
+  "abstractZh": "作者从两个尺度监督智能体。完整交互示范教它选择工具和从失败恢复，从机器人示范截出的局部动作教它预测夹爪应到达的空间位置。以上为报告内容提要。",
+  "background": "**动机：** 真实机械臂的一次放置可以同时涉及连续接近和几何校正。连续轨迹有助于保持抓持，释放前几厘米的位置误差却足以让碗掉到一侧。作者希望同一模型能看懂轨迹预期终点，并在必要时有机会接管后半段运动。\n\n**问题缺口：** 早期 Preview 依赖逐任务设计的技能。用长轨迹学习工具选择能够教会模型何时干预，却很少提供带有准确空间标签的干预样例。工具更新后，旧轨迹里的调用方式还可能与新版接口的行为不一致。",
+  "backgroundMotivation": "真实机械臂的一次放置可以同时涉及连续接近和几何校正。连续轨迹有助于保持抓持，释放前几厘米的位置误差却足以让碗掉到一侧。作者希望同一模型能看懂轨迹预期终点，并在必要时有机会接管后半段运动。",
+  "backgroundGap": "早期 Preview 依赖逐任务设计的技能。用长轨迹学习工具选择能够教会模型何时干预，却很少提供带有准确空间标签的干预样例。工具更新后，旧轨迹里的调用方式还可能与新版接口的行为不一致。",
+  "method": "**方法概述：** 每一轮先让教师在当前工具集上执行任务，根据失败修订工具，再由教师引导学生生成交互轨迹。筛选轨迹后监督微调学生，并混入局部动作终点预测。部署时模型从相机与机器人状态选择运动方式，执行后用新观测决定是否更换控制方式。\n\n**核心机制：** VLA 在给定图像和指令后提出一段运动，智能体可以检查并选择执行其中一部分。因此，连续运动先验和语言模型估计的空间目标能在一次任务中轮流控制夹爪。为了让第二种控制方式足够精确，VLA2Agent 按手臂运动和夹爪开合切出有起止点的动作，以终点的实际位姿监督起始画面到目标的映射。同一空间估计也可用来判断一段候选动作是否会把夹爪送错地方。\n\n**方法拆解：**\n\n- 教师与学生先后在修订后的工具上采样，以执行结果筛选长程轨迹。三轮迭代共同改变了接口和模型参数，所以比较 Preview 和正式版衡量的是整套系统更新。\n- 从已有示范中取出一次抓取或放置，保留动作起点相机图和简短指令，以动作终点的夹爪坐标为答案。这样无需为每个空间标签重新支付一次长程教师交互的成本。\n- 部署时每次执行都返回新观测。若夹爪已张开但物体落在盘外，模型可以重新定位和抓取。另一种恢复是在候选轨迹实际执行前拒绝它，避免已经按过的键被重复按压。\n\n**关键要点：**\n\n- 正式版记录的环境步中 41.9% 使用 VLA，58.1% 使用代码。两种动作可以出现在同一个成功回合。\n- 报告把跨仿真强化学习列为后续研究，本次公布的三轮模型训练采用筛选轨迹后的监督微调。\n\n![SenseNova 正式版的训练、动作选择与双平台评测](https://raw.githubusercontent.com/OpenSenseNova/SenseNova-RoboRSI/main/assets/roborsi-27b/homepage-teaser.png)",
+  "methodOverview": "每一轮先让教师在当前工具集上执行任务，根据失败修订工具，再由教师引导学生生成交互轨迹。筛选轨迹后监督微调学生，并混入局部动作终点预测。部署时模型从相机与机器人状态选择运动方式，执行后用新观测决定是否更换控制方式。",
+  "methodCore": "VLA 在给定图像和指令后提出一段运动，智能体可以检查并选择执行其中一部分。因此，连续运动先验和语言模型估计的空间目标能在一次任务中轮流控制夹爪。为了让第二种控制方式足够精确，VLA2Agent 按手臂运动和夹爪开合切出有起止点的动作，以终点的实际位姿监督起始画面到目标的映射。同一空间估计也可用来判断一段候选动作是否会把夹爪送错地方。",
+  "methodBreakdown": [
+    "教师与学生先后在修订后的工具上采样，以执行结果筛选长程轨迹。三轮迭代共同改变了接口和模型参数，所以比较 Preview 和正式版衡量的是整套系统更新。",
+    "从已有示范中取出一次抓取或放置，保留动作起点相机图和简短指令，以动作终点的夹爪坐标为答案。这样无需为每个空间标签重新支付一次长程教师交互的成本。",
+    "部署时每次执行都返回新观测。若夹爪已张开但物体落在盘外，模型可以重新定位和抓取。另一种恢复是在候选轨迹实际执行前拒绝它，避免已经按过的键被重复按压。"
+  ],
+  "methodTakeaways": [
+    "正式版记录的环境步中 41.9% 使用 VLA，58.1% 使用代码。两种动作可以出现在同一个成功回合。",
+    "报告把跨仿真强化学习列为后续研究，本次公布的三轮模型训练采用筛选轨迹后的监督微调。"
+  ],
+  "resultHighlights": [],
+  "insightCore": [],
+  "risks": "**局限：**\n- 两台真机各十次，任务和接口不同。Piper X 的底层 VLA 另有训练数据，其中包括其他任务的真实示范。只用仿真后训练描述的是上层智能体。\n**适用场景：**\n- 已有 VLA 擅长接近与抓取，又需要按目标几何动态修改动作的桌面任务。\n**最终判断：**\n- 同步训练模型选择与修正动作已有开环和闭环证据。跨布局、更多物体和长时间连续运行的可靠性仍待测量。",
+  "riskLimitations": [
+    "两台真机各十次，任务和接口不同。Piper X 的底层 VLA 另有训练数据，其中包括其他任务的真实示范。只用仿真后训练描述的是上层智能体。"
+  ],
+  "riskScenarios": [
+    "已有 VLA 擅长接近与抓取，又需要按目标几何动态修改动作的桌面任务。"
+  ],
+  "riskJudgment": [
+    "同步训练模型选择与修正动作已有开环和闭环证据。跨布局、更多物体和长时间连续运行的可靠性仍待测量。"
+  ],
+  "figureGallery": [
+    {
+      "caption": "SenseNova 正式版的训练、动作选择与双平台评测",
+      "src": "https://raw.githubusercontent.com/OpenSenseNova/SenseNova-RoboRSI/main/assets/roborsi-27b/homepage-teaser.png",
+      "zone": "method"
+    }
+  ],
+  "body": "# SenseNova-RoboRSI-27B\n\n## 太长不看\n\n让 27B 模型在每一步决定采用 VLA 轨迹、截取其中一段，或自己写代码指定夹爪位姿。作者报告正式版在 RoboDojo Agent 协议得到 34.7 分，真机夹取入盘 6/10，堆块 9/10。\n\n## 直观理解\n\n叠碗时，VLA 能抓起上方的碗，腕部相机却显示它偏在底碗一侧。模型保留已经成功的抓持，用代码把放置目标向右移两厘米，随后放下。这里要学习的决定发生在抓取与释放之间。\n\n## 核心信息\n\n来源为 SenseNova 团队随权重发布的技术说明。底座为 Qwen3.8-27B，正式版与 Preview 有独立权重。复核入口见[技术报告](https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/main/docs/sensenova-roborsi-27b.md)和[模型卡](https://huggingface.co/sensenova/SenseNova-RoboRSI-27B)。\n\n## 背景与问题\n\n**动机：** 真实机械臂的一次放置可以同时涉及连续接近和几何校正。连续轨迹有助于保持抓持，释放前几厘米的位置误差却足以让碗掉到一侧。作者希望同一模型能看懂轨迹预期终点，并在必要时有机会接管后半段运动。\n\n**问题缺口：** 早期 Preview 依赖逐任务设计的技能。用长轨迹学习工具选择能够教会模型何时干预，却很少提供带有准确空间标签的干预样例。工具更新后，旧轨迹里的调用方式还可能与新版接口的行为不一致。\n\n## 论文摘要（英文原文）\n\n该来源为开放模型技术报告。作者将目标概括为 “Teach the gripper where to finish.” [完整报告](https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/main/docs/sensenova-roborsi-27b.md)\n\n## 论文摘要（中文翻译）\n\n作者从两个尺度监督智能体。完整交互示范教它选择工具和从失败恢复，从机器人示范截出的局部动作教它预测夹爪应到达的空间位置。以上为报告内容提要。\n\n## 方法\n\n**方法概述：** 每一轮先让教师在当前工具集上执行任务，根据失败修订工具，再由教师引导学生生成交互轨迹。筛选轨迹后监督微调学生，并混入局部动作终点预测。部署时模型从相机与机器人状态选择运动方式，执行后用新观测决定是否更换控制方式。\n\n**核心机制：** VLA 在给定图像和指令后提出一段运动，智能体可以检查并选择执行其中一部分。因此，连续运动先验和语言模型估计的空间目标能在一次任务中轮流控制夹爪。为了让第二种控制方式足够精确，VLA2Agent 按手臂运动和夹爪开合切出有起止点的动作，以终点的实际位姿监督起始画面到目标的映射。同一空间估计也可用来判断一段候选动作是否会把夹爪送错地方。\n\n**方法拆解：**\n\n- 教师与学生先后在修订后的工具上采样，以执行结果筛选长程轨迹。三轮迭代共同改变了接口和模型参数，所以比较 Preview 和正式版衡量的是整套系统更新。\n- 从已有示范中取出一次抓取或放置，保留动作起点相机图和简短指令，以动作终点的夹爪坐标为答案。这样无需为每个空间标签重新支付一次长程教师交互的成本。\n- 部署时每次执行都返回新观测。若夹爪已张开但物体落在盘外，模型可以重新定位和抓取。另一种恢复是在候选轨迹实际执行前拒绝它，避免已经按过的键被重复按压。\n\n**关键要点：**\n\n- 正式版记录的环境步中 41.9% 使用 VLA，58.1% 使用代码。两种动作可以出现在同一个成功回合。\n- 报告把跨仿真强化学习列为后续研究，本次公布的三轮模型训练采用筛选轨迹后的监督微调。\n\n![SenseNova 正式版的训练、动作选择与双平台评测](https://raw.githubusercontent.com/OpenSenseNova/SenseNova-RoboRSI/main/assets/roborsi-27b/homepage-teaser.png)\n\n## 结果\n\n在 374 个局部动作上，加入 VLA2Agent 后，20 mm 阈值命中率由 9.4% 升为 29.7%。双臂样例要求两臂同时达标。位置误差中位数只统计可解析坐标。下表区分三个实验单位。\n\n## 结果速览表\n\n|实验|对照|正式版或加入监督后|\n|---|---:|---:|\n|RoboDojo Agent 平均进度分，seed 0、layout 0|Preview 10.0|34.7|\n|开环终点位置误差中位数|119.7 mm|51.6 mm|\n|真机 Piper 入盘|Preview 2/10|6/10|\n|真机 Piper X 叠块|Preview 3/10|9/10|\n\n## 洞察\n\n对这一系统而言，定位误差和整回合成功率回答不同的问题。终点监督有独立的前后对照，能把改进定位到空间预测。叠块同时使用 VLA、目标修正和相机反馈，一次成功无法分摊三者贡献。\n\n## 风险与判断\n\n**局限：**\n- 两台真机各十次，任务和接口不同。Piper X 的底层 VLA 另有训练数据，其中包括其他任务的真实示范。只用仿真后训练描述的是上层智能体。\n**适用场景：**\n- 已有 VLA 擅长接近与抓取，又需要按目标几何动态修改动作的桌面任务。\n**最终判断：**\n- 同步训练模型选择与修正动作已有开环和闭环证据。跨布局、更多物体和长时间连续运行的可靠性仍待测量。\n\n## 相关主题\n\n[RUA 专题](../topics/robot-use-agents.md)\n"
+}

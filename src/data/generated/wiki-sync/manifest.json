@@ -1,16 +1,16 @@
 {
   "data_version": "followhub-wiki-r2/v1",
-  "generated_at": "2026-12-02T02:45:36Z",
+  "generated_at": "2026-12-02T03:05:08Z",
   "wiki_root": "/home/yangkunzhu/workspace/agent_space/FollowHub/submodules/llm-wiki-skill/followhub-wiki",
   "page_root": "",
   "base_path": "wiki",
   "latest_updated": "2026-12-02",
   "counts": {
-    "sources": 85,
-    "topics": 9,
-    "synthesis": 3,
-    "graph_nodes": 97,
-    "graph_edges": 233
+    "sources": 100,
+    "topics": 10,
+    "synthesis": 4,
+    "graph_nodes": 114,
+    "graph_edges": 267
   },
   "files": {
     "sources": "sources.json",
@@ -360,6 +360,66 @@
       {
         "slug": "world-action-learning-via-interaction-centric-spectral-latent-guidance",
         "path": "source/world-action-learning-via-interaction-centric-spectral-latent-guidance.json"
+      },
+      {
+        "slug": "2607.13653-real",
+        "path": "source/2607.13653-real.json"
+      },
+      {
+        "slug": "2609.10522-show-harness",
+        "path": "source/2609.10522-show-harness.json"
+      },
+      {
+        "slug": "2610.01939-pyrua-lean",
+        "path": "source/2610.01939-pyrua-lean.json"
+      },
+      {
+        "slug": "agenticroborl",
+        "path": "source/agenticroborl.json"
+      },
+      {
+        "slug": "cap-x",
+        "path": "source/cap-x.json"
+      },
+      {
+        "slug": "embodied-r1-5",
+        "path": "source/embodied-r1-5.json"
+      },
+      {
+        "slug": "embodyagent",
+        "path": "source/embodyagent.json"
+      },
+      {
+        "slug": "guava",
+        "path": "source/guava.json"
+      },
+      {
+        "slug": "nanoastra",
+        "path": "source/nanoastra.json"
+      },
+      {
+        "slug": "robo-harness-k1",
+        "path": "source/robo-harness-k1.json"
+      },
+      {
+        "slug": "roboharness-rl",
+        "path": "source/roboharness-rl.json"
+      },
+      {
+        "slug": "sensenova-roborsi-27b",
+        "path": "source/sensenova-roborsi-27b.json"
+      },
+      {
+        "slug": "tinyastral",
+        "path": "source/tinyastral.json"
+      },
+      {
+        "slug": "world-action-agent",
+        "path": "source/world-action-agent.json"
+      },
+      {
+        "slug": "zero-real-agent-policy",
+        "path": "source/zero-real-agent-policy.json"
       }
     ],
     "topic": [
@@ -398,6 +458,10 @@
       {
         "slug": "tactile-representation",
         "path": "topic/tactile-representation.json"
+      },
+      {
+        "slug": "robot-use-agents",
+        "path": "topic/robot-use-agents.json"
       }
     ],
     "synthesis": [
@@ -412,6 +476,10 @@
       {
         "slug": "robot-rsi-data-imagination-program-skill-system",
         "path": "synthesis/robot-rsi-data-imagination-program-skill-system.json"
+      },
+      {
+        "slug": "rua-training-and-evaluation",
+        "path": "synthesis/rua-training-and-evaluation.json"
       }
     ]
   },

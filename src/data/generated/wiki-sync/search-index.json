@@ -372,7 +372,7 @@
     "slug": "2611.18562-pear",
     "title": "PEAR: Training Reasoning Models in Simulation to Natively Use Real Robots",
     "summary": "PEAR 让 Qwen3.8-27B 在仿真中从任务成败学习逐轮生成末端位姿增量。LIBERO-only 检查点成功率从 1.6% 升至 74.4%。继续训练两项 RoboDojo 任务后，模型在未训练过的双臂 YAM 上完成 18/30 次试验。",
-    "updated": "2026-11-21",
+    "updated": "2026-12-02",
     "text": "pear: training reasoning models in simulation to natively use real robots pear 让 qwen3.8-27b 在仿真中从任务成败学习逐轮生成末端位姿增量。libero-only 检查点成功率从 1.6% 升至 74.4%。继续训练两项 robodojo 任务后，模型在未训练过的双臂 yam 上完成 18/30 次试验。 jiaming tang zhuoyang zhang junxian guo fangzhou zhao yilong zhao zekai li xingyang li yuyang zhao song bian zhijian liu song han robot-foundation-model physical/embodied intelligence"
   },
   {
@@ -444,7 +444,7 @@
     "slug": "captain-post-training-code-as-policy-robot-agents",
     "title": "CaPtain：用物理状态信用分配后训练 Code-as-Policy 机器人",
     "summary": "固定低层机器人 API，用合成轨迹 SFT 对齐接口，再用仿真特权物理 critic 为多轮代码策略分配信用。LIBERO host 55.4%→73.8%，但停止决策、长程任务与跨本体控制仍有明显边界。",
-    "updated": "2026-11-01",
+    "updated": "2026-12-02",
     "text": "captain：用物理状态信用分配后训练 code-as-policy 机器人 固定低层机器人 api，用合成轨迹 sft 对齐接口，再用仿真特权物理 critic 为多轮代码策略分配信用。libero host 55.4%→73.8%，但停止决策、长程任务与跨本体控制仍有明显边界。 yijia fan xilin he yilei jiang dongming wu jiaxu wang xiangyu yue online-rl tool-use physical/embodied intelligence"
   },
   {
@@ -774,5 +774,141 @@
     "summary": "综合 EmbodiRSI、RISE、HarnessPAI、RoboRSI、RoboFoundry 五篇材料，把机器人递归自我改进拆成经验生成、失败归因、候选更新、验证发布和部署复用五个环节，并比较数据、想象环境、可执行程序、技能库和系统策略五类更新对象。",
     "updated": "2026-10-11",
     "text": "机器人 rsi：数据、想象、程序、技能与系统策略 综合 embodirsi、rise、harnesspai、roborsi、robofoundry 五篇材料，把机器人递归自我改进拆成经验生成、失败归因、候选更新、验证发布和部署复用五个环节，并比较数据、想象环境、可执行程序、技能库和系统策略五类更新对象。  robot-self-improvement physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2607.13653-real",
+    "title": "REAL：训练移动操作智能体主动寻找物体、向用户消歧",
+    "summary": "用视觉搜索和提问补全任务状态，SFT 对齐工具接口，GSPO 优化探索及交互。仿真交互任务 56.9%，双臂移动真机综合成功 47/60。",
+    "updated": "2026-12-02",
+    "text": "real：训练移动操作智能体主动寻找物体、向用户消歧 用视觉搜索和提问补全任务状态，sft 对齐工具接口，gspo 优化探索及交互。仿真交互任务 56.9%，双臂移动真机综合成功 47/60。  robot-use mobile-manipulation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2609.10522-show-harness",
+    "title": "Show-Harness：把机械臂的局部移动定义成视觉语言模型能预测的动作词",
+    "summary": "在多视角图像下让模型输出局部平移、旋转和夹爪动作词，由机器人解释器执行。微调 2B 模型在十项真机抓放任务上成功 86/100，仿真示范迁移至实机成功 13/20。",
+    "updated": "2026-12-02",
+    "text": "show-harness：把机械臂的局部移动定义成视觉语言模型能预测的动作词 在多视角图像下让模型输出局部平移、旋转和夹爪动作词，由机器人解释器执行。微调 2b 模型在十项真机抓放任务上成功 86/100，仿真示范迁移至实机成功 13/20。  robot-use imitation-learning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "2610.01939-pyrua-lean",
+    "title": "PyRUA-Lean：用可执行代码控制反馈开销，再用终局奖励训练 4B 规划器",
+    "summary": "将机器人原语组合为按需回传观测的 Python 程序，再以 GRPO 学习何时执行和读取反馈。仅在 45 个实例训练后，4B 规划器在其余 655 个仿真实例上的成功率从 18.8% 升至 44.1%。",
+    "updated": "2026-12-02",
+    "text": "pyrua-lean：用可执行代码控制反馈开销，再用终局奖励训练 4b 规划器 将机器人原语组合为按需回传观测的 python 程序，再以 grpo 学习何时执行和读取反馈。仅在 45 个实例训练后，4b 规划器在其余 655 个仿真实例上的成功率从 18.8% 升至 44.1%。  robot-use online-rl physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "agenticroborl",
+    "title": "AgenticRoboRL：在机器人执行框架中后训练多轮规划器",
+    "summary": "固定机器人的工具与执行器，用教师轨迹和终局奖励训练 9B 规划器。RPent 上 LIBERO-PRO 的成功率从 18.1% 升至 65.1%，多轮 RL 再提高到 71.0%。",
+    "updated": "2026-12-02",
+    "text": "agenticroborl：在机器人执行框架中后训练多轮规划器 固定机器人的工具与执行器，用教师轨迹和终局奖励训练 9b 规划器。rpent 上 libero-pro 的成功率从 18.1% 升至 65.1%，多轮 rl 再提高到 71.0%。 xinxin liu bingxin xu wenrui bao ming li wentao bao chen chen yuzhang shang online-rl tool-use physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "cap-x",
+    "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+    "summary": "同一机器人可以开放任务宏或低层控制原语。CaP-X 用分层评估量化接口、推理时反馈和模型后训练各自能解决哪些问题。",
+    "updated": "2026-12-02",
+    "text": "cap-x: a framework for benchmarking and improving coding agents for robot manipulation 同一机器人可以开放任务宏或低层控制原语。cap-x 用分层评估量化接口、推理时反馈和模型后训练各自能解决哪些问题。 max fu justin yu karim el-refai ethan kou haoru xue huang huang wenli xiao guanzhi wang fei-fei li guanya shi jiajun wu shankar sastry yuke zhu ken goldberg linxi jim fan code-as-policy physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "embodied-r1-5",
+    "title": "Embodied-R1.5：用同一具身模型规划、定位和纠错",
+    "summary": "在图像和视频上训练 Qwen3-VL-8B-Instruct 的规划、空间指代和纠错能力。部署时同一模型分别担任规划器、定位器和纠错器，另由底层技能执行动作。RoboTwin 2.0 七项任务零样本均值为 65.0%。",
+    "updated": "2026-12-02",
+    "text": "embodied-r1.5：用同一具身模型规划、定位和纠错 在图像和视频上训练 qwen3-vl-8b-instruct 的规划、空间指代和纠错能力。部署时同一模型分别担任规划器、定位器和纠错器，另由底层技能执行动作。robotwin 2.0 七项任务零样本均值为 65.0%。 yifu yuan yaoting huang xianze yao yutong li shuoheng zhang linqi han pengyi li jiangeng sun wenting jia zhao zhang yuhao liu ruihao liao yucheng hu qiyu wu yuxiao li zibin dong fei ni yan zheng shuyang gu yi ma hongyao tang han hu jianye hao embodied-reasoning robot-planning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "embodyagent",
+    "title": "EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL",
+    "summary": "同一个 Python 环境兼容教师示范、学生模仿和学生在线试错；十项 LIBERO Spatial 任务的保留初态成绩从 0/100 到 14/100，再到最佳检查点的 84/100。",
+    "updated": "2026-12-02",
+    "text": "embodyagent: post-training embodied vlm agents via distillation, sft, and rl 同一个 python 环境兼容教师示范、学生模仿和学生在线试错；十项 libero spatial 任务的保留初态成绩从 0/100 到 14/100，再到最佳检查点的 84/100。 wei dai jinkun liu jiayi chen han liu wenbo ding shaolun huang code-as-policy online-rl physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "guava",
+    "title": "Guava：用仿真失败恢复轨迹训练 4B 机器人工具调用模型",
+    "summary": "Guava 在共享工具接口中把 GPT-5.4 的闭环决策蒸馏到 Qwen3.5-4B。仿真监督微调后，15 项仿真任务成功率达到 87.1%，九项真机任务达到 90.0%。后续 GRPO 只在两项长程任务上报告。",
+    "updated": "2026-12-02",
+    "text": "guava：用仿真失败恢复轨迹训练 4b 机器人工具调用模型 guava 在共享工具接口中把 gpt-5.4 的闭环决策蒸馏到 qwen3.5-4b。仿真监督微调后，15 项仿真任务成功率达到 87.1%，九项真机任务达到 90.0%。后续 grpo 只在两项长程任务上报告。 haowen liu xirui li shaoxiong yao peng shi tianyi zhou jia-bin huang furong huang jiayuan mao tool-use distillation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "nanoastra",
+    "title": "nanoAstra：把真实示范切成可执行的语义动作",
+    "summary": "把长示范切在夹爪开合、转腕或暂停等有行为意义的时刻，让 Qwen3.5-9B 看图判断做到哪一步，并直接写出双臂运动指令。用真实操作数据监督训练后，模型在完全留出的 RoboTwin 2.0 随机设置下成功率为 17.8%，每任务十次、共五十项任务。",
+    "updated": "2026-12-02",
+    "text": "nanoastra：把真实示范切成可执行的语义动作 把长示范切在夹爪开合、转腕或暂停等有行为意义的时刻，让 qwen3.5-9b 看图判断做到哪一步，并直接写出双臂运动指令。用真实操作数据监督训练后，模型在完全留出的 robotwin 2.0 随机设置下成功率为 17.8%，每任务十次、共五十项任务。 'guo meng-hao' 'zhang yi' 'mo zhe-han' 'wang han-zheng' 'wang jia-jun' 'chen xin-sheng' 'song jiaxi' 'deng yi-xuan' 'li jia-ning' 'chu xuanyu' 'zhang hengrui' 'gao huan-ang' 'rao yongming' 'hu shi-min' robot-foundation-model physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "robo-harness-k1",
+    "title": "Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation",
+    "summary": "K1 让 VLM 主动测距、跟踪和挑选抓姿，再从测量作出运动决策；其教师轨迹可用于监督训练 Qwen3.5-9B。新初态、留出任务和真机采用不同模型与协议。",
+    "updated": "2026-12-02",
+    "text": "robo-harness k1: harnessing robot-use agents via perception augmentation k1 让 vlm 主动测距、跟踪和挑选抓姿，再从测量作出运动决策；其教师轨迹可用于监督训练 qwen3.5-9b。新初态、留出任务和真机采用不同模型与协议。 zexi li yehang zhang wenqian li haojian huang chenxu wang chunyang zhang shiyuan deng yangkai wei tianyi zhang ruize gao binghui xie bohan zhou jinghao li kaiwen zhou yifan chang james cheng yinchuan li tool-use spatial-grounding physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "roboharness-rl",
+    "title": "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation",
+    "summary": "固定感知与规划工具，对紧凑 VLM 的多轮调用做强化学习。SFT 后继续在线交互，在 RoboTwin 干净场景和 LIBERO-Pro 整体分别再提高 12.8 和 15.5 个百分点。",
+    "updated": "2026-12-02",
+    "text": "roboharness-rl: agentic reinforcement learning for vlm-based robot manipulation 固定感知与规划工具，对紧凑 vlm 的多轮调用做强化学习。sft 后继续在线交互，在 robotwin 干净场景和 libero-pro 整体分别再提高 12.8 和 15.5 个百分点。 liyang li mingyu liu xiaoman li zhiyue zhao jin-chuan shi canyu zhao haokai zhang jinyuan tian linhao zhong hao chen chunhua shen tool-use online-rl physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "sensenova-roborsi-27b",
+    "title": "SenseNova-RoboRSI-27B：机器人何时应当改写 VLA 提出的动作",
+    "summary": "让 27B 模型在每一步决定采用 VLA 轨迹、截取其中一段，或自己写代码指定夹爪位姿。作者报告正式版在 RoboDojo Agent 协议得到 34.7 分，真机夹取入盘 6/10，堆块 9/10。",
+    "updated": "2026-12-02",
+    "text": "sensenova-roborsi-27b：机器人何时应当改写 vla 提出的动作 让 27b 模型在每一步决定采用 vla 轨迹、截取其中一段，或自己写代码指定夹爪位姿。作者报告正式版在 robodojo agent 协议得到 34.7 分，真机夹取入盘 6/10，堆块 9/10。  robot-foundation-model tool-use physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "tinyastral",
+    "title": "TinyAstral：将机器人执行框架的改进蒸馏到小型规划器",
+    "summary": "在冻结教师权重的条件下，改变工具、回执、记忆和恢复逻辑，再把教师的决策轨迹用于小规划器监督学习。RoboTwin 上相同 500 回合中，最终教师达到 63.6%，4B 学生达到 62.8%。",
+    "updated": "2026-12-02",
+    "text": "tinyastral：将机器人执行框架的改进蒸馏到小型规划器 在冻结教师权重的条件下，改变工具、回执、记忆和恢复逻辑，再把教师的决策轨迹用于小规划器监督学习。robotwin 上相同 500 回合中，最终教师达到 63.6%，4b 学生达到 62.8%。 kehong gong xiaoxu zheng guanli hou seunghun lee mengqi guo runjia tan zhengyu wen qi wang xiaoyu he mingyuan zhang michael bi mi distillation tool-use physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "world-action-agent",
+    "title": "World Action Agent：在接触视图中预演并修正机器人动作",
+    "summary": "将待执行动作显示为可编辑的视觉提案，主模型在接触视图中预演并纠偏。前沿模型加演化技能在 LIBERO-Pro 六个子集达到 75.6%；用 112 条教师轨迹训练的 9B 主控在未见种子上达到 43.3%，仍保留原有辅助智能体。",
+    "updated": "2026-12-02",
+    "text": "world action agent：在接触视图中预演并修正机器人动作 将待执行动作显示为可编辑的视觉提案，主模型在接触视图中预演并纠偏。前沿模型加演化技能在 libero-pro 六个子集达到 75.6%；用 112 条教师轨迹训练的 9b 主控在未见种子上达到 43.3%，仍保留原有辅助智能体。 yehang zhang haojian huang yifan chang jianchong su bohan zhou yingjie xu wosong chen tianhao zhou chenxu wang tianyi zhang yangkai wei wenqian li shiyuan deng yinchuan li ying-cong chen zexi li tool-use distillation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "zero-real-agent-policy",
+    "title": "Pretraining Knows What, Simulation Teaches How: Compositional Generalization for Agentic Robotics",
+    "summary": "ZAP 从仿真自采成功轨迹学习用末端位姿控制机械臂。双臂 27B 策略在真实 YAM 上完成 29/30 次试验；单臂 9B 策略有独立的数据和评估。",
+    "updated": "2026-12-02",
+    "text": "pretraining knows what, simulation teaches how: compositional generalization for agentic robotics zap 从仿真自采成功轨迹学习用末端位姿控制机械臂。双臂 27b 策略在真实 yam 上完成 29/30 次试验；单臂 9b 策略有独立的数据和评估。 benjamin pikus daniel saunders mircea mironenco salman mohammadi mathew mathew sirou zhu divya makkar xuhua huang qinbo li supreeth narasimhaswamy siyuan cen dejia xu shyamal buch thomas neff sim-to-real online-rl physical/embodied intelligence"
+  },
+  {
+    "type": "topic",
+    "slug": "robot-use-agents",
+    "title": "RUA 专题：让视觉语言模型学会使用机器人",
+    "summary": "从直接输出末端位姿，到生成程序、选择技能和审查 VLA 轨迹，追踪机器人使用智能体怎样观察、行动、从执行结果纠错。覆盖截图全部 18 行，合并为",
+    "updated": "2026-12-02",
+    "text": "rua 专题：让视觉语言模型学会使用机器人 从直接输出末端位姿，到生成程序、选择技能和审查 vla 轨迹，追踪机器人使用智能体怎样观察、行动、从执行结果纠错。覆盖截图全部 18 行，合并为"
+  },
+  {
+    "type": "synthesis",
+    "slug": "rua-training-and-evaluation",
+    "title": "RUA 横向解读：模型学到了哪一层控制？",
+    "summary": "沿动作接口、训练信号和评测协议解释不同 RUA 结果之间可以比较的部分。",
+    "updated": "2026-12-02",
+    "text": "rua 横向解读：模型学到了哪一层控制？ 沿动作接口、训练信号和评测协议解释不同 rua 结果之间可以比较的部分。"
   }
 ]
