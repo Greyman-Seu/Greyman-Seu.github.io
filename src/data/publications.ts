@@ -4,6 +4,51 @@ import type PublicationSection from '@/components/academic/PublicationSection.as
 
 export const publications: ComponentProps<typeof PublicationSection>['publications'] = [
   {
+    slug: 'paper-sagevla-d0',
+    title:
+      'SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation',
+    authors: [
+      { name: 'Yangkun Zhu', isMe: true, note: '第一作者' },
+      { name: 'Yifan Zhu' },
+      { name: 'Chengyu Lin' },
+      { name: 'Jiaqi Quan' },
+      { name: 'Zilong Xie' },
+      { name: 'Wensi Huang' },
+      { name: 'Yang Li' },
+      { name: 'Minghao Liu' },
+      { name: 'Jinda Du' },
+      { name: 'Xingyu Ji' },
+      { name: 'Yao Mu' },
+      { name: 'Tutian Tang' },
+      { name: 'Haoxiang Ma' },
+      { name: 'Junhao Cai' },
+      { name: 'Dong Wei' },
+      { name: 'Jianwei Niu' },
+      { name: 'Xiaoxu Xu' },
+      { name: 'Yuan Xie' },
+      { name: 'Fengming Shi' },
+      { name: 'Wenqiang Xu' },
+      { name: 'Xueyue Zhu' },
+      { name: 'Yifu Yuan' },
+      { name: 'Ce Hao' },
+      { name: 'Jinhui Ye' },
+      { name: 'Shiquan Wang' },
+      { name: 'Cewu Lu' },
+      { name: 'Qiaojun Yu' },
+      { name: 'Weinan Zhang' }
+    ],
+    venue: 'ArXiv Technical Report',
+    year: '2026',
+    type: 'preprint',
+    abstract:
+      '以 10 Hz 规划臂手协同动作，利用末端位姿与腕部力和力矩反馈，以 40 Hz 修正机械臂轨迹。在六项接触密集真机任务的七种评测设置中，平均成功率为 85.71%。',
+    links: [
+      { type: 'arxiv', href: 'https://arxiv.org/abs/2612.02556' },
+      { type: 'website', href: 'https://sage-physicalai.github.io/SageVLA-D0/' }
+    ],
+    status: 'preprint'
+  },
+  {
     slug: 'paper-focus4dex',
     title:
       'Focus4Dex: Action-Guided Visual Information Selection and Utilization for Dexterous Manipulation',
