@@ -54,7 +54,7 @@ export const publications: ComponentProps<typeof PublicationSection>['publicatio
       'Focus4Dex: Action-Guided Visual Information Selection and Utilization for Dexterous Manipulation',
     authors: [
       { name: 'Wensi Huang' },
-      { name: 'Yangkun Zhu', isMe: true, note: '第二作者' },
+      { name: 'Yangkun Zhu', isMe: true, note: '共一2' },
       { name: 'Tutian Tang' },
       { name: 'Wanli Xing' },
       { name: 'Xingyu Ji' },
