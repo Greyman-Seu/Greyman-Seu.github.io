@@ -899,9 +899,9 @@
     "type": "topic",
     "slug": "robot-use-agents",
     "title": "RUA 专题：让视觉语言模型学会使用机器人",
-    "summary": "32 项工作串起模型与工具的分工、失败恢复、实时控制和跨本体评测。含原始 17 项工作、RoboMATCH 延伸阅读及 12 月补充的 14 篇论文。",
+    "summary": "31 篇论文围绕动作接口、训练信号、失败恢复、实时决策与跨本体评测展开比较，另附 SenseNova-RoboRSI 技术报告。",
     "updated": "2026-12-07",
-    "text": "rua 专题：让视觉语言模型学会使用机器人 32 项工作串起模型与工具的分工、失败恢复、实时控制和跨本体评测。含原始 17 项工作、robomatch 延伸阅读及 12 月补充的 14 篇论文。  robot-foundation-model tool-use physical/embodied intelligence"
+    "text": "rua 专题：让视觉语言模型学会使用机器人 31 篇论文围绕动作接口、训练信号、失败恢复、实时决策与跨本体评测展开比较，另附 sensenova-roborsi 技术报告。  robot-foundation-model tool-use physical/embodied intelligence"
   },
   {
     "type": "synthesis",
