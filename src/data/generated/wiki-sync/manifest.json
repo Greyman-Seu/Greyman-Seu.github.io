@@ -1,16 +1,16 @@
 {
   "data_version": "followhub-wiki-r2/v1",
-  "generated_at": "2026-12-02T03:08:21Z",
+  "generated_at": "2026-12-07T03:07:55Z",
   "wiki_root": "/home/yangkunzhu/workspace/agent_space/FollowHub/submodules/llm-wiki-skill/followhub-wiki",
   "page_root": "",
   "base_path": "wiki",
-  "latest_updated": "2026-12-02",
+  "latest_updated": "2026-12-07",
   "counts": {
-    "sources": 100,
+    "sources": 114,
     "topics": 10,
     "synthesis": 4,
-    "graph_nodes": 114,
-    "graph_edges": 268
+    "graph_nodes": 128,
+    "graph_edges": 296
   },
   "files": {
     "sources": "sources.json",
@@ -420,6 +420,62 @@
       {
         "slug": "zero-real-agent-policy",
         "path": "source/zero-real-agent-policy.json"
+      },
+      {
+        "slug": "agentic-robotics-functional-perspective",
+        "path": "source/agentic-robotics-functional-perspective.json"
+      },
+      {
+        "slug": "embo-harness",
+        "path": "source/embo-harness.json"
+      },
+      {
+        "slug": "embodiverse",
+        "path": "source/embodiverse.json"
+      },
+      {
+        "slug": "evipilot",
+        "path": "source/evipilot.json"
+      },
+      {
+        "slug": "fast-rua",
+        "path": "source/fast-rua.json"
+      },
+      {
+        "slug": "insync",
+        "path": "source/insync.json"
+      },
+      {
+        "slug": "leaf",
+        "path": "source/leaf.json"
+      },
+      {
+        "slug": "neso",
+        "path": "source/neso.json"
+      },
+      {
+        "slug": "pixel-code-policy",
+        "path": "source/pixel-code-policy.json"
+      },
+      {
+        "slug": "real2worlds2real",
+        "path": "source/real2worlds2real.json"
+      },
+      {
+        "slug": "roboevo2",
+        "path": "source/roboevo2.json"
+      },
+      {
+        "slug": "robosimready",
+        "path": "source/robosimready.json"
+      },
+      {
+        "slug": "what-transfers-to-action",
+        "path": "source/what-transfers-to-action.json"
+      },
+      {
+        "slug": "x-harness",
+        "path": "source/x-harness.json"
       }
     ],
     "topic": [

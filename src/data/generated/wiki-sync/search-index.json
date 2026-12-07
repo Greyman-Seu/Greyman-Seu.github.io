@@ -899,16 +899,128 @@
     "type": "topic",
     "slug": "robot-use-agents",
     "title": "RUA 专题：让视觉语言模型学会使用机器人",
-    "summary": "从直接输出末端位姿，到生成程序、选择技能和审查 VLA 轨迹，追踪机器人使用智能体怎样观察、行动、从执行结果纠错。覆盖截图全部 18 行，合并为",
-    "updated": "2026-12-02",
-    "text": "rua 专题：让视觉语言模型学会使用机器人 从直接输出末端位姿，到生成程序、选择技能和审查 vla 轨迹，追踪机器人使用智能体怎样观察、行动、从执行结果纠错。覆盖截图全部 18 行，合并为  robot-foundation-model tool-use physical/embodied intelligence"
+    "summary": "32 项工作串起模型与工具的分工、失败恢复、实时控制和跨本体评测。含原始 17 项工作、RoboMATCH 延伸阅读及 12 月补充的 14 篇论文。",
+    "updated": "2026-12-07",
+    "text": "rua 专题：让视觉语言模型学会使用机器人 32 项工作串起模型与工具的分工、失败恢复、实时控制和跨本体评测。含原始 17 项工作、robomatch 延伸阅读及 12 月补充的 14 篇论文。  robot-foundation-model tool-use physical/embodied intelligence"
   },
   {
     "type": "synthesis",
     "slug": "rua-training-and-evaluation",
     "title": "RUA 横向解读：模型学到了哪一层控制？",
     "summary": "沿动作接口、训练信号和评测协议解释不同 RUA 结果之间可以比较的部分。",
-    "updated": "2026-12-02",
+    "updated": "2026-12-07",
     "text": "rua 横向解读：模型学到了哪一层控制？ 沿动作接口、训练信号和评测协议解释不同 rua 结果之间可以比较的部分。  robot-foundation-model tool-use physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "agentic-robotics-functional-perspective",
+    "title": "Agentic Robotics：用四个功能问题读懂机器人智能体",
+    "summary": "读一篇机器人论文时，可以沿一次动作追问四件事：系统观察了什么，接口替它完成了什么，谁决定下一步，执行经验又留下了什么。本文用这四个问题整理智能体机器人研究，并把每条基准成绩还原到实际的观察权限、动作接口、资源预算和判分方式。",
+    "updated": "2026-12-07",
+    "text": "agentic robotics：用四个功能问题读懂机器人智能体 读一篇机器人论文时，可以沿一次动作追问四件事：系统观察了什么，接口替它完成了什么，谁决定下一步，执行经验又留下了什么。本文用这四个问题整理智能体机器人研究，并把每条基准成绩还原到实际的观察权限、动作接口、资源预算和判分方式。 \"hu shaoli\" \"zhou kaichen\" \"qi xuan\" \"zhao yuhong\" \"ma yue\" \"chen feng\" \"li yuelei\" \"liu zhuoyang\" \"qu ao\" \"ji mazeyu\" \"wu ruihai\" \"hu xiaomeng\" \"yang zhiqin\" \"li chenxin\" \"ho tsung-yi\" \"fan zhiyong\" \"chen qifeng\" \"zhao jinhua\" \"luo wenhan\" \"wang mengyu\" \"schwager mac\" \"liang paul\" \"zhan fangneng\" robot-foundation-model evaluation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "embo-harness",
+    "title": "Embo-Harness：前沿模型直接控制机械臂时，哪些接口设计有效？",
+    "summary": "Embo-Harness 固定前沿模型，逐项改变摄像头视角、动作表示、规划和外部策略的用法。最终系统在完整 RoboLab-120 上成功率为 83.3%，四项真机任务合计成功 15/20。其最有解释力的对照是把目标定位与轨迹执行拆开，模型预测末端目标再由执行器插值，优于要求模型逐帧给出动作。",
+    "updated": "2026-12-07",
+    "text": "embo-harness：前沿模型直接控制机械臂时，哪些接口设计有效？ embo-harness 固定前沿模型，逐项改变摄像头视角、动作表示、规划和外部策略的用法。最终系统在完整 robolab-120 上成功率为 83.3%，四项真机任务合计成功 15/20。其最有解释力的对照是把目标定位与轨迹执行拆开，模型预测末端目标再由执行器插值，优于要求模型逐帧给出动作。 \"wu xiao-ming\" \"liao kang\" \"ma yuexiao\" \"zhang taolin\" \"zhou mingqian\" \"chen nuo\" \"li ziming\" \"luo yihang\" \"li rui\" \"wu zhonghua\" \"xie tianyu\" \"zheng xiawu\" \"cai zhongang\" \"hou zhi\" \"loy chen change\" robot-harness spatial-reasoning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "embodiverse",
+    "title": "EmbodiVerse：机器人能否学会使用陌生机器？",
+    "summary": "面对陌生机器，模型能从传感器读数和动作后果推测控制规律；一旦任务需要持续维持平衡或精细控制接触，这种理解经常来不及转化成动作。基准覆盖 143 种本体、355 个仿真场景和 1,000 个任务。十种模型同测的 EmbodiVerse-100 上，最佳结果为 47/100。",
+    "updated": "2026-12-07",
+    "text": "embodiverse：机器人能否学会使用陌生机器？ 面对陌生机器，模型能从传感器读数和动作后果推测控制规律；一旦任务需要持续维持平衡或精细控制接触，这种理解经常来不及转化成动作。基准覆盖 143 种本体、355 个仿真场景和 1,000 个任务。十种模型同测的 embodiverse-100 上，最佳结果为 47/100。 \"li chengyang\" \"xu bai\" \"su chi\" \"li anqi\" \"sun haowen\" \"wu kui\" \"lin li\" \"shi yiming\" \"ren jinshan\" \"tian fengrui\" \"li chenhao\" \"schmitz maximilian\" \"dou zhiyang\" \"wu zhen\" \"wang zihan\" \"xie shuangyu\" \"chen kaiyuan\" \"chen yuxin\" \"tian thomas\" \"ivanovic boris\" \"wang yi ru\" \"hou kolento\" \"kuang yuxuan\" \"yao xiangtong\" \"xie yi\" \"lei jiahui\" \"zhu wentao\" \"wang yizhou\" \"duan yueqi\" \"long mingsheng\" \"ding mingyu\" \"knoll alois\" \"peters jan\" \"kragic danica\" \"billard aude\" \"katzschmann robert\" \"shah dhruv\" \"matusik wojciech\" \"pavone marco\" \"gupta abhishek\" \"fox dieter\" \"tomizuka masayoshi\" \"goldberg ken\" \"malik jitendra\" \"li zhaoshuo\" \"liu c. karen\" \"wu jiajun\" \"yang jianfei\" \"song shuran\" \"fan linxi \\\"jim\\\"\" \"liu ming-yu\" \"abbeel pieter\" \"wu jialong\" \"liu fangfu\" \"lyu jiangran\" robot-foundation-model evaluation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "evipilot",
+    "title": "EviPilot：只用固定视觉问题训练，能学会为行动寻找证据吗？",
+    "summary": "EviPilot 在固定图像和视频上练习查找、组合、核验证据，再用同一套接口操作会变化的仿真环境。固定执行框架后，VIGIL 综合分从基础模型的 39.5 提升至 50.5。另用 VIGIL 环境在线训练才达到 55.4，两组结果回答不同的迁移问题。",
+    "updated": "2026-12-07",
+    "text": "evipilot：只用固定视觉问题训练，能学会为行动寻找证据吗？ evipilot 在固定图像和视频上练习查找、组合、核验证据，再用同一套接口操作会变化的仿真环境。固定执行框架后，vigil 综合分从基础模型的 39.5 提升至 50.5。另用 vigil 环境在线训练才达到 55.4，两组结果回答不同的迁移问题。 hu zhe jiang rui chen ying gu zhifeng sun chunyu li weizhen yi lei zhang wenwei li jing ge yixiao tool-use reinforcement-learning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "fast-rua",
+    "title": "Fast-RUA：怎样在一秒内作出下一次机器人工具调用？",
+    "summary": "Fast-RUA 把三维测量交给工具，用简短的专家轨迹教 27B 模型输出下一次调用，再用仿真任务成败更新策略。亚秒延迟指收到观测到生成完整调用的时间。独立的真机实验中，同套工具下基础模型和训练后模型分别完成 9/50 和 35/50 次任务。",
+    "updated": "2026-12-07",
+    "text": "fast-rua：怎样在一秒内作出下一次机器人工具调用？ fast-rua 把三维测量交给工具，用简短的专家轨迹教 27b 模型输出下一次调用，再用仿真任务成败更新策略。亚秒延迟指收到观测到生成完整调用的时间。独立的真机实验中，同套工具下基础模型和训练后模型分别完成 9/50 和 35/50 次任务。 guo yanjiang yan haodong zhong zhide ban tun ji xiang liu chenxin liu yichen lu qingzhou ma yibo shi chengming yang qingyuan yuan puzhen zhou shunkai zhu xiang li haoang chen jianyu robot-use-agents distillation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "insync",
+    "title": "InSync：用每一轮的执行反馈训练机器人规划器",
+    "summary": "底层抓取失败后，上层仍下达放置命令，是一种可以定位到具体轮次的规划错误。InSync 用模拟器状态找出这种错误，再训练只看图像和历史的规划器。EB-ALFRED 上，同一 Qwen3.5-4B 规划器的成功率由 GRPO 的 72.7% 提高到 83.7%，动作不一致率由 7.65% 降至 2.18%。",
+    "updated": "2026-12-07",
+    "text": "insync：用每一轮的执行反馈训练机器人规划器 底层抓取失败后，上层仍下达放置命令，是一种可以定位到具体轮次的规划错误。insync 用模拟器状态找出这种错误，再训练只看图像和历史的规划器。eb-alfred 上，同一 qwen3.5-4b 规划器的成功率由 grpo 的 72.7% 提高到 83.7%，动作不一致率由 7.65% 降至 2.18%。 junwei yu tsung-han wu zirui wang fangzhou zhao guanyou li joseph e. gonzalez adam yala david m. chan xudong wang trevor darrell reinforcement-learning hierarchical-control physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "leaf",
+    "title": "LEAF：机器人能否发现错误、诊断原因并在重试中修正？",
+    "summary": "LEAF 在 40 个仿真任务中埋入会持续出现的物理或几何障碍，用同一次失败比较带历史和清空历史的重试。GPT-6 Astra 在可重置任务上保留历史比盲重试多恢复 24.5 个百分点。给出障碍成因后，强模型往往能执行修复；单看最终成功率会漏掉它们反复误诊的过程。",
+    "updated": "2026-12-07",
+    "text": "leaf：机器人能否发现错误、诊断原因并在重试中修正？ leaf 在 40 个仿真任务中埋入会持续出现的物理或几何障碍，用同一次失败比较带历史和清空历史的重试。gpt-6 astra 在可重置任务上保留历史比盲重试多恢复 24.5 个百分点。给出障碍成因后，强模型往往能执行修复；单看最终成功率会漏掉它们反复误诊的过程。 \"xie yuxiang\" \"zhang chenyu\" \"fang ho-jui\" \"lu enqiao\" \"huang yu-chiao\" \"ding xuanting\" \"fang jiaxin\" \"jing junqi\" \"sheng pingyue\" \"wan weikang\" \"gao yuxiang\" \"xu mengdi\" failure-recovery robot-benchmark physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "neso",
+    "title": "Neso：用仿真强化学习训练直接发出末端指令的机器人智能体",
+    "summary": "Neso 在仿真中训练语言模型直接选择末端位姿和夹爪动作。27B 模型在 LIBERO-Spatial 的成功率从 0.2% 升到 70.6%，再用筛选后的成功轨迹蒸馏并强化训练 4B 模型，可达 71.6%。两者在训练分布之外拉开差距，RoboDojo 三项任务均值分别为 25.1% 和 2.9%。",
+    "updated": "2026-12-07",
+    "text": "neso：用仿真强化学习训练直接发出末端指令的机器人智能体 neso 在仿真中训练语言模型直接选择末端位姿和夹爪动作。27b 模型在 libero-spatial 的成功率从 0.2% 升到 70.6%，再用筛选后的成功轨迹蒸馏并强化训练 4b 模型，可达 71.6%。两者在训练分布之外拉开差距，robodojo 三项任务均值分别为 25.1% 和 2.9%。 \"li kehan\" \"xiang kun\" \"cheng zesen\" \"qiao pengchong\" \"zhu minghao\" \"hou bohan\" \"li xin\" \"zeng minghua\" \"huang siteng\" \"zhao yaxi\" \"wang xu\" \"li siheng\" \"liu chengju\" \"yang jianfei\" \"zhao deli\" \"chen mingxiu\" robot-use-agent reinforcement-learning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "pixel-code-policy",
+    "title": "Pixel Code Policy：从示范中学出可直接读取像素的控制程序",
+    "summary": "编程模型在示范阶段工作，机器人部署时只运行一段处理像素、维护状态、输出动作的程序。在 15 项配对真机评测上，这些程序的平均成功率为 84.7%，对照 π₀.₅ 为 41.7%。这个结果适用于逐任务生成代码的设定。",
+    "updated": "2026-12-07",
+    "text": "pixel code policy：从示范中学出可直接读取像素的控制程序 编程模型在示范阶段工作，机器人部署时只运行一段处理像素、维护状态、输出动作的程序。在 15 项配对真机评测上，这些程序的平均成功率为 84.7%，对照 π₀.₅ 为 41.7%。这个结果适用于逐任务生成代码的设定。 hanxiao jiang chenhao hong qinxi yu yuwen gong shenlong wang yunzhu li imitation-learning program-synthesis physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "real2worlds2real",
+    "title": "Real2Worlds2Real：从实景重建多个可交互世界，用仿真反馈改进真机策略",
+    "summary": "Real2Worlds2Real 让智能体从实景图像或视频搭建可执行的仿真环境，再用机器人试运行的反馈改进环境和策略。在同样由 60 条真机示范初始化、采用相同策略改进流程的对照中，用其重建的仿真训练后，真机齿轮插装成功率达到 93.3%，每个方法、任务测试 30 次。",
+    "updated": "2026-12-07",
+    "text": "real2worlds2real：从实景重建多个可交互世界，用仿真反馈改进真机策略 real2worlds2real 让智能体从实景图像或视频搭建可执行的仿真环境，再用机器人试运行的反馈改进环境和策略。在同样由 60 条真机示范初始化、采用相同策略改进流程的对照中，用其重建的仿真训练后，真机齿轮插装成功率达到 93.3%，每个方法、任务测试 30 次。 \"gu jinzhong\" \"chen jiakai\" \"cao xinyi\" \"shen yan\" \"sui hangke\" \"zheng shutian\" \"xiao xiang\" \"lu haoran\" \"xu fan\" \"shi lu\" \"shi daochen\" \"zhang ruihua\" \"zhan wei\" \"tomizuka masayoshi\" \"wu ruihai\" real2sim2real sim-to-real physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "roboevo2",
+    "title": "RoboEvo²：用失败轨迹共同改进机器人策略和执行框架",
+    "summary": "一条机器人失败轨迹产生两种改进。代码智能体可以找到可复用的补救程序，成功与失败的配对轨迹又可教会神经策略下次自己完成动作。LIBERO-PRO 的八种条件上，作者报告独立策略从 11.0% 升至 84.1%，带框架运行从 30.4% 升至 90.5%。",
+    "updated": "2026-12-07",
+    "text": "roboevo²：用失败轨迹共同改进机器人策略和执行框架 一条机器人失败轨迹产生两种改进。代码智能体可以找到可复用的补救程序，成功与失败的配对轨迹又可教会神经策略下次自己完成动作。libero-pro 的八种条件上，作者报告独立策略从 11.0% 升至 84.1%，带框架运行从 30.4% 升至 90.5%。 chenzhi liu jiehong lin wei huang xuzhao huang haoyuan li yang zhang junchao huang chenyeyang cai bo wang kazuhiro kosuge zhongrui wang xiaojuan qi robot-harness preference-learning physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "robosimready",
+    "title": "RoboSimReady：从实拍画面生成的仿真世界能承受机器人交互吗？",
+    "summary": "RoboSimReady 检验编程智能体能否依据实拍观察生成可供机器人交互的仿真资产。六个智能体在两种引擎中接受相同协议的检查，单次 45 分钟预算下最高综合分为 43.4/100。对照资产揭示了一个实际问题：能渲染、能加载的房间也可能连抽屉都打不开。",
+    "updated": "2026-12-07",
+    "text": "robosimready：从实拍画面生成的仿真世界能承受机器人交互吗？ robosimready 检验编程智能体能否依据实拍观察生成可供机器人交互的仿真资产。六个智能体在两种引擎中接受相同协议的检查，单次 45 分钟预算下最高综合分为 43.4/100。对照资产揭示了一个实际问题：能渲染、能加载的房间也可能连抽屉都打不开。 li bingxuan song siqi yang rui yao jiarui wu yizhuo chen hanyang wan chenyu chen ziwen zhu mingru deshpande chinar huang nan shen yifan zhang huan zhang tong robot-simulation evaluation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "what-transfers-to-action",
+    "title": "What Transfers to Action：哪些视觉语言能力能迁移到机械臂动作？",
+    "summary": "在 RoboTwin 的五个骨干模型上，操作相关视觉问答得分较高的模型往往也有更高的闭环成功率。更值得读的是配对干预：改变画面中的目标位置，或改变指令中两个物体的角色，替换部分网络激活即可让动作朝相应方向移动。相关性和干预分别回答了选模型和解释模型的两个问题。",
+    "updated": "2026-12-07",
+    "text": "what transfers to action：哪些视觉语言能力能迁移到机械臂动作？ 在 robotwin 的五个骨干模型上，操作相关视觉问答得分较高的模型往往也有更高的闭环成功率。更值得读的是配对干预：改变画面中的目标位置，或改变指令中两个物体的角色，替换部分网络激活即可让动作朝相应方向移动。相关性和干预分别回答了选模型和解释模型的两个问题。 yan pengyu zhu yichen wang kaixuan tang zecong xing shaojia liu yechi li haoran meng lingyi cheng songkai gao tianjian zhang bolin luo ping zhang yu vla evaluation physical/embodied intelligence"
+  },
+  {
+    "type": "source",
+    "slug": "x-harness",
+    "title": "Toward Agentic Robotics：怎样为不同能力的模型设计执行框架",
+    "summary": "固定机器人底座和模型权重，改动谁来判断动作、何时读取反馈，就能显著改变成功率。X-Harness 在 VLABench 上将同协议下的 25.5% 提高到 68.3%，在已接近饱和的标准 LIBERO 上则由 97.2% 变为 96.1%。",
+    "updated": "2026-12-07",
+    "text": "toward agentic robotics：怎样为不同能力的模型设计执行框架 固定机器人底座和模型权重，改动谁来判断动作、何时读取反馈，就能显著改变成功率。x-harness 在 vlabench 上将同协议下的 25.5% 提高到 68.3%，在已接近饱和的标准 libero 上则由 97.2% 变为 96.1%。 yuxiang lai jike zhong yu-jhe li lan wang chengzhi liu youbao tang ming li xi xiao xiaofeng yang liang zhao zheda mai ruixi fan robot-harness policy-code physical/embodied intelligence"
   }
 ]
