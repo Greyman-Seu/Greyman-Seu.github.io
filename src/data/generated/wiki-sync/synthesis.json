@@ -277,7 +277,7 @@
     "summary": "沿动作接口、训练信号和评测协议解释不同 RUA 结果之间可以比较的部分。",
     "judgment": "最能定位能力来源的是固定其他因素的对照：固定权重换工具、固定工具训练学生、固定任务换初态或本体。",
     "created": "2026-12-02",
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "sourceSlugs": [
       "2611.18562-pear",
       "2610.01939-pyrua-lean",
@@ -309,7 +309,8 @@
       "fast-rua",
       "robosimready",
       "agentic-robotics-functional-perspective",
-      "embodiverse"
+      "embodiverse",
+      "tensororbit"
     ],
     "topicSlugs": [
       "robot-use-agents"
@@ -345,7 +346,8 @@
       "Fast-RUA：怎样在一秒内作出下一次机器人工具调用？",
       "RoboSimReady：从实拍画面生成的仿真世界能承受机器人交互吗？",
       "Agentic Robotics：用四个功能问题读懂机器人智能体",
-      "EmbodiVerse：机器人能否学会使用陌生机器？"
+      "EmbodiVerse：机器人能否学会使用陌生机器？",
+      "TensorOrbit"
     ],
     "topicTitles": [
       "RUA 专题：让视觉语言模型学会使用机器人"
@@ -354,13 +356,14 @@
     "claims": [
       "动作接口决定了模型和外部控制器的分工。",
       "同为在线 RL，机器人执行结果与视觉题答案提供的监督不同。",
-      "真机成功率需要结合任务范围、样本数和平台适配理解。"
+      "真机成功率需要结合任务范围、样本数和平台适配理解。",
+      "学习型仿真需要用程序修订后的真机结果检验接触反馈是否可迁移。"
     ],
     "openQuestions": [
       "当感知工具、动作接口和测试预算固定时，改框架与训练模型各能贡献多少？",
       "在任务、布局、本体同时变化时，哪些纠错策略还能保留？"
     ],
     "confidence": "",
-    "body": "# RUA 横向解读：模型学到了哪一层控制？\n\n## 一、先确定模型替机器人作哪种决定\n\nPEAR 让推理模型逐轮预测末端增量，平台控制器负责落到关节。EmbodyAgent 也只给基础观测和控制，却允许一段 Python 循环批量下发多个动作；每回合模型调用中位数从 36 降到 11，说明观测时机本身也可学习。nanoAstra 把转腕、停顿和夹爪开合变成监督边界，Show-Harness 将动作离散为本体解释器可执行的词。四者都减少任务专用脚本，但模型承担的时间尺度不同。[PEAR](/wiki/source/2611.18562-pear/) · [EmbodyAgent](/wiki/source/embodyagent/) · [nanoAstra](/wiki/source/nanoastra/) · [Show-Harness](/wiki/source/2609.10522-show-harness/)\n\n另一些系统把困难留给显式工具。K1 的感知接口测量距离和候选抓姿，WAA 在几何场景中预演动作，PyRUA-Lean 和 RPent 可调用已有原语，SenseNova 则允许模型拒绝 VLA 的部分轨迹并自行校正。读 4B 或 9B 的结果时，要同时清点部署时需要的感知模型、底层策略、辅助智能体和校准信息。REAL 还允许向用户提问，任务中存在无法仅凭视觉消除的歧义。[K1](/wiki/source/robo-harness-k1/) · [WAA](/wiki/source/world-action-agent/) · [PyRUA-Lean](/wiki/source/2610.01939-pyrua-lean/) · [SenseNova](/wiki/source/sensenova-roborsi-27b/) · [REAL](/wiki/source/2607.13653-real/)\n\n## 二、怎样判断增益来自工具、示范还是在线训练\n\nTinyAstral 给出了可以成对阅读的实验。同一教师在原工具和最终工具上得到 33.4% 与 63.6%；同一最终工具中，4B 学生经监督蒸馏从 41.2% 到 62.8%。两个差值沿不同方向改变系统，不能相加。CaP-X 的分层接口提供了另一种对照：同一操作究竟由一次高层调用完成，还是需要模型自行安排一串低层动作，直接改变了被评估的能力。[TinyAstral](/wiki/source/tinyastral/) · [CaP-X](/wiki/source/cap-x/)\n\n在 AgenticRoboRL 的 RPent 实验里，SFT 已贡献 47.0 个百分点，后续在线训练再提高 5.9 个百分点。EmbodyAgent 的教师蒸馏把 0/100 提到 14/100，在线训练报告的最佳轮为 84/100。两者的差别值得研究，但只有各论文内部的差值共享接口和任务。Guava 的真机 90% 属于蒸馏阶段，两个长程任务的 RL 消融不能解释整个真机成绩。RoboHarness-RL 则提供了在干净场景训练、到随机场景评估的恢复数据。[AgenticRoboRL](/wiki/source/agenticroborl/) · [EmbodyAgent](/wiki/source/embodyagent/) · [Guava](/wiki/source/guava/) · [RoboHarness-RL](/wiki/source/roboharness-rl/)\n\n奖励在哪里计算同样重要。PEAR 对真实仿真执行的终局成败做组内比较。CaPtain 训练专用 critic，以动作前后的仿真状态估计对最终成功的贡献；推理时无需读取这些特权状态。Embodied-R1.5 的 GRPO 则在固定图像或视频题目上按答案打分；它的机器人闭环发生在部署阶段。表里都写 RL，三者训练时能学到的因果反馈不同。[CaPtain](/wiki/source/captain-post-training-code-as-policy-robot-agents/) · [Embodied-R1.5](/wiki/source/embodied-r1-5/)\n\n## 三、真机、泛化与算力该怎样比较\n\nZAP 的 27B 在真实 YAM 上完成 29/30 次，另训的 9B 在单臂 Franka 仿真上取得 53.4%。PEAR 在 YAM 上完成 18/30 次，评测的是两类仿真中练过的任务转移到新硬件。两个分母都是 30，但任务、校准和接口不同。要检验能否泛化，至少需要说明换了哪个对象、初态、目标、场景或本体，以及新平台上适配了哪个部件。[ZAP](/wiki/source/zero-real-agent-policy/) · [PEAR](/wiki/source/2611.18562-pear/)\n\n同叫 RoboDojo 的指标也有差别。SenseNova 的 34.7 是 Agent 赛道指定布局的平均进度；nanoAstra 的 4.75% 是 Open 设置 400 次试验中的完成率，另报进度 5.06。CaPtain 连同一组 LIBERO 初态也区分环境判成与智能体正确停止。对实用系统而言，“拿到了东西”和“知道此时可以停”是可以分别测量的能力。[SenseNova](/wiki/source/sensenova-roborsi-27b/) · [nanoAstra](/wiki/source/nanoastra/) · [CaPtain](/wiki/source/captain-post-training-code-as-policy-robot-agents/)\n\nPEAR 的约五万 H100 等效卡时是训练预算。nanoAstra 的 56 张 H20 训练一轮只给并行度和轮数，单 H20 推理 1.69 秒则描述部署延迟。三者单位不同。要比较从零获得能力的成本，还须计入教师生成、仿真采样及感知模型；要比较一次执行的成本，则需在同一任务报告模型调用、等待时间、物理运动时长和失败重试。\n\n## 怎样证明机器人从失败中获得了能力\n\n同样一句“第二次做对了”，可以对应三种实验。LEAF 允许从失败记录中推断隐藏原因，还设无记忆重试，测的是经验在本题下一次尝试中有没有价值。InSync 用训练时可见的物理状态奖励规划器，使下一步指令跟上底层动作的真实进展。RoboEvo² 则把经验证的修复轨迹写回策略；脱离推理智能体仍有提高，才支持能力已经存进独立策略的解释。报告恢复效果时，记录记忆何时清空、验证器何时可见、测试时是否还可调用教师，就能把这些结论分开。[LEAF](/wiki/source/leaf/) · [InSync](/wiki/source/insync/) · [RoboEvo²](/wiki/source/roboevo2/)\n\n## 怎样比较两种“快”\n\nPixel Code Policy 把发现视觉特征和组织动作的计算放在离线阶段，部署时 CPU 跑已生成的程序。Fast-RUA 保留每轮模型决策，用简短推理和三维工具压缩等待时间。前者报告单次策略调用低于 19 毫秒，后者报告亚秒生成工具调用。一段动作有多长、相机采集和工具实际执行要多久，共同决定机器人何时能对偏差作出下一次响应。用两项研究设计对照时，可从同一传感器事件开始计时，到纠正动作实际生效为止。[Pixel Code Policy](/wiki/source/pixel-code-policy/) · [Fast-RUA](/wiki/source/fast-rua/)\n\n## 从一套仿真走向陌生机器，需要三种验证\n\nRoboSimReady 先问生成的场景能否加载、能否在接触后维持稳定、机器人能否完成交互；一间房渲染得像真，对后两项帮助有限。Real2Worlds2Real 接着问，在这些世界中开发的策略回到实机能否完成指定操作。EmbodiVerse 最后改变机器本身，有时还隐藏模型文件或引入传感器与执行器故障。由此可以给每个实验明确一个分母：可用的仿真资产数、实机操作试验数，或在指定工况下完成的陌生任务数。三个数字共同描述证据范围，放进同一列排序会丢掉它们最有价值的区别。[RoboSimReady](/wiki/source/robosimready/) · [Real2Worlds2Real](/wiki/source/real2worlds2real/) · [EmbodiVerse](/wiki/source/embodiverse/)\n"
+    "body": "# RUA 横向解读：模型学到了哪一层控制？\n\n## 一、先确定模型替机器人作哪种决定\n\nPEAR 让推理模型逐轮预测末端增量，平台控制器负责落到关节。EmbodyAgent 也只给基础观测和控制，却允许一段 Python 循环批量下发多个动作；每回合模型调用中位数从 36 降到 11，说明观测时机本身也可学习。nanoAstra 把转腕、停顿和夹爪开合变成监督边界，Show-Harness 将动作离散为本体解释器可执行的词。四者都减少任务专用脚本，但模型承担的时间尺度不同。[PEAR](/wiki/source/2611.18562-pear/) · [EmbodyAgent](/wiki/source/embodyagent/) · [nanoAstra](/wiki/source/nanoastra/) · [Show-Harness](/wiki/source/2609.10522-show-harness/)\n\n另一些系统把困难留给显式工具。K1 的感知接口测量距离和候选抓姿，WAA 在几何场景中预演动作，PyRUA-Lean 和 RPent 可调用已有原语，SenseNova 则允许模型拒绝 VLA 的部分轨迹并自行校正。读 4B 或 9B 的结果时，要同时清点部署时需要的感知模型、底层策略、辅助智能体和校准信息。REAL 还允许向用户提问，任务中存在无法仅凭视觉消除的歧义。[K1](/wiki/source/robo-harness-k1/) · [WAA](/wiki/source/world-action-agent/) · [PyRUA-Lean](/wiki/source/2610.01939-pyrua-lean/) · [SenseNova](/wiki/source/sensenova-roborsi-27b/) · [REAL](/wiki/source/2607.13653-real/)\n\n## 二、怎样判断增益来自工具、示范还是在线训练\n\nTinyAstral 给出了可以成对阅读的实验。同一教师在原工具和最终工具上得到 33.4% 与 63.6%；同一最终工具中，4B 学生经监督蒸馏从 41.2% 到 62.8%。两个差值沿不同方向改变系统，不能相加。CaP-X 的分层接口提供了另一种对照：同一操作究竟由一次高层调用完成，还是需要模型自行安排一串低层动作，直接改变了被评估的能力。[TinyAstral](/wiki/source/tinyastral/) · [CaP-X](/wiki/source/cap-x/)\n\n在 AgenticRoboRL 的 RPent 实验里，SFT 已贡献 47.0 个百分点，后续在线训练再提高 5.9 个百分点。EmbodyAgent 的教师蒸馏把 0/100 提到 14/100，在线训练报告的最佳轮为 84/100。两者的差别值得研究，但只有各论文内部的差值共享接口和任务。Guava 的真机 90% 属于蒸馏阶段，两个长程任务的 RL 消融不能解释整个真机成绩。RoboHarness-RL 则提供了在干净场景训练、到随机场景评估的恢复数据。[AgenticRoboRL](/wiki/source/agenticroborl/) · [EmbodyAgent](/wiki/source/embodyagent/) · [Guava](/wiki/source/guava/) · [RoboHarness-RL](/wiki/source/roboharness-rl/)\n\n奖励在哪里计算同样重要。PEAR 对真实仿真执行的终局成败做组内比较。CaPtain 训练专用 critic，以动作前后的仿真状态估计对最终成功的贡献；推理时无需读取这些特权状态。Embodied-R1.5 的 GRPO 则在固定图像或视频题目上按答案打分；它的机器人闭环发生在部署阶段。表里都写 RL，三者训练时能学到的因果反馈不同。[CaPtain](/wiki/source/captain-post-training-code-as-policy-robot-agents/) · [Embodied-R1.5](/wiki/source/embodied-r1-5/)\n\n## 三、真机、泛化与算力该怎样比较\n\nZAP 的 27B 在真实 YAM 上完成 29/30 次，另训的 9B 在单臂 Franka 仿真上取得 53.4%。PEAR 在 YAM 上完成 18/30 次，评测的是两类仿真中练过的任务转移到新硬件。两个分母都是 30，但任务、校准和接口不同。要检验能否泛化，至少需要说明换了哪个对象、初态、目标、场景或本体，以及新平台上适配了哪个部件。[ZAP](/wiki/source/zero-real-agent-policy/) · [PEAR](/wiki/source/2611.18562-pear/)\n\n同叫 RoboDojo 的指标也有差别。SenseNova 的 34.7 是 Agent 赛道指定布局的平均进度；nanoAstra 的 4.75% 是 Open 设置 400 次试验中的完成率，另报进度 5.06。CaPtain 连同一组 LIBERO 初态也区分环境判成与智能体正确停止。对实用系统而言，“拿到了东西”和“知道此时可以停”是可以分别测量的能力。[SenseNova](/wiki/source/sensenova-roborsi-27b/) · [nanoAstra](/wiki/source/nanoastra/) · [CaPtain](/wiki/source/captain-post-training-code-as-policy-robot-agents/)\n\nPEAR 的约五万 H100 等效卡时是训练预算。nanoAstra 的 56 张 H20 训练一轮只给并行度和轮数，单 H20 推理 1.69 秒则描述部署延迟。三者单位不同。要比较从零获得能力的成本，还须计入教师生成、仿真采样及感知模型；要比较一次执行的成本，则需在同一任务报告模型调用、等待时间、物理运动时长和失败重试。\n\n## 怎样证明机器人从失败中获得了能力\n\nTensorOrbit 在这一问题中增加了学习型环境对照。固定 GPT-6.2 Astra、任务目标和成功判据后，生成环境中的程序迭代约 2 小时，真机成功率 85%。传统重建仿真约 3.5 小时，为 47%，真机迭代为 88%。拉链例子把差异落实到一次具体修订：模型预测滑块不动，智能体改变抓姿，再把程序放回同一实体工作台验证。这个结果把评估推到真机，但报告没有逐任务计数或等算力的搜索预算，尚难分辨总体差距分别来自接触建模、场景准备还是试错次数。 [TensorOrbit](/wiki/source/tensororbit/) · [Real2Worlds2Real](/wiki/source/real2worlds2real/)\n\n同样一句“第二次做对了”，可以对应三种实验。LEAF 允许从失败记录中推断隐藏原因，还设无记忆重试，测的是经验在本题下一次尝试中有没有价值。InSync 用训练时可见的物理状态奖励规划器，使下一步指令跟上底层动作的真实进展。RoboEvo² 则把经验证的修复轨迹写回策略；脱离推理智能体仍有提高，才支持能力已经存进独立策略的解释。报告恢复效果时，记录记忆何时清空、验证器何时可见、测试时是否还可调用教师，就能把这些结论分开。[LEAF](/wiki/source/leaf/) · [InSync](/wiki/source/insync/) · [RoboEvo²](/wiki/source/roboevo2/)\n\n## 怎样比较两种“快”\n\nPixel Code Policy 把发现视觉特征和组织动作的计算放在离线阶段，部署时 CPU 跑已生成的程序。Fast-RUA 保留每轮模型决策，用简短推理和三维工具压缩等待时间。前者报告单次策略调用低于 19 毫秒，后者报告亚秒生成工具调用。一段动作有多长、相机采集和工具实际执行要多久，共同决定机器人何时能对偏差作出下一次响应。用两项研究设计对照时，可从同一传感器事件开始计时，到纠正动作实际生效为止。[Pixel Code Policy](/wiki/source/pixel-code-policy/) · [Fast-RUA](/wiki/source/fast-rua/)\n\n## 从一套仿真走向陌生机器，需要三种验证\n\nRoboSimReady 先问生成的场景能否加载、能否在接触后维持稳定、机器人能否完成交互；一间房渲染得像真，对后两项帮助有限。Real2Worlds2Real 接着问，在这些世界中开发的策略回到实机能否完成指定操作。EmbodiVerse 最后改变机器本身，有时还隐藏模型文件或引入传感器与执行器故障。由此可以给每个实验明确一个分母：可用的仿真资产数、实机操作试验数，或在指定工况下完成的陌生任务数。三个数字共同描述证据范围，放进同一列排序会丢掉它们最有价值的区别。[RoboSimReady](/wiki/source/robosimready/) · [Real2Worlds2Real](/wiki/source/real2worlds2real/) · [EmbodiVerse](/wiki/source/embodiverse/)\n"
   }
 ]

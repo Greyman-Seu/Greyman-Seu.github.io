@@ -1,16 +1,16 @@
 {
   "data_version": "followhub-wiki-r2/v1",
-  "generated_at": "2026-12-07T03:07:55Z",
+  "generated_at": "2026-12-08T08:08:31Z",
   "wiki_root": "/home/yangkunzhu/workspace/agent_space/FollowHub/submodules/llm-wiki-skill/followhub-wiki",
   "page_root": "",
   "base_path": "wiki",
-  "latest_updated": "2026-12-07",
+  "latest_updated": "2026-12-08",
   "counts": {
-    "sources": 114,
+    "sources": 115,
     "topics": 10,
     "synthesis": 4,
-    "graph_nodes": 128,
-    "graph_edges": 296
+    "graph_nodes": 129,
+    "graph_edges": 298
   },
   "files": {
     "sources": "sources.json",
@@ -21,6 +21,10 @@
   },
   "collections": {
     "source": [
+      {
+        "slug": "tensororbit",
+        "path": "source/tensororbit.json"
+      },
       {
         "slug": "1905.11979-causal-confusion-in-imitation-learning",
         "path": "source/1905.11979-causal-confusion-in-imitation-learning.json"
