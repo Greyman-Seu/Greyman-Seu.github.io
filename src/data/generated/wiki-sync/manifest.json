@@ -1,16 +1,16 @@
 {
   "data_version": "followhub-wiki-r2/v1",
-  "generated_at": "2026-12-08T08:08:31Z",
+  "generated_at": "2026-12-08T08:13:07Z",
   "wiki_root": "/home/yangkunzhu/workspace/agent_space/FollowHub/submodules/llm-wiki-skill/followhub-wiki",
   "page_root": "",
   "base_path": "wiki",
   "latest_updated": "2026-12-08",
   "counts": {
-    "sources": 115,
+    "sources": 116,
     "topics": 10,
     "synthesis": 4,
-    "graph_nodes": 129,
-    "graph_edges": 298
+    "graph_nodes": 130,
+    "graph_edges": 300
   },
   "files": {
     "sources": "sources.json",
@@ -21,6 +21,10 @@
   },
   "collections": {
     "source": [
+      {
+        "slug": "flashrobo",
+        "path": "source/flashrobo.json"
+      },
       {
         "slug": "tensororbit",
         "path": "source/tensororbit.json"
